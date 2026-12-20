@@ -1,12 +1,25 @@
+import { getDocs } from '@/lib/content'
+import { absoluteUrl, pillars, site } from '@/lib/site'
+
 import type { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
+	const lastModified = site.contentUpdated
 	return [
 		{
-			changeFrequency: 'yearly',
-			lastModified: new Date(),
+			lastModified,
 			priority: 1,
-			url: 'https://next-blank.vercel.app',
+			url: absoluteUrl('/'),
 		},
+		...pillars.map((pillar) => ({
+			lastModified,
+			priority: 0.8,
+			url: absoluteUrl(`/${pillar.slug}`),
+		})),
+		...getDocs().map((doc) => ({
+			lastModified,
+			priority: 0.6,
+			url: absoluteUrl(doc.path),
+		})),
 	]
 }

@@ -1,0 +1,164 @@
+/**
+ * Static snapshot for hosts without a Node/Bun server.
+ *
+ * `output: 'export'` cannot be used: it requires `dynamic = 'force-static'` on Route Handlers,
+ * which Cache Components rejects. Instead this script starts the production build once,
+ * fetches every route and writes the responses to out/. Rewrites, headers and real 404
+ * status codes need a server, so the snapshot does not have them (see README).
+ *
+ * Usage: SITE_URL=https://demo.example.com bun run export
+ */
+import { type ChildProcess, spawn } from 'node:child_process'
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+
+type Catalog = {
+	pillars: {
+		slug: string
+		pages: {
+			slug: string
+		}[]
+	}[]
+}
+
+const port = Number(process.env.EXPORT_PORT ?? 3999)
+const origin = `http://127.0.0.1:${port}`
+const outDir = join(process.cwd(), 'out')
+
+async function waitForServer(server: ChildProcess): Promise<void> {
+	for (let attempt = 0; attempt < 60; attempt++) {
+		if (server.exitCode !== null) {
+			throw new Error('Server exited early; run `bun run build` first.')
+		}
+		try {
+			if ((await fetch(`${origin}/llms.txt`)).ok) {
+				return
+			}
+		} catch {
+			// not listening yet
+		}
+		await new Promise((resolve) => setTimeout(resolve, 500))
+	}
+	throw new Error('Server did not start within 30s')
+}
+
+async function save(path: string, file: string, expectedStatus = 200): Promise<void> {
+	const response = await fetch(`${origin}${path}`)
+	if (response.status !== expectedStatus) {
+		throw new Error(`${path} returned ${response.status}, expected ${expectedStatus}`)
+	}
+	const target = join(outDir, file)
+	mkdirSync(dirname(target), {
+		recursive: true,
+	})
+	writeFileSync(target, Buffer.from(await response.arrayBuffer()))
+}
+
+async function main(): Promise<void> {
+	if (!existsSync('.next/BUILD_ID')) {
+		throw new Error('No production build found; run `bun run build` first.')
+	}
+	rmSync(outDir, {
+		force: true,
+		recursive: true,
+	})
+	const server = spawn(
+		'next',
+		[
+			'start',
+			'-p',
+			String(port),
+		],
+		{
+			env: process.env,
+			stdio: 'ignore',
+		},
+	)
+	try {
+		await waitForServer(server)
+		const catalog = (await (await fetch(`${origin}/index.json`)).json()) as Catalog
+		const files: [
+			string,
+			string,
+		][] = [
+			[
+				'/',
+				'index.html',
+			],
+			[
+				'/llms.txt',
+				'llms.txt',
+			],
+			[
+				'/llms-full.txt',
+				'llms-full.txt',
+			],
+			[
+				'/index.json',
+				'index.json',
+			],
+			[
+				'/sitemap.xml',
+				'sitemap.xml',
+			],
+			[
+				'/robots.txt',
+				'robots.txt',
+			],
+			[
+				'/manifest.webmanifest',
+				'manifest.webmanifest',
+			],
+			[
+				'/icon',
+				'icon',
+			],
+			[
+				'/opengraph-image',
+				'opengraph-image',
+			],
+		]
+		for (const pillar of catalog.pillars) {
+			files.push(
+				[
+					`/${pillar.slug}`,
+					`${pillar.slug}.html`,
+				],
+				[
+					`/${pillar.slug}/llms.txt`,
+					`${pillar.slug}/llms.txt`,
+				],
+			)
+			for (const page of pillar.pages) {
+				const path = `/${pillar.slug}/${page.slug}`
+				files.push(
+					[
+						path,
+						`${path.slice(1)}.html`,
+					],
+					[
+						`${path}.md`,
+						`${path.slice(1)}.md`,
+					],
+				)
+			}
+		}
+		await Promise.all(files.map(([path, file]) => save(path, file)))
+		await save('/__export-404__', '404.html', 404)
+		cpSync('.next/static', join(outDir, '_next/static'), {
+			recursive: true,
+		})
+		cpSync('public', outDir, {
+			filter: (source) => !source.endsWith('.gitkeep'),
+			recursive: true,
+		})
+		console.info(`Exported ${files.length + 1} routes to out/`)
+	} finally {
+		server.kill()
+	}
+}
+
+main().catch((error: unknown) => {
+	console.error(error)
+	process.exit(1)
+})

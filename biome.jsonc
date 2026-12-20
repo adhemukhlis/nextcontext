@@ -81,6 +81,7 @@
 			"!**/.git",
 			"!**/.next",
 			"!**/public",
+			"!**/content",
 			"!**/*.d.ts",
 			"!**/package-lock.json",
 			"!**/pnpm-lock.yaml",

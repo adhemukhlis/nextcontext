@@ -1,11 +1,14 @@
+import { absoluteUrl } from '@/lib/site'
+
 import type { MetadataRoute } from 'next'
 
 export default function robots(): MetadataRoute.Robots {
 	return {
 		rules: {
 			allow: '/',
+			disallow: '/md/',
 			userAgent: '*',
 		},
-		sitemap: `https://next-blank.vercel.app/sitemap.xml`,
+		sitemap: absoluteUrl('/sitemap.xml'),
 	}
 }
