@@ -1,0 +1,39 @@
+{
+	"name": "nextref",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"build": "next build",
+		"deps:reset": "rm -rf node_modules .next package-lock.json && npm install",
+		"deps:show": "npm ls --depth=Infinity",
+		"deps:upgrade": "npx npm-check-updates -u && npm install",
+		"dev": "node server.js dev",
+		"fix": "biome check --fix .",
+		"format": "biome format --write .",
+		"lint": "biome check .",
+		"maintain-loop": "rm -rf node_modules/ .next/ package-lock.json && npm install",
+		"next:info": "next info 2>&1 | tail -n +2 > info.txt",
+		"size": "du -k -d 1 . | sort -nr > size.txt",
+		"start": "node server.js start",
+		"typecheck": "next typegen && tsc --noEmit",
+		"unused": "npx knip --no-exit-code 2>&1 | tail -n +2 > knip-report.txt"
+	},
+	"browserslist": [
+		"> 0.5% in ID",
+		"not dead",
+		"not op_mini all",
+		"baseline widely available"
+	],
+	"dependencies": {
+		"next": "^16.4.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.3",
+		"@types/node": "^26.6.5",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"typescript": "^7.0.2"
+	}
+}
