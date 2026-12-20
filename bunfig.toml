@@ -1,8 +1,8 @@
 telemetry = false
 [install]
 peer = true
-linker = "hoisted"
-globalStore = true
+linker = "isolated"
+globalStore = false
 saveTextLockfile = true
 concurrentScripts = 4
 [run]
