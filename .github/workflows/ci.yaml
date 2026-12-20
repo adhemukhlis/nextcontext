@@ -1,0 +1,45 @@
+name: CI
+
+on:
+ push:
+  branches: [ main ]
+ pull_request:
+  branches: [ main ]
+ merge_group:
+  branches: [ main ]
+ workflow_dispatch:
+
+permissions:
+ contents: read
+
+concurrency:
+ group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+ cancel-in-progress: true
+
+jobs:
+ validate:
+  name: validate
+  runs-on: ubuntu-latest
+  timeout-minutes: 15
+  env:
+   NEXT_TELEMETRY_DISABLED: 1
+  steps:
+   - name: Checkout
+     uses: actions/checkout@v5
+
+   - name: Setup Bun
+     uses: oven-sh/setup-bun@v2
+     with:
+      bun-version-file: package.json
+
+   - name: Install dependencies
+     run: bun install --frozen-lockfile
+
+   - name: Lint (Biome)
+     run: bunx biome ci .
+
+   - name: Typecheck (TypeScript 7)
+     run: bun run typecheck
+
+   - name: Build
+     run: bun run build

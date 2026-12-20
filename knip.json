@@ -1,0 +1,11 @@
+{
+	"$schema": "https://unpkg.com/knip@latest/schema.json",
+	"ignoreBinaries": [
+		"tail"
+	],
+	"rules": {
+		"classMembers": "off",
+		"enumMembers": "off",
+		"types": "off"
+	}
+}

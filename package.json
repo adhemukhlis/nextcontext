@@ -1,0 +1,40 @@
+{
+	"name": "nextref",
+	"version": "0.1.0",
+	"private": true,
+	"scripts": {
+		"build": "bun --bun next build",
+		"deps:reset": "rm -rf node_modules .next bun.lock && bun install",
+		"deps:show": "bun pm ls --all",
+		"deps:upgrade": "bun update --latest",
+		"dev": "bun --bun server.js dev",
+		"fix": "biome check --fix .",
+		"format": "biome format --write .",
+		"lint": "biome check .",
+		"maintain-loop": "rm -rf node_modules/ .next/ bun.lock && bun install",
+		"next:info": "bun --bun next info 2>&1 | tail -n +2 > info.txt",
+		"size": "du -k -d 1 . | sort -nr > size.txt",
+		"start": "bun --bun server.js start",
+		"typecheck": "bun --bun next typegen && tsc --noEmit",
+		"unused": "bunx knip --no-exit-code 2>&1 | tail -n +2 > knip-report.txt"
+	},
+	"browserslist": [
+		"> 0.5% in ID",
+		"not dead",
+		"not op_mini all",
+		"baseline widely available"
+	],
+	"dependencies": {
+		"next": "^16.5.3",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.3",
+		"@types/node": "^26.6.5",
+		"@types/react": "^19.3.0",
+		"@types/react-dom": "^19.3.0",
+		"typescript": "^7.0.2"
+	},
+	"packageManager": "bun@1.5.0"
+}
