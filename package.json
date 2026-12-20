@@ -8,6 +8,7 @@
 		"deps:show": "bun pm ls --all",
 		"deps:upgrade": "bun update --latest",
 		"dev": "bun --bun server.js dev",
+		"export": "bun scripts/export-static.ts",
 		"fix": "biome check --fix .",
 		"format": "biome format --write .",
 		"lint": "biome check .",

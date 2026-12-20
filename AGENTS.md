@@ -1,0 +1,43 @@
+# AGENTS.md
+
+Guidance for coding agents working on this repository. Read README.md for the architecture.
+
+## Commands
+
+Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
+
+- `bun install --frozen-lockfile`: install
+- `bun run dev`: dev server
+- `bunx biome ci .`: lint and format check (`bun run fix` applies safe fixes)
+- `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
+- `bun run build`: production build. Every route must stay prerendered (○, ● or ◐ in the route table, never ƒ)
+- `bun run export`: static snapshot to `out/`, after a build
+
+Before finishing a change, run the lint, typecheck and build commands. CI runs the same three.
+
+## Hard constraints
+
+- Runtime dependencies stay at `next`, `react` and `react-dom`. No CSS framework, MDX, Markdown library or UI kit. Ask before adding any dependency, including dev dependencies.
+- No client code of our own: no `'use client'`, no `error.tsx`, no client-side state. Pages are Server Components.
+- No `proxy.ts`. Static routing logic, redirects, rewrites and headers belong in `next.config.ts`.
+- Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Do not read `cookies()`, `headers()` or the request in pages or Route Handlers, because that makes them dynamic.
+- Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
+- Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), system fonts and print styles.
+- Code style follows `biome.jsonc`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports.
+
+## Content rules (`content/<pillar>/<slug>.md`)
+
+- Format: frontmatter (`title`, `description`, `order`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
+- Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. Check with `wc -c`.
+- Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
+- Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
+- Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.
+- When the content changes, update `site.contentUpdated` in `src/lib/site.ts`.
+
+## Verifying behaviour
+
+After `bun run build && PORT=3000 bun run start`, check:
+
+- `/<pillar>/<slug>.md` and `curl -H 'Accept: text/markdown' /<pillar>/<slug>` return `text/markdown`
+- `/nope`, `/<pillar>/nope` and `/<pillar>/<slug>/extra` return HTTP 404
+- HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`

@@ -1,49 +1,91 @@
-import { Noto_Serif } from 'next/font/google'
+import Link from 'next/link'
 
+import { pillars, site } from '@/lib/site'
 import '@/styles/global.css'
 
-import type { Metadata, Viewport } from 'next'
+import type { Metadata, Route, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import type { PropsWithChildren } from '@/types/common'
-
-const nextFont = Noto_Serif({
-	adjustFontFallback: false,
-	display: 'swap',
-	style: [
-		'normal',
-		'italic',
-	],
-	subsets: [
-		'latin',
-	], // add 'math' to add math symbols
-	variable: '--font-family',
-	weight: [
-		'400',
-		'500',
-		'600',
-		'700',
-	],
-})
 
 export const metadata: Metadata = {
-	description: 'Next.js Blank',
-	title: 'next-blank',
+	alternates: {
+		canonical: '/',
+		types: {
+			'text/plain': '/llms.txt',
+		},
+	},
+	applicationName: site.name,
+	description: site.description,
+	metadataBase: new URL(site.url),
+	openGraph: {
+		description: site.description,
+		locale: 'en_US',
+		siteName: site.name,
+		title: site.name,
+		type: 'website',
+		url: '/',
+	},
+	robots: {
+		follow: true,
+		index: true,
+	},
+	title: {
+		default: `${site.name}: ${site.tagline}`,
+		template: `%s · ${site.name}`,
+	},
+	twitter: {
+		card: 'summary_large_image',
+	},
 }
 
 export const viewport: Viewport = {
-	colorScheme: 'light',
-	initialScale: 1,
-	maximumScale: 1,
-	minimumScale: 1,
-	themeColor: '#FAFAFA',
-	userScalable: false,
-	viewportFit: 'contain',
+	colorScheme: 'light dark',
+	themeColor: [
+		{
+			color: '#fafafa',
+			media: '(prefers-color-scheme: light)',
+		},
+		{
+			color: '#111111',
+			media: '(prefers-color-scheme: dark)',
+		},
+	],
 }
 
-export default function Layout({ children }: PropsWithChildren): ReactNode {
+export default function RootLayout({ children }: { children: ReactNode }): ReactNode {
 	return (
 		<html lang="en">
-			<body className={`${nextFont.variable}`}>{children}</body>
+			<body>
+				<a
+					className="skip"
+					href="#main">
+					Skip to content
+				</a>
+				<header className="site-header">
+					<Link
+						className="brand"
+						href="/">
+						{site.name}
+					</Link>
+					<nav aria-label="Pillars">
+						{pillars.map((pillar) => (
+							<Link
+								href={`/${pillar.slug}` as Route}
+								key={pillar.slug}>
+								{pillar.title}
+							</Link>
+						))}
+					</nav>
+				</header>
+				<main id="main">{children}</main>
+				<footer className="site-footer">
+					<p>
+						{site.disclaimer} Targets Next.js {site.nextVersion}. Content updated <time dateTime={site.contentUpdated}>{site.contentUpdated}</time>.
+					</p>
+					<p>
+						For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/index.json">index.json</a> · any page as <code>.md</code>
+					</p>
+				</footer>
+			</body>
 		</html>
 	)
 }
