@@ -15,8 +15,7 @@
 		"next:info": "bun --bun next info 2>&1 | tail -n +2 > info.txt",
 		"size": "du -k -d 1 . | sort -nr > size.txt",
 		"start": "bun --bun server.js start",
-		"typecheck": "bun --bun next typegen && tsc --noEmit",
-		"unused": "bunx knip --no-exit-code 2>&1 | tail -n +2 > knip-report.txt"
+		"typecheck": "bun --bun next typegen && tsc --noEmit"
 	},
 	"browserslist": [
 		"> 0.5% in ID",
