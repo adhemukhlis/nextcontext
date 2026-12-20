@@ -6,6 +6,8 @@ An unofficial, distilled reference for Next.js 16, for developers and AI coding 
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, system fonts, no client code of its own
 
+Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)
+
 > Unofficial. Not affiliated with Vercel or the Next.js team.
 
 ## For agents
@@ -42,14 +44,18 @@ bun run build
 
 ## Configuration
 
-| Variable   | When       | Purpose                                                                                                                                                                 |
-| ---------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL` | build time | Public origin, such as `https://nextref.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Defaults to `http://localhost:3000` |
-| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                          |
+| Variable   | When       | Purpose                                                                                                                                                                                                                                 |
+| ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL` | build time | Public origin, such as `https://nextref.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Defaults to `https://nextcontext.vercel.app` on Vercel builds and `http://localhost:3000` elsewhere |
+| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                                                                                          |
 
 Pages are prerendered, so changing `SITE_URL` requires a rebuild.
 
 ## Deploy
+
+### Vercel
+
+Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and is deployed from `main`. Vercel builds use that domain as `SITE_URL` unless the project sets `SITE_URL` itself, so set it there if the domain changes. Headers, rewrites and 404s all work on Vercel with `output: 'standalone'`.
 
 ### Docker (Coolify or any container host)
 
