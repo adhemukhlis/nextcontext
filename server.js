@@ -1,10 +1,6 @@
-#!/usr/bin/env node
+const port = Bun.env.PORT || 3000
 
-const { spawn } = require('node:child_process')
-
-const port = process.env.PORT || 3000
-
-const mode = process.argv[2] || 'dev'
+const mode = Bun.argv[2] || 'dev'
 
 const commands = {
 	dev: [
@@ -36,9 +32,8 @@ if (!commands[mode]) {
 
 console.info(`🚀 Running: ${commands[mode].join(' ')}`)
 
-const child = spawn(commands[mode][0], commands[mode].slice(1), {
-	env: process.env,
-	stdio: 'inherit',
+Bun.spawn(commands[mode], {
+	stderr: 'inherit',
+	stdin: 'inherit',
+	stdout: 'inherit',
 })
-
-child.on('exit', (code) => process.exit(code ?? 0))
