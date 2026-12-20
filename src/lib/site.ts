@@ -5,7 +5,9 @@ export type Pillar = {
 	appliedHere: readonly string[]
 }
 
-const siteUrl = (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/+$/, '')
+// Public origin, baked in at build time. Vercel builds default to the production domain.
+const productionUrl = 'https://nextcontext.vercel.app'
+const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? productionUrl : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
 	contentUpdated: '2026-12-20',
