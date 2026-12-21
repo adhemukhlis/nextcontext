@@ -14,6 +14,8 @@ export type Doc = {
 	markdownPath: string
 	markdown: string
 	tokens: number
+	/** Last content change, YYYY-MM-DD, from frontmatter `updated`. */
+	updated: string
 }
 
 const contentDir = join(process.cwd(), 'content')
@@ -48,7 +50,7 @@ function parseFrontmatter(
 }
 
 function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>): string {
-	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\n\n${doc.body}\n`
+	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated}\n\n${doc.body}\n`
 }
 
 function loadDocs(): Doc[] {
@@ -67,6 +69,7 @@ function loadDocs(): Doc[] {
 				pillar: pillar.slug,
 				slug,
 				title: data.title ?? slug,
+				updated: data.updated ?? site.contentUpdated,
 			}
 			const markdown = toMarkdown(base)
 			docs.push({

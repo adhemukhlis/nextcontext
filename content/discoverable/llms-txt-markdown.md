@@ -3,6 +3,7 @@
 title: llms.txt and Markdown Endpoints
 description: Serve agents an llms.txt index, llms-full.txt, and per-page Markdown via .md URLs or the Accept header
 order: 3
+updated: 2026-12-20
 ---
 
 Decides how a Next.js site exposes clean Markdown to AI agents next to its HTML.

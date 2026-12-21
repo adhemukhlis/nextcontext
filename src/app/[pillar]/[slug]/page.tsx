@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<'/[pillar]/[slug]'>
 		description: doc.description,
 		openGraph: {
 			description: doc.description,
-			modifiedTime: site.contentUpdated,
+			modifiedTime: doc.updated,
 			title: doc.title,
 			type: 'article',
 			url: doc.path,
@@ -60,7 +60,7 @@ export default async function DocPage({ params }: PageProps<'/[pillar]/[slug]'>)
 					'@graph': [
 						{
 							'@type': 'TechArticle',
-							dateModified: site.contentUpdated,
+							dateModified: doc.updated,
 							description: doc.description,
 							headline: doc.title,
 							inLanguage: 'en',
@@ -106,7 +106,7 @@ export default async function DocPage({ params }: PageProps<'/[pillar]/[slug]'>)
 			<h1>{doc.title}</h1>
 			<p className="lead">{doc.description}</p>
 			<p className="meta">
-				~{doc.tokens} tokens · <a href={doc.markdownPath}>View as Markdown</a> · updated <time dateTime={site.contentUpdated}>{site.contentUpdated}</time>
+				~{doc.tokens} tokens · <a href={doc.markdownPath}>View as Markdown</a> · updated <time dateTime={doc.updated}>{doc.updated}</time>
 			</p>
 			<Markdown source={doc.body} />
 			<nav

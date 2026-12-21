@@ -3,6 +3,7 @@
 title: Sitemap, Robots and OG Images
 description: File-based metadata routes (sitemap.ts, robots.ts, opengraph-image.tsx, icon, generateSitemaps)
 order: 2
+updated: 2026-12-20
 ---
 
 Decides which metadata files to generate in code and how to keep them prerendered.

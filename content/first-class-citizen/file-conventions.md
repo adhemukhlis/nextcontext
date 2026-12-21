@@ -3,6 +3,7 @@
 title: File Conventions
 description: Use App Router special files for routing, loading, errors, and 404s
 order: 1
+updated: 2026-12-20
 ---
 
 Folders are URL segments; special files supply each segment's UI. Use them before custom code.

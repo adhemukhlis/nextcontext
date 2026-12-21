@@ -3,6 +3,7 @@
 title: Static Shell and PPR
 description: Partial Prerendering under Cache Components: a prerendered static shell with Suspense-streamed holes
 order: 1
+updated: 2026-12-20
 ---
 
 Under `cacheComponents: true` every page is PPR. Decide per region: static, cached, or streamed.

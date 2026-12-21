@@ -145,7 +145,7 @@ A snapshot loses everything that needs a server:
 
 ### CDN in front
 
-Next.js sets its own `Vary` header, which does not include `Accept`. A CDN must vary its cache key on `Accept` itself, or it may serve Markdown to browsers or HTML to agents. The `.md` URLs are not affected.
+Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML responses do not: Next.js sets their `Vary` header itself and overwrites `Vary` from `headers()`. A CDN must therefore key its cache on `Accept` for `/`, `/<pillar>` and `/<pillar>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
 
 ## How it works
 
@@ -164,7 +164,7 @@ How a request is served:
 1. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handler `/md/[pillar]/[slug]`.
 2. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
 3. `afterFiles` rewrites send any unknown pillar or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
-4. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
+4. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others), `Vary: Accept` on negotiated paths and a `Link: <…md>; rel="alternate"` header on HTML pages come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
 
 The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap scripts. A nonce-based CSP would force every page to render dynamically and lose the static shell.
 
@@ -177,6 +177,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
    title: Short Title
    description: One sentence, at most 140 characters
    order: 4
+   updated: 2026-12-20
    ---
 
    One or two sentences on what this page decides.

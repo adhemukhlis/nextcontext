@@ -27,13 +27,13 @@ Before finishing a change, run the lint, typecheck and build commands. CI runs t
 
 ## Content rules (`content/<pillar>/<slug>.md`)
 
-- Format: frontmatter (`title`, `description`, `order`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
+- Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. Check with `wc -c`.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
 - Follow the Constraints in README.md. Snippets are TypeScript and import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns` and, in testing pages, `@playwright/test` and `bun:test`. No other package, no Pages Router, no webpack or Babel config, no experimental API.
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.
-- When the content changes, update `site.contentUpdated` in `src/lib/site.ts`.
+- When a page changes, set its `updated` to today. It feeds the sitemap, JSON-LD, Open Graph, `index.json` and the Markdown header. Also update `site.contentUpdated` in `src/lib/site.ts`.
 
 ## Verifying behaviour
 
@@ -41,4 +41,5 @@ After `bun run build && PORT=3000 bun run start`, check:
 
 - `/<pillar>/<slug>.md` and `curl -H 'Accept: text/markdown' /<pillar>/<slug>` return `text/markdown`
 - `/nope`, `/<pillar>/nope` and `/<pillar>/<slug>/extra` return HTTP 404
-- HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`
+- HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`; page HTML also carries `Link: <…md>; rel="alternate"`
+- `/<pillar>/opengraph-image` and `/<pillar>/<slug>/opengraph-image` return `image/png`, and pages reference them in `og:image`

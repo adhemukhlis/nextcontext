@@ -3,6 +3,7 @@
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
 order: 3
+updated: 2026-12-20
 ---
 
 Run this list against a real production build before every launch.

@@ -3,6 +3,7 @@
 title: Route Handlers and Proxy
 description: Use route.ts for endpoints, next.config for static routing, proxy.ts for per-request logic
 order: 3
+updated: 2026-12-20
 ---
 
 Route Handlers serve HTTP endpoints; `proxy.ts` runs before routing. Pick the lightest tool.

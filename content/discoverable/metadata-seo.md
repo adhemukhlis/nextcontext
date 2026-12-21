@@ -3,6 +3,7 @@
 title: Metadata and SEO
 description: Static metadata vs generateMetadata, title templates, metadataBase, canonicals, JSON-LD under Cache Components
 order: 1
+updated: 2026-12-20
 ---
 
 Decides where page metadata lives and how it stays prerenderable under Cache Components.

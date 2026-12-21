@@ -3,6 +3,7 @@
 title: Self-Hosting with Docker
 description: Build a standalone image, run it as non-root behind a reverse proxy, and share cache and keys across instances
 order: 3
+updated: 2026-12-20
 ---
 
 Docker and `next start` support every feature. This page decides how to package the app and what multiple instances must share.

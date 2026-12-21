@@ -3,6 +3,7 @@
 title: Caching With Cache Components
 description: Opt in to caching with 'use cache', set lifetimes with cacheLife, and invalidate by tag
 order: 3
+updated: 2026-12-20
 ---
 
 With `cacheComponents: true`, nothing is cached until you opt in. This page decides what to cache and how to invalidate it.
