@@ -1,6 +1,31 @@
 # nextref
 
-An unofficial, distilled reference for Next.js 16, for developers and AI coding agents. It gives short normative rules and minimal snippets for the App Router with Cache Components. Every page is also available as Markdown and is indexed by `llms.txt`.
+An opinionated way to build with Next.js 16, as a website that AI coding agents and developers can read directly. It gives reference rules, guides and ready-to-load context for the App Router with Cache Components. Every page is also available as Markdown and is indexed by `llms.txt`.
+
+## Why this exists
+
+This overlaps with the official Next.js documentation on purpose. The official docs have to cover every feature, every option and every way that still works, including legacy ones. That breadth is right for a framework's docs, but it is a poor context for an agent: too much to load, several valid ways to do the same thing, and no answer to "which one should I use?" The result is code that is overloaded and inconsistent from one task to the next.
+
+Next.js itself is worth committing to. Its batteries are mature and complete, it is built for where the web is going, and it improves fast. nextref picks one way through it and states it firmly.
+
+**One way per decision.** For each decision there is one recommended approach, and alternatives appear only as a "don't". Legacy conventions are left out: no Pages Router, no `middleware.ts`, no route segment config.
+
+**No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextref describes the target state only. For a migration, it is the destination, not a step-by-step path.
+
+What that one way follows:
+
+- **Best practice**: what the Next.js team currently recommends
+- **First-class citizen**: framework features and file conventions over custom workarounds
+- **Modern**: the latest stable APIs (App Router, Server Components, Cache Components, `proxy.ts`)
+- **Ideal**: secure, static by default, and fast without extra tooling
+
+What the content aims to be:
+
+- **Lean**: each page is short enough to load whole, and covers only what you need to decide and act
+- **Consistent**: the same patterns and names on every page, so code an agent writes from one page fits code written from another
+- **Firm**: rules are stated as rules, not as options
+
+nextref does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
 - 15 pages across 5 pillars: Discoverable, Best Practice, First Class Citizen, Hardening, Optimization
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
