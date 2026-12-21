@@ -10,11 +10,11 @@ nextref is an agent-friendly website: a source AI agents can fetch directly for 
 
 It serves three kinds of content, all readable by people and fetchable as Markdown by agents:
 
-| Kind | Answers | Shape | Today |
-| --- | --- | --- | --- |
-| **Reference** | What is the rule? | Short normative page: rules, do/don't, snippet, gotchas, sources | 15 pages |
-| **Guide** | How do I build X? | Step-by-step implementation of a common feature, linking the reference pages it applies | none |
-| **Context** | What should my agent load? | Packs sized for a context window: `llms.txt`, per-pillar and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and pillar packs |
+| Kind          | Answers                    | Shape                                                                                                              | Today                    |
+| ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 15 pages                 |
+| **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | none                     |
+| **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-pillar and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and pillar packs |
 
 Every direction below serves one of three things: **cover** what agents get wrong, **prove** the content is correct, and **show** that it helps.
 
