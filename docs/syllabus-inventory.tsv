@@ -33,8 +33,8 @@ https://nextjs.org/docs/app/getting-started/route-handlers	2518	Route Handlers	s
 https://nextjs.org/docs/app/getting-started/server-and-client-components	5194	Server and Client Components	components	core	
 https://nextjs.org/docs/app/getting-started/upgrading	767	Upgrading	-	skip	target state only
 https://nextjs.org/docs/app/guides/adopting-partial-prefetching	6657	Adopting Partial Prefetching	navigation	core	
-https://nextjs.org/docs/app/guides/ai-models	1951	How to call AI models in your Next.js application	server	core	
-https://nextjs.org/docs/app/guides/analytics	1320	How to add analytics to your Next.js application	assets	core	
+https://nextjs.org/docs/app/guides/ai-models	1951	How to call AI models in your Next.js application	server	skip	needs the AI SDK package
+https://nextjs.org/docs/app/guides/analytics	1320	How to add analytics to your Next.js application	assets	core	useReportWebVitals only, no vendor package
 https://nextjs.org/docs/app/guides/authentication-with-cache-components	4518	How to implement authentication with Cache Components	security	core	
 https://nextjs.org/docs/app/guides/authentication	12090	How to implement authentication in Next.js	security	core	
 https://nextjs.org/docs/app/guides/backend-for-frontend	9798	How to use Next.js as a backend for your frontend	server	core	
@@ -73,7 +73,7 @@ https://nextjs.org/docs/app/guides/migrating-to-cache-components	11263	Migrating
 https://nextjs.org/docs/app/guides/multi-tenant	190	How to build multi-tenant apps in Next.js	server	core	
 https://nextjs.org/docs/app/guides/multi-zones	1811	How to build micro-frontends using multi-zones and Next.js	-	skip	niche for the opinionated core
 https://nextjs.org/docs/app/guides/offline-support	4114	Handling connectivity drops	-	skip	niche for the opinionated core
-https://nextjs.org/docs/app/guides/open-telemetry	4005	How to set up instrumentation with OpenTelemetry	operate	core	
+https://nextjs.org/docs/app/guides/open-telemetry	4005	How to set up instrumentation with OpenTelemetry	operate	skip	needs OpenTelemetry packages
 https://nextjs.org/docs/app/guides/optimizing-prefetching	6523	Optimizing prefetching	navigation	core	
 https://nextjs.org/docs/app/guides/optimizing-the-static-shell	8174	Optimizing the static shell	caching	core	
 https://nextjs.org/docs/app/guides/package-bundling	2946	Optimizing package bundling	foundations	core	
@@ -96,7 +96,7 @@ https://nextjs.org/docs/app/guides/single-page-applications	6671	How to build si
 https://nextjs.org/docs/app/guides/static-exports	2882	How to create a static export of your Next.js application	operate	dont	server output is the default
 https://nextjs.org/docs/app/guides/streaming	10922	Streaming	data	core	
 https://nextjs.org/docs/app/guides/tailwind-v3-css	766	How to install Tailwind CSS v3 in your Next.js application	assets	dont	one styling approach
-https://nextjs.org/docs/app/guides/third-party-libraries	3632	How to optimize third-party libraries	foundations	core	
+https://nextjs.org/docs/app/guides/third-party-libraries	3632	How to optimize third-party libraries	foundations	skip	@next/third-parties package
 https://nextjs.org/docs/app/guides/videos	4493	How to use and optimize videos	-	skip	niche for the opinionated core
 https://nextjs.org/docs/app/guides/view-transitions	5061	Designing view transitions	navigation	core	
 https://nextjs.org/docs/app/api-reference/cli/create-next-app	2039	create-next-app	foundations	core	
@@ -115,7 +115,7 @@ https://nextjs.org/docs/app/api-reference/adapters/routing-with-next-routing	669
 https://nextjs.org/docs/app/api-reference/adapters/runtime-integration	820	Runtime Integration	-	skip	for platform authors
 https://nextjs.org/docs/app/api-reference/adapters/testing-adapters	2464	Testing Adapters	-	skip	for platform authors
 https://nextjs.org/docs/app/api-reference/adapters/use-cases	274	Use Cases	-	skip	for platform authors
-https://nextjs.org/docs/app/api-reference/config/eslint	5009	ESLint Plugin	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/eslint	5009	ESLint Plugin	foundations	dont	Biome instead of ESLint
 https://nextjs.org/docs/app/api-reference/config	236	Configuration	-	skip	section index
 https://nextjs.org/docs/app/api-reference/config/typescript	5440	TypeScript	foundations	core	
 https://nextjs.org/docs/app/api-reference/components/font	6973	Font Module	assets	core	
@@ -267,7 +267,7 @@ https://nextjs.org/docs/app/api-reference/config/next-config-js/poweredByHeader	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/prefetchInlining	1156	prefetchInlining	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps	342	productionBrowserSourceMaps	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize	1027	proxyClientMaxBodySize	-	skip	niche or tuning option
-https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler	1156	reactCompiler	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler	1156	reactCompiler	foundations	dont	needs the babel-plugin-react-compiler package
 https://nextjs.org/docs/app/api-reference/config/next-config-js/reactMaxHeadersLength	351	reactMaxHeadersLength	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode	414	reactStrictMode	foundations	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects	3079	redirects	server	core	

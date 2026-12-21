@@ -12,6 +12,8 @@ Next.js itself is worth committing to. Its batteries are mature and complete, it
 
 **No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextref describes the target state only. For a migration, it is the destination, not a step-by-step path.
 
+**Agnostic of third-party packages.** The one way is built from Next.js, React and Web Platform APIs. A page never depends on a CSS framework, UI kit, auth library, ORM, i18n library, state library or data-fetching library. The only packages nextref assumes are **Biome** for lint and format, **Valibot** for validation and **date-fns** for dates. The App Router is the only router and Turbopack the only bundler: the Pages Router, webpack and Babel are out of scope.
+
 What that one way follows:
 
 - **Best practice**: what the Next.js team currently recommends

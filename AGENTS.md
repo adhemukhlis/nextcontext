@@ -30,6 +30,7 @@ Before finishing a change, run the lint, typecheck and build commands. CI runs t
 - Format: frontmatter (`title`, `description`, `order`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. Check with `wc -c`.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
+- Snippets import only from `next`, `react`, Web Platform APIs, `valibot` and `date-fns`. No other package, no Pages Router, no webpack or Babel config.
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.
 - When the content changes, update `site.contentUpdated` in `src/lib/site.ts`.
