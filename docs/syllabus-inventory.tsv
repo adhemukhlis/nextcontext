@@ -1,0 +1,320 @@
+url	tokens	title	module	decision	note
+https://nextjs.org/docs	882	Next.js Docs	-	skip	section index
+https://nextjs.org/docs/app/glossary	5922	Next.js Glossary	foundations	core	shared vocabulary
+https://nextjs.org/docs/app	551	App Router	-	skip	section index
+https://nextjs.org/docs/community/contribution-guide	1482	Docs Contribution Guide	-	skip	
+https://nextjs.org/docs/community	570	Next.js Community	-	skip	
+https://nextjs.org/docs/community/rspack	311	Rspack Integration	-	skip	
+https://nextjs.org/docs/architecture/accessibility	807	Accessibility	foundations	core	
+https://nextjs.org/docs/architecture/fast-refresh	1525	Fast Refresh	-	skip	internals
+https://nextjs.org/docs/architecture	258	Architecture	-	skip	section index
+https://nextjs.org/docs/architecture/nextjs-compiler	3749	Next.js Compiler	-	skip	internals
+https://nextjs.org/docs/architecture/supported-browsers	1252	Supported Browsers	foundations	core	
+https://nextjs.org/docs/app/api-reference/edge	7367	Edge Runtime	operate	dont	Edge runtime: use Node.js
+https://nextjs.org/docs/app/api-reference	368	API Reference	-	skip	section index
+https://nextjs.org/docs/app/api-reference/turbopack	11102	Turbopack	foundations	core	
+https://nextjs.org/docs/app/getting-started/caching	8266	Caching	caching	core	
+https://nextjs.org/docs/app/getting-started/css	2555	CSS	assets	core	
+https://nextjs.org/docs/app/getting-started/deploying	1754	Deploying	operate	core	
+https://nextjs.org/docs/app/getting-started/error-handling	3275	Error Handling	errors	core	
+https://nextjs.org/docs/app/getting-started/fetching-data	6204	Fetching Data	data	core	
+https://nextjs.org/docs/app/getting-started/fonts	1465	Font Optimization	assets	core	
+https://nextjs.org/docs/app/getting-started/images	1952	Image Optimization	assets	core	
+https://nextjs.org/docs/app/getting-started	935	Getting Started	-	skip	section index
+https://nextjs.org/docs/app/getting-started/installation	3569	Installation	foundations	core	
+https://nextjs.org/docs/app/getting-started/layouts-and-pages	3358	Layouts and Pages	routing	core	
+https://nextjs.org/docs/app/getting-started/linking-and-navigating	4706	Linking and Navigating	navigation	core	
+https://nextjs.org/docs/app/getting-started/metadata-and-og-images	3465	Metadata and OG images	discoverable	core	
+https://nextjs.org/docs/app/getting-started/mutating-data	4708	Mutating Data	mutations	core	
+https://nextjs.org/docs/app/getting-started/project-structure	5620	Project structure and organization	foundations	core	
+https://nextjs.org/docs/app/getting-started/proxy	1179	Proxy	server	core	
+https://nextjs.org/docs/app/getting-started/revalidating	2557	Revalidating	mutations	core	
+https://nextjs.org/docs/app/getting-started/route-handlers	2518	Route Handlers	server	core	
+https://nextjs.org/docs/app/getting-started/server-and-client-components	5194	Server and Client Components	components	core	
+https://nextjs.org/docs/app/getting-started/upgrading	767	Upgrading	-	skip	target state only
+https://nextjs.org/docs/app/guides/adopting-partial-prefetching	6657	Adopting Partial Prefetching	navigation	core	
+https://nextjs.org/docs/app/guides/ai-models	1951	How to call AI models in your Next.js application	server	core	
+https://nextjs.org/docs/app/guides/analytics	1320	How to add analytics to your Next.js application	assets	core	
+https://nextjs.org/docs/app/guides/authentication-with-cache-components	4518	How to implement authentication with Cache Components	security	core	
+https://nextjs.org/docs/app/guides/authentication	12090	How to implement authentication in Next.js	security	core	
+https://nextjs.org/docs/app/guides/backend-for-frontend	9798	How to use Next.js as a backend for your frontend	server	core	
+https://nextjs.org/docs/app/guides/background-jobs	4253	How to run background jobs and long-running tasks	server	core	
+https://nextjs.org/docs/app/guides/building	5774	Building your application	operate	core	
+https://nextjs.org/docs/app/guides/caching-without-cache-components	4156	Caching and Revalidating (Previous Model)	caching	dont	previous caching model
+https://nextjs.org/docs/app/guides/cdn-caching	2712	Using a CDN with Next.js	caching	core	
+https://nextjs.org/docs/app/guides/ci-build-caching	1344	How to configure Continuous Integration (CI) build caching	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/content-security-policy	4502	How to set a Content Security Policy (CSP) for your Next.js application	security	core	
+https://nextjs.org/docs/app/guides/css-in-js	2291	How to use CSS-in-JS libraries	assets	dont	one styling approach
+https://nextjs.org/docs/app/guides/custom-server	1336	How to set up a custom server in Next.js	operate	dont	use framework features
+https://nextjs.org/docs/app/guides/custom-webpack	704	How to use a custom webpack version in Next.js	operate	dont	use framework features
+https://nextjs.org/docs/app/guides/data-security	6185	How to think about data security in Next.js	security	core	
+https://nextjs.org/docs/app/guides/debugging	2129	How to use debugging tools with Next.js	quality	core	
+https://nextjs.org/docs/app/guides/deploying-to-platforms	2694	Deploying Next.js to different platforms	operate	core	
+https://nextjs.org/docs/app/guides/devtools	3617	How to use Next.js DevTools	quality	core	
+https://nextjs.org/docs/app/guides/draft-mode	3405	How to preview content with Draft Mode in Next.js	data	core	
+https://nextjs.org/docs/app/guides/environment-variables	3085	How to use environment variables in Next.js	foundations	core	
+https://nextjs.org/docs/app/guides/forms	4013	How to create forms with Server Actions	mutations	core	
+https://nextjs.org/docs/app/guides/how-revalidation-works	2543	How revalidation works in Next.js	mutations	core	
+https://nextjs.org/docs/app/guides/incremental-static-regeneration-cache-components	3793	Incremental Static Regeneration with Cache Components	caching	core	
+https://nextjs.org/docs/app/guides/incremental-static-regeneration	3614	How to implement Incremental Static Regeneration (ISR)	caching	dont	previous caching model
+https://nextjs.org/docs/app/guides	2869	Guides	-	skip	section index
+https://nextjs.org/docs/app/guides/instant-navigation	7955	Ensuring instant navigations	navigation	core	
+https://nextjs.org/docs/app/guides/instrumentation	1122	How to set up instrumentation	operate	core	
+https://nextjs.org/docs/app/guides/interactive-apps	10023	Building interactive apps	components	core	
+https://nextjs.org/docs/app/guides/internationalization	2982	Internationalization	routing	core	
+https://nextjs.org/docs/app/guides/json-ld	917	How to implement JSON-LD in your Next.js application	discoverable	core	
+https://nextjs.org/docs/app/guides/keeping-pages-static	4789	Keeping pages static	caching	core	
+https://nextjs.org/docs/app/guides/lazy-loading	4233	How to lazy load Client Components and libraries	components	core	
+https://nextjs.org/docs/app/guides/local-development	3344	How to optimize your local development environment	foundations	core	
+https://nextjs.org/docs/app/guides/mcp	1863	Connecting coding agents to the Next.js MCP server	quality	core	
+https://nextjs.org/docs/app/guides/mdx	4901	How to use markdown and MDX in Next.js	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/memory-usage	2064	How to optimize memory usage	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/migrating-to-cache-components	11263	Migrating to Cache Components	-	skip	target state only
+https://nextjs.org/docs/app/guides/multi-tenant	190	How to build multi-tenant apps in Next.js	server	core	
+https://nextjs.org/docs/app/guides/multi-zones	1811	How to build micro-frontends using multi-zones and Next.js	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/offline-support	4114	Handling connectivity drops	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/open-telemetry	4005	How to set up instrumentation with OpenTelemetry	operate	core	
+https://nextjs.org/docs/app/guides/optimizing-prefetching	6523	Optimizing prefetching	navigation	core	
+https://nextjs.org/docs/app/guides/optimizing-the-static-shell	8174	Optimizing the static shell	caching	core	
+https://nextjs.org/docs/app/guides/package-bundling	2946	Optimizing package bundling	foundations	core	
+https://nextjs.org/docs/app/guides/ppr-platform-guide	2101	Implementing Partial Prerendering on your platform	-	skip	for platform authors
+https://nextjs.org/docs/app/guides/prefetching	4208	Prefetching	navigation	core	
+https://nextjs.org/docs/app/guides/preserving-ui-state	6463	How Next.js preserves UI state with Activity	navigation	core	
+https://nextjs.org/docs/app/guides/preventing-flash-before-hydration	7416	How to prevent flash before hydration	components	core	
+https://nextjs.org/docs/app/guides/production-checklist	2782	How to optimize your Next.js application for production	operate	core	
+https://nextjs.org/docs/app/guides/progressive-web-apps	5614	How to build a Progressive Web Application (PWA) with Next.js	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/public-static-pages	2585	Building public pages	caching	core	
+https://nextjs.org/docs/app/guides/redirecting	4922	How to handle redirects in Next.js	navigation	core	
+https://nextjs.org/docs/app/guides/rendering-philosophy	2224	Next.js Rendering Philosophy	foundations	core	
+https://nextjs.org/docs/app/guides/request-insights	1169	Diagnosing slow development requests with Request Insights	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/sass	779	How to use Sass	assets	dont	one styling approach
+https://nextjs.org/docs/app/guides/scripts	2131	How to load and optimize scripts	assets	core	
+https://nextjs.org/docs/app/guides/self-hosting	4961	How to self-host your Next.js application	operate	core	
+https://nextjs.org/docs/app/guides/server-actions	3698	Server Actions and Mutations	mutations	core	
+https://nextjs.org/docs/app/guides/server-and-client-boundary	3962	The Server and Client Boundary	components	core	
+https://nextjs.org/docs/app/guides/single-page-applications	6671	How to build single-page applications with Next.js	operate	dont	server output is the default
+https://nextjs.org/docs/app/guides/static-exports	2882	How to create a static export of your Next.js application	operate	dont	server output is the default
+https://nextjs.org/docs/app/guides/streaming	10922	Streaming	data	core	
+https://nextjs.org/docs/app/guides/tailwind-v3-css	766	How to install Tailwind CSS v3 in your Next.js application	assets	dont	one styling approach
+https://nextjs.org/docs/app/guides/third-party-libraries	3632	How to optimize third-party libraries	foundations	core	
+https://nextjs.org/docs/app/guides/videos	4493	How to use and optimize videos	-	skip	niche for the opinionated core
+https://nextjs.org/docs/app/guides/view-transitions	5061	Designing view transitions	navigation	core	
+https://nextjs.org/docs/app/api-reference/cli/create-next-app	2039	create-next-app	foundations	core	
+https://nextjs.org/docs/app/api-reference/cli	275	CLI	-	skip	section index
+https://nextjs.org/docs/app/api-reference/cli/next	8131	next CLI	foundations	core	
+https://nextjs.org/docs/app/api-reference/adapters/api-reference	958	API Reference	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/configuration	239	Configuration	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/creating-an-adapter	942	Creating an Adapter	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets	970	Supporting Immutable Static Assets	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/implementing-ppr-in-an-adapter	1049	Implementing PPR in an Adapter	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters	629	Adapters	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/invoking-entrypoints	2312	Invoking Entrypoints	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/output-types	4561	Output Types	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/routing-information	492	Routing Information	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/routing-with-next-routing	669	"Routing with @next/routing"	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/runtime-integration	820	Runtime Integration	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/testing-adapters	2464	Testing Adapters	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/adapters/use-cases	274	Use Cases	-	skip	for platform authors
+https://nextjs.org/docs/app/api-reference/config/eslint	5009	ESLint Plugin	foundations	core	
+https://nextjs.org/docs/app/api-reference/config	236	Configuration	-	skip	section index
+https://nextjs.org/docs/app/api-reference/config/typescript	5440	TypeScript	foundations	core	
+https://nextjs.org/docs/app/api-reference/components/font	6973	Font Module	assets	core	
+https://nextjs.org/docs/app/api-reference/components/form	3122	Form Component	mutations	core	
+https://nextjs.org/docs/app/api-reference/components/image	15980	Image Component	assets	core	
+https://nextjs.org/docs/app/api-reference/components	317	Components	-	skip	section index
+https://nextjs.org/docs/app/api-reference/components/link	7357	Link Component	navigation	core	
+https://nextjs.org/docs/app/api-reference/components/script	3083	Script Component	assets	core	
+https://nextjs.org/docs/app/api-reference/directives	1625	Directives	-	skip	section index
+https://nextjs.org/docs/app/api-reference/directives/use-cache-private	2105	"use cache: private"	caching	core	
+https://nextjs.org/docs/app/api-reference/directives/use-cache-remote	6662	"use cache: remote"	caching	core	
+https://nextjs.org/docs/app/api-reference/directives/use-cache	8687	use cache	caching	core	
+https://nextjs.org/docs/app/api-reference/directives/use-client	1101	use client	components	core	
+https://nextjs.org/docs/app/api-reference/directives/use-server	1950	use server	mutations	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/default	1032	default.js	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/dynamic-routes	3997	Dynamic Route Segments	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/error	2951	error.js	errors	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/forbidden	634	forbidden.js	errors	watch	needs experimental authInterrupts
+https://nextjs.org/docs/app/api-reference/file-conventions	971	File-system conventions	-	skip	section index
+https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client	2594	instrumentation-client.js	operate	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation	1518	instrumentation.js	operate	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/intercepting-routes	1089	Intercepting Routes	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/layout	5484	layout.js	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/loading	2729	loading.js	data	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/mdx-components	546	mdx-components.js	-	skip	niche
+https://nextjs.org/docs/app/api-reference/file-conventions/not-found	2356	not-found.js	errors	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/page	2384	page.js	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/parallel-routes	4384	Parallel Routes	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/proxy-go	2212	proxy.go	-	skip	Go runtime, niche
+https://nextjs.org/docs/app/api-reference/file-conventions/proxy	7970	proxy.js	server	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/public-folder	422	public Folder	foundations	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-go	6113	route.go	-	skip	Go runtime, niche
+https://nextjs.org/docs/app/api-reference/file-conventions/route-groups	517	Route Groups	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route	5946	route.js	server	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/src-folder	595	src Folder	foundations	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/template	1403	template.js	routing	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/unauthorized	987	unauthorized.js	errors	watch	needs experimental authInterrupts
+https://nextjs.org/docs/app/api-reference/functions/after	3075	after	mutations	core	
+https://nextjs.org/docs/app/api-reference/functions/cacheLife	5963	cacheLife	caching	core	
+https://nextjs.org/docs/app/api-reference/functions/cacheTag	1979	cacheTag	caching	core	
+https://nextjs.org/docs/app/api-reference/functions/catchError	2246	catchError	errors	core	
+https://nextjs.org/docs/app/api-reference/functions/connection	1059	connection	data	core	
+https://nextjs.org/docs/app/api-reference/functions/cookies	3264	cookies	data	core	
+https://nextjs.org/docs/app/api-reference/functions/draft-mode	1516	draftMode	data	core	
+https://nextjs.org/docs/app/api-reference/functions/fetch	1726	fetch	data	dont	fetch cache options: use "use cache"
+https://nextjs.org/docs/app/api-reference/functions/forbidden	2517	forbidden	errors	watch	needs experimental authInterrupts
+https://nextjs.org/docs/app/api-reference/functions/generate-image-metadata	2023	generateImageMetadata	discoverable	core	
+https://nextjs.org/docs/app/api-reference/functions/generate-metadata	16144	generateMetadata	discoverable	core	
+https://nextjs.org/docs/app/api-reference/functions/generate-sitemaps	938	generateSitemaps	discoverable	core	
+https://nextjs.org/docs/app/api-reference/functions/generate-static-params	4848	generateStaticParams	routing	core	
+https://nextjs.org/docs/app/api-reference/functions/generate-viewport	3046	generateViewport	discoverable	core	
+https://nextjs.org/docs/app/api-reference/functions/headers	1173	headers	data	core	
+https://nextjs.org/docs/app/api-reference/functions/image-optimizer-transform	3899	next/experimental/image-optimizer-transform	-	skip	niche
+https://nextjs.org/docs/app/api-reference/functions/image-response	1697	ImageResponse	discoverable	core	
+https://nextjs.org/docs/app/api-reference/functions	1568	Functions	-	skip	section index
+https://nextjs.org/docs/app/api-reference/functions/io	1469	io	data	core	
+https://nextjs.org/docs/app/api-reference/functions/navigation	3819	navigation	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/next-request	1038	NextRequest	server	core	
+https://nextjs.org/docs/app/api-reference/functions/next-response	1687	NextResponse	server	core	
+https://nextjs.org/docs/app/api-reference/functions/next-root-params	4243	next/root-params	routing	core	
+https://nextjs.org/docs/app/api-reference/functions/not-found	2084	notFound	errors	core	
+https://nextjs.org/docs/app/api-reference/functions/permanentRedirect	1006	permanentRedirect	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/prefetch	2897	prefetch	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/redirect	2265	redirect	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/refresh	690	refresh	mutations	core	
+https://nextjs.org/docs/app/api-reference/functions/revalidatePath	2585	revalidatePath	mutations	core	
+https://nextjs.org/docs/app/api-reference/functions/revalidateTag	1845	revalidateTag	mutations	core	
+https://nextjs.org/docs/app/api-reference/functions/unauthorized	2840	unauthorized	errors	watch	needs experimental authInterrupts
+https://nextjs.org/docs/app/api-reference/functions/unstable_cache	1300	unstable_cache	caching	dont	previous caching model
+https://nextjs.org/docs/app/api-reference/functions/unstable_noStore	577	unstable_noStore	caching	dont	previous caching model
+https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow	917	unstable_rethrow	errors	core	
+https://nextjs.org/docs/app/api-reference/functions/updateTag	1679	updateTag	mutations	core	
+https://nextjs.org/docs/app/api-reference/functions/use-link-status	1878	useLinkStatus	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/use-offline	1498	useOffline	-	skip	niche
+https://nextjs.org/docs/app/api-reference/functions/use-params	993	useParams	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/use-pathname	1984	usePathname	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals	1782	useReportWebVitals	assets	core	
+https://nextjs.org/docs/app/api-reference/functions/use-router	2919	useRouter	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/use-search-params	3783	useSearchParams	navigation	core	
+https://nextjs.org/docs/app/api-reference/functions/use-selected-layout-segment	2092	useSelectedLayoutSegment	-	skip	niche
+https://nextjs.org/docs/app/api-reference/functions/use-selected-layout-segments	1516	useSelectedLayoutSegments	-	skip	niche
+https://nextjs.org/docs/app/api-reference/functions/use-server-inserted-html	1605	useServerInsertedHTML	-	skip	niche
+https://nextjs.org/docs/app/api-reference/functions/userAgent	864	userAgent	-	skip	niche
+https://nextjs.org/docs/app/guides/ai-agents	5504	How Next.js supports AI coding agents	quality	core	
+https://nextjs.org/docs/app/guides/ai-agents/react-introspection	962	Inspecting React components with agent-browser	quality	core	
+https://nextjs.org/docs/app/guides/client-side-data-fetching	1918	Client-side data fetching	data	dont	fetch on the server
+https://nextjs.org/docs/app/guides/client-side-data-fetching/swr	4359	How to fetch client-side data with SWR	data	dont	fetch on the server
+https://nextjs.org/docs/app/guides/client-side-data-fetching/tanstack-query	6213	How to fetch client-side data with TanStack Query	data	dont	fetch on the server
+https://nextjs.org/docs/app/guides/migrating/app-router-migration	9777	How to migrate from Pages to the App Router	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/migrating/from-create-react-app	5663	How to migrate from Create React App to Next.js	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/migrating/from-vite	5889	How to migrate from Vite to Next.js	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/migrating	269	Migrating	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/migrating/turbopack	14041	Migrating from webpack to Turbopack	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/testing/cypress	2144	How to set up Cypress with Next.js	quality	dont	one test stack
+https://nextjs.org/docs/app/guides/testing	663	Testing	quality	core	
+https://nextjs.org/docs/app/guides/testing/jest	2308	How to set up Jest with Next.js	quality	dont	one test stack
+https://nextjs.org/docs/app/guides/testing/playwright	3764	How to set up Playwright with Next.js	quality	core	
+https://nextjs.org/docs/app/guides/testing/vitest	1678	How to set up Vitest with Next.js	quality	core	
+https://nextjs.org/docs/app/guides/upgrading/agent-upgrade	3262	Upgrade with a coding agent	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/upgrading/codemods	5435	Codemods	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/upgrading	300	Upgrade Guides	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/upgrading/version-14	637	How to upgrade to version 14	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/upgrading/version-15	4938	How to upgrade to version 15	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/guides/upgrading/version-16	11820	How to upgrade to version 16	-	skip	target state only, no migration path
+https://nextjs.org/docs/app/api-reference/config/next-config-js/adapterPath	902	adapterPath	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/agentFeedback	1688	agentFeedback	quality	watch	experimental
+https://nextjs.org/docs/app/api-reference/config/next-config-js/agentRules	1057	agentRules	quality	watch	experimental
+https://nextjs.org/docs/app/api-reference/config/next-config-js/agentUpgrade	1420	agentUpgrade	quality	watch	experimental
+https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins	799	allowedDevOrigins	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/appDir	352	appDir	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/assetPrefix	738	assetPrefix	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/authInterrupts	572	authInterrupts	errors	watch	experimental flag
+https://nextjs.org/docs/app/api-reference/config/next-config-js/basePath	560	basePath	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheComponents	1619	cacheComponents	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheHandlers	7000	cacheHandlers	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheLife	1167	cacheLife	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/cacheMaxMemorySize	544	cacheMaxMemorySize	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/compress	472	compress	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/crossOrigin	337	crossOrigin	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/cssChunking	2489	cssChunking	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/deploymentId	1140	deploymentId	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/devIndicators	737	devIndicators	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/distDir	494	distDir	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/enablePrerenderSourceMaps	743	enablePrerenderSourceMaps	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/env	521	env	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/expireTime	325	expireTime	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/exportPathMap	1122	exportPathMap	operate	dont	server output is the default
+https://nextjs.org/docs/app/api-reference/config/next-config-js/exposeTestingApiInProductionBuild	1049	exposeTestingApiInProductionBuild	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/generateBuildId	379	generateBuildId	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/generateEtags	249	generateEtags	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/headers	3948	headers	server	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/htmlLimitedBots	1047	htmlLimitedBots	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/httpAgentOptions	289	httpAgentOptions	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/images	2096	images	assets	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/incrementalCacheHandlerPath	2122	Custom Next.js Cache Handler	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js	4702	next.config.js	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/inlineCss	1102	inlineCss	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationClientInject	851	instrumentationClientInject	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/instrumentationInject	889	instrumentationInject	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/logging	1212	logging	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/mdxRs	291	mdxRs	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/onDemandEntries	288	onDemandEntries	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports	463	optimizePackageImports	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/output	2640	output	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/outputHashSalt	450	outputHashSalt	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/pageExtensions	265	pageExtensions	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/partialPrefetching	1304	partialPrefetching	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/poweredByHeader	216	poweredByHeader	server	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/prefetchInlining	1156	prefetchInlining	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/productionBrowserSourceMaps	342	productionBrowserSourceMaps	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/proxyClientMaxBodySize	1027	proxyClientMaxBodySize	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler	1156	reactCompiler	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/reactMaxHeadersLength	351	reactMaxHeadersLength	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/reactStrictMode	414	reactStrictMode	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects	3079	redirects	server	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites	3655	rewrites	server	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/sassOptions	411	sassOptions	assets	dont	one styling approach
+https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions	1524	serverActions	mutations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/serverComponentsHmrCache	550	serverComponentsHmrCache	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/serverExternalPackages	803	serverExternalPackages	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/skipProxyUrlNormalize	1599	skipProxyUrlNormalize	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/skipTrailingSlashRedirect	1626	skipTrailingSlashRedirect	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/staleTimes	764	staleTimes	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/staticGeneration	468	"staticGeneration*"	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/supportsImmutableAssets	599	supportsImmutableAssets	operate	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/taint	1920	taint	security	watch	experimental
+https://nextjs.org/docs/app/api-reference/config/next-config-js/trailingSlash	446	trailingSlash	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/transpilePackages	752	transpilePackages	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack	5994	turbopack	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackChunking	2293	turbopackChunking	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackFileSystemCache	1015	Turbopack FileSystem Caching	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackGc	1255	turbopackGc	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackIgnoreIssue	1383	turbopack.ignoreIssue	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImports	961	turbopackLazyDynamicImports	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLazyDynamicImportsSSR	914	turbopackLazyDynamicImportsSSR	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackLocalPostcssConfig	721	turbopackLocalPostcssConfig	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackMemoryEviction	582	Turbopack Memory Eviction	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackPluginRuntimeStrategy	909	turbopackPluginRuntimeStrategy	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackRustReactCompiler	734	turbopackRustReactCompiler	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopackSeedCacheFromWorktree	1091	turbopackSeedCacheFromWorktree	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/typedRoutes	258	typedRoutes	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/typescript	632	typescript	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/urlImports	835	urlImports	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/useLightningcss	1907	useLightningcss	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/useOffline	1741	useOffline	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/useTypeScriptCli	764	useTypeScriptCli	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/webVitalsAttribution	606	webVitalsAttribution	-	skip	niche or tuning option
+https://nextjs.org/docs/app/api-reference/config/next-config-js/webpack	822	Custom Webpack Config	operate	dont	use framework features
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons	2747	favicon, icon, and apple-icon	discoverable	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata	688	Metadata Files API Reference	discoverable	core	metadata files overview
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata/manifest	690	manifest.json	discoverable	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image	5350	opengraph-image and twitter-image	discoverable	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots	1338	robots.txt	discoverable	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap	3661	sitemap.xml	discoverable	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/dynamicParams	496	dynamicParams	caching	dont	legacy segment config
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/ensureStatic	3703	ensureStatic	caching	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config	1383	Route Segment Config	caching	core	only the Cache Components options
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/instant	3021	instant	navigation	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/maxDuration	432	maxDuration	server	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/preferredRegion	649	preferredRegion (deprecated)	caching	dont	legacy segment config
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/prefetch	1532	prefetch	navigation	core	
+https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/runtime	420	runtime	caching	dont	legacy segment config
