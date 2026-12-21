@@ -213,7 +213,7 @@ https://nextjs.org/docs/app/guides/testing/cypress	2144	How to set up Cypress wi
 https://nextjs.org/docs/app/guides/testing	663	Testing	quality	core	
 https://nextjs.org/docs/app/guides/testing/jest	2308	How to set up Jest with Next.js	quality	dont	one test stack
 https://nextjs.org/docs/app/guides/testing/playwright	3764	How to set up Playwright with Next.js	quality	core	
-https://nextjs.org/docs/app/guides/testing/vitest	1678	How to set up Vitest with Next.js	quality	core	
+https://nextjs.org/docs/app/guides/testing/vitest	1678	How to set up Vitest with Next.js	quality	dont	bun test instead
 https://nextjs.org/docs/app/guides/upgrading/agent-upgrade	3262	Upgrade with a coding agent	-	skip	target state only, no migration path
 https://nextjs.org/docs/app/guides/upgrading/codemods	5435	Codemods	-	skip	target state only, no migration path
 https://nextjs.org/docs/app/guides/upgrading	300	Upgrade Guides	-	skip	target state only, no migration path

@@ -12,8 +12,6 @@ Next.js itself is worth committing to. Its batteries are mature and complete, it
 
 **No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextref describes the target state only. For a migration, it is the destination, not a step-by-step path.
 
-**Agnostic of third-party packages.** The one way is built from Next.js, React and Web Platform APIs. A page never depends on a CSS framework, UI kit, auth library, ORM, i18n library, state library or data-fetching library. The only packages nextref assumes are **Biome** for lint and format, **Valibot** for validation and **date-fns** for dates. The App Router is the only router and Turbopack the only bundler: the Pages Router, webpack and Babel are out of scope.
-
 What that one way follows:
 
 - **Best practice**: what the Next.js team currently recommends
@@ -26,6 +24,39 @@ What the content aims to be:
 - **Lean**: each page is short enough to load whole, and covers only what you need to decide and act
 - **Consistent**: the same patterns and names on every page, so code an agent writes from one page fits code written from another
 - **Firm**: rules are stated as rules, not as options
+
+## Constraints
+
+Every page follows these. They are what makes the one way concrete.
+
+**Scope**
+
+- App Router only. The Pages Router is out of scope.
+- Turbopack only. Webpack and Babel are out of scope: no `webpack` config, no Babel config or plugins.
+- Stable APIs only. Experimental and canary features wait on a watch list until they are stable.
+- No backward compatibility and no migration paths.
+
+**Packages**
+
+- Agnostic of third-party packages: no CSS framework, UI kit, auth library, ORM, i18n library, state library or data-fetching library.
+- Allowed: **Biome** (lint and format), **Valibot** (validation), **date-fns** (dates) and **Playwright** (end-to-end tests). For agent tooling, the Next.js MCP server (`next-devtools-mcp`) is allowed as the path for optimizing and improving an app.
+- Web Platform APIs before anything else: `fetch`, `Request`/`Response`, `FormData`, `URL`, Web Crypto, `Intl`.
+- `server-only` and `client-only` are imported without installing them; Next.js handles them internally.
+
+**Runtime and platform**
+
+- Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. Bun is not an officially supported Next.js runtime, so pages say so where it matters.
+- The Node.js runtime only, never Edge.
+- Cache Components is always on (`cacheComponents: true`).
+- Vendor-neutral: self-hosting first, no platform-specific APIs or `@vercel/*` packages.
+
+**Code**
+
+- TypeScript only, `strict`, with `typedRoutes`. No JavaScript snippets.
+- Server-first: no client state library, and initial data is never fetched on the client.
+- Valibot at every trust boundary: Server Actions, Route Handlers, `searchParams` and environment variables.
+- The Data Access Layer is shown against an interface, never a specific database or ORM.
+- date-fns for date arithmetic, `Intl.DateTimeFormat` for display.
 
 nextref does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 

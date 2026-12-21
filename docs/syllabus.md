@@ -4,19 +4,15 @@ Draft, 2026-12-21. The full topic structure of nextref, built from every page of
 
 ## Constraints
 
-Set by the maintainer; every module below follows them.
-
-- **App Router only.** The Pages Router is ignored.
-- **Turbopack only.** Webpack is ignored: no `webpack` config, no custom webpack, no Babel config or Babel plugins.
-- **Framework-agnostic of third-party packages.** Pages use Next.js, React and Web Platform APIs. The only allowed packages are **Biome** (lint and format), **Valibot** (validation) and **date-fns** (dates). No CSS framework, UI kit, auth library, ORM, i18n library, state library or data-fetching library.
+The syllabus follows the Constraints in the [README](../README.md#constraints): App Router and Turbopack only, stable APIs only, no third-party packages except Biome, Valibot, date-fns and Playwright (plus the Next.js MCP server for agent tooling), Bun everywhere, Cache Components on, TypeScript strict.
 
 ## From the docs to nextref
 
-|                                                                                            | Pages | Tokens (chars ÷ 4) |
-| ------------------------------------------------------------------------------------------ | ----- | ------------------ |
-| Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 319   | ~860,000           |
-| Kept as source material (`core`)                                                           | 179   | ~580,000           |
-| nextref target: ~50 reference pages at ~600 tokens                                         | ~50   | ~30,000            |
+|                                                                                            | Pages      | Tokens (chars ÷ 4) |
+| ------------------------------------------------------------------------------------------ | ---------- | ------------------ |
+| Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 319        | ~860,000           |
+| Kept as source material (`core`)                                                           | 178        | ~580,000           |
+| nextref today: one ~600-token page per decision (count follows the content, no quota)      | 50 drafted | ~30,000            |
 
 The Pages Router docs (168 pages, ~350,000 tokens) are left out entirely.
 
@@ -24,24 +20,24 @@ Every official page gets one decision:
 
 | Decision | Meaning                                                                                | Pages |
 | -------- | -------------------------------------------------------------------------------------- | ----- |
-| `core`   | Source for a nextref reference page or guide                                           | 179   |
-| `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 26    |
+| `core`   | Source for a nextref reference page or guide                                           | 178   |
+| `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 27    |
 | `watch`  | Experimental; left out until it is stable                                              | 9     |
 | `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 105   |
 
 ## Modules
 
-Ordered as a learning path: an agent or developer reading top to bottom builds an app in this order. Pages marked **(exists)** are already in `content/`; the rest are new. Slugs are working names.
+Ordered as a learning path: an agent or developer reading top to bottom builds an app in this order. There is no quota of modules or pages: a page exists only if it carries a decision the philosophy supports, and modules split or merge as the content needs. Pages marked **(exists)** are already in `content/`; the rest are new. Slugs are working names.
 
 ### 1. Foundations
 
-| Page                    | Decides                                                                                                               | Main sources                                          |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `project-setup`         | create-next-app with Bun, TypeScript, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`) | installation, next.config.js, typedRoutes, TypeScript |
-| `project-structure`     | Folder layout, colocation, private folders, where shared code lives                                                   | project-structure, src folder, public folder          |
-| `mental-model`          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                   | rendering-philosophy, glossary                        |
-| `environment-variables` | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                               | environment-variables, env                            |
-| `dependencies`          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                  | package-bundling                                      |
+| Page                    | Decides                                                                                                                                                                    | Main sources                                          |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| `project-setup`         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript |
+| `project-structure`     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder          |
+| `mental-model`          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                        |
+| `environment-variables` | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                            |
+| `dependencies`          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                      |
 
 ### 2. Routing
 
@@ -54,13 +50,13 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 3. Navigation
 
-| Page                        | Decides                                                                              | Main sources                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
-| `link-prefetching`          | `<Link>`, Partial Prefetching, the App Shell, the `prefetch` segment option          | Link, prefetching, optimizing-prefetching, adopting-partial-prefetching, partialPrefetching |
-| `instant-navigation`        | The `instant` option, loading boundaries, `useLinkStatus`                            | instant-navigation, instant, useLinkStatus                                                  |
-| `navigation-hooks`          | `useRouter`, `usePathname`, `useSearchParams`, `useParams`, and when not to use them | navigation, useRouter, usePathname, useSearchParams, useParams                              |
-| `redirects`                 | `redirect` vs `permanentRedirect` vs config redirects vs proxy                       | redirecting, redirect, permanentRedirect, redirects                                         |
-| `view-transitions-ui-state` | View transitions, state preserved with Activity                                      | view-transitions, preserving-ui-state                                                       |
+| Page                        | Decides                                                                                                                         | Main sources                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `link-prefetching`          | `<Link>`; when to turn on Partial Prefetching (`partialPrefetching`) and when not; the App Shell; the `prefetch` segment option | Link, prefetching, optimizing-prefetching, adopting-partial-prefetching, partialPrefetching |
+| `instant-navigation`        | The `instant` option, loading boundaries, `useLinkStatus`                                                                       | instant-navigation, instant, useLinkStatus                                                  |
+| `navigation-hooks`          | `useRouter`, `usePathname`, `useSearchParams`, `useParams`, and when not to use them                                            | navigation, useRouter, usePathname, useSearchParams, useParams                              |
+| `redirects`                 | `redirect` vs `permanentRedirect` vs config redirects vs proxy                                                                  | redirecting, redirect, permanentRedirect, redirects                                         |
+| `view-transitions-ui-state` | View transitions, state preserved with Activity                                                                                 | view-transitions, preserving-ui-state                                                       |
 
 ### 4. Server and Client Components
 
@@ -149,13 +145,13 @@ The existing `route-handlers-proxy` page splits into the first two.
 
 ### 14. Quality and agents
 
-| Page                 | Decides                                                                 | Main sources                        |
-| -------------------- | ----------------------------------------------------------------------- | ----------------------------------- |
-| `testing`            | One test stack (see open decisions)                                     | testing, vitest, playwright         |
-| `debugging-devtools` | Debugger setup, Next.js DevTools                                        | debugging, devtools                 |
-| `coding-agents`      | The Next.js MCP server, agent introspection, pointing agents at nextref | ai-agents, mcp, react-introspection |
+| Page                 | Decides                                                                                                          | Main sources                        |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `testing`            | `bun test` for units, Playwright for end-to-end                                                                  | testing, vitest, playwright         |
+| `debugging-devtools` | Debugger setup, Next.js DevTools                                                                                 | debugging, devtools                 |
+| `coding-agents`      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextref | ai-agents, mcp, react-introspection |
 
-Total: 50 reference pages. 14 existing pages map directly and `route-handlers-proxy` splits in two, so 35 are new.
+Drafted: 50 reference pages. 14 existing pages map directly and `route-handlers-proxy` splits in two, so 35 are new. The count is a snapshot, not a target.
 
 ## Guides
 
@@ -183,7 +179,7 @@ These official topics appear only as a "don't" line inside the page that covers 
 | Static export, SPA mode                                                                                    | Server output, prerendered by default                            | deploying            |
 | SWR or TanStack Query for initial data                                                                     | Fetch in Server Components                                       | data-fetching        |
 | CSS-in-JS, Sass, Tailwind v3                                                                               | The chosen styling approach                                      | styling              |
-| Jest, Cypress                                                                                              | The chosen test stack                                            | testing              |
+| Jest, Cypress, Vitest                                                                                      | `bun test`, Playwright                                           | testing              |
 | Webpack config, Babel config, React Compiler (a Babel plugin)                                              | Turbopack defaults                                               | project-setup        |
 | ESLint and `eslint-config-next`                                                                            | Biome                                                            | project-setup        |
 | Tailwind or any CSS framework, UI kits                                                                     | Global CSS and CSS Modules                                       | styling              |
@@ -195,33 +191,20 @@ These official topics appear only as a "don't" line inside the page that covers 
 
 ## Watch list (experimental)
 
-Left out until stable, then reconsidered: `authInterrupts` (so `forbidden()`, `unauthorized()` and their files), `taint`, `agentRules`, `agentFeedback`, `agentUpgrade`.
+Stable APIs only, so these are left out until stable, then reconsidered: `authInterrupts` (so `forbidden()`, `unauthorized()` and their files), `taint`, `agentRules`, `agentFeedback`, `agentUpgrade`.
 
-## Open decisions
+## Decisions
 
-These shape whole modules, so they come before writing pages. Settled by the constraints: linting (Biome), validation (Valibot), dates (date-fns), styling (built-in CSS), no auth or ORM library.
+Settled with the maintainer on 2026-12-21:
 
-1. **Structure**: replace the five pillars with these 14 modules, or keep the pillars and tag modules inside them. Recommended: modules as the navigation, since the pillars already live in the README as the principles every page follows.
-2. **Testing**: every test runner is a package. Options: `bun test` for units (built into Bun, no package) plus Playwright as a fourth allowed package for end-to-end; `bun test` only; or no testing module.
-3. **Partial Prefetching**: recommend `partialPrefetching: true` for every app, or leave the default.
-4. **Proposed constraints**: see below.
-
-### Proposed constraints
-
-Candidates the maintainer has not ruled on yet:
-
-| Constraint                                                                                              | Why                                                                    |
-| ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Stable APIs only; experimental and canary features stay on the watch list                               | Keeps rules from breaking on a minor release                           |
-| Cache Components always on                                                                              | Every caching and rendering rule assumes it                            |
-| Node.js runtime only, no Edge                                                                           | Edge is deprecated for segments; one runtime                           |
-| Bun as package manager and script runner; production runtime decided separately                         | Bun runs Next.js but is not an officially supported production runtime |
-| TypeScript only, strict, with `typedRoutes`; no JavaScript snippets                                     | Halves snippet size and catches route typos                            |
-| Server-first: no client state library, no client data fetching for initial data                         | Follows from agnostic plus Server Components                           |
-| Web Platform APIs before packages: `fetch`, `Request`/`Response`, `FormData`, `URL`, Web Crypto, `Intl` | Makes "agnostic" concrete                                              |
-| `server-only` and `client-only` imports without installing them                                         | Next.js handles them internally                                        |
-| Database-agnostic: the DAL is shown against an interface, never a specific database or ORM              | Agnostic stance applied to data                                        |
-| Vendor-neutral deployment: self-hosting first, no platform-specific APIs                                | Same app runs on any host                                              |
-| Valibot at every trust boundary: Server Actions, Route Handlers, `searchParams`, environment variables  | One validation rule everywhere                                         |
-| date-fns for date arithmetic, `Intl.DateTimeFormat` for display                                         | Two date tools with clear roles                                        |
-| No Next.js MCP server in recommendations (it is the `next-devtools-mcp` package)                        | Applies the package rule to agent tooling                              |
+| Question                            | Decision                                                                                     |
+| ----------------------------------- | -------------------------------------------------------------------------------------------- |
+| Structure                           | Learning path by topic, no quota of modules or pages                                         |
+| Testing                             | `bun test` for units, Playwright for end-to-end                                              |
+| Partial Prefetching                 | No blanket rule: the page states when to turn it on and when not                             |
+| Bun                                 | Bun everywhere, including production; say it is not an officially supported runtime          |
+| Next.js MCP server                  | Allowed as agent tooling, the path for optimizing and improving                              |
+| Linting, validation, dates, styling | Biome, Valibot, date-fns with `Intl`, built-in CSS                                           |
+| Runtime and platform                | Stable APIs only, Cache Components on, Node.js runtime, vendor-neutral                       |
+| Code                                | TypeScript strict only, server-first, Web Platform APIs first, `server-only` without install |
+| Data                                | Database-agnostic DAL, Valibot at every trust boundary                                       |
