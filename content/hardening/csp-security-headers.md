@@ -3,10 +3,10 @@
 title: CSP and Security Headers
 description: Ship a static CSP and baseline headers from next.config.ts; reserve nonces for strict policies
 order: 2
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
-This page decides between a static CSP and a per-request nonce, plus the baseline headers.
+Decides between a static CSP and a per-request nonce, plus the baseline headers.
 
 ## Rules
 
@@ -21,7 +21,6 @@ This page decides between a static CSP and a per-request nonce, plus the baselin
 | If you need | Use | Why |
 | --- | --- | --- |
 | Static shell, CDN caching | Static CSP | No per-request work |
-| Strict CSP, keep prerender | `experimental.sri` | Build-time hashes |
 | No `'unsafe-inline'` at all | Nonce in `proxy.ts` | Loses shell and ISR |
 
 ## Snippet

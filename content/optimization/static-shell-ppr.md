@@ -3,17 +3,17 @@
 title: Static Shell and PPR
 description: Partial Prerendering under Cache Components: a prerendered static shell with Suspense-streamed holes
 order: 1
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
-Under `cacheComponents: true` every page is PPR. Decide per region: static, cached, or streamed.
+With Cache Components every page is PPR. Decide per region: static, cached or streamed.
 
 ## Rules
 
 - Keep data-free UI outside `<Suspense>` so it lands in the **static shell**.
 - Read `params`, `searchParams`, `cookies()`, `headers()` or uncached data only below a `<Suspense>`.
 - Add `'use cache'` with `cacheLife` to reusable reads so they prerender, not stream.
-- Wrap the smallest region that suspends, with a same-size skeleton.
+- Wrap the smallest suspending region with a same-size skeleton.
 - Return at least one param from `generateStaticParams`; an empty array fails the build.
 - Set `partialPrefetching: true`; add `<Link prefetch={true}>` only where URL data must be ready pre-click.
 
@@ -23,13 +23,14 @@ Under `cacheComponents: true` every page is PPR. Decide per region: static, cach
 | --- | --- | --- |
 | `○` Static | Full HTML prerendered | None |
 | `◐` Partial Prerender | Shell plus streamed content | Expected with request data |
-| `ƒ` Dynamic | Empty prerender | Add a boundary or cache if unintended |
+| `ƒ` Dynamic | Empty prerender | Add a boundary or cache |
 
 ## Snippet
 
 ```tsx
 // app/products/[id]/page.tsx
 import { Suspense } from 'react'
+import { db } from '@/lib/db'
 
 export const generateStaticParams = () => [
 	{
@@ -39,7 +40,7 @@ export const generateStaticParams = () => [
 
 async function getProduct(id: string) {
 	'use cache'
-	return db.product.find(id)
+	return db.getProduct(id)
 }
 
 async function Product({ params }: Pick<PageProps<'/products/[id]'>, 'params'>) {

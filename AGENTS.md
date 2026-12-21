@@ -9,11 +9,14 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun install --frozen-lockfile`: install
 - `bun run dev`: dev server
 - `bunx biome ci .`: lint and format check (`bun run fix` applies safe fixes)
+- `bun run check`: content lint and snippet typecheck (`check:content`, `check:snippets`)
+- `bun run check:links`: external links in `content/` resolve (network; weekly in CI)
+- `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
 - `bun run build`: production build. Every route must stay prerendered (○, ● or ◐ in the route table, never ƒ)
 - `bun run export`: static snapshot to `out/`, after a build
 
-Before finishing a change, run the lint, typecheck and build commands. CI runs the same three.
+Before finishing a change, run lint, `bun run check`, typecheck and build. CI runs the same four.
 
 ## Hard constraints
 
@@ -28,8 +31,9 @@ Before finishing a change, run the lint, typecheck and build commands. CI runs t
 ## Content rules (`content/<pillar>/<slug>.md`)
 
 - Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
-- Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. Check with `wc -c`.
+- Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
+- Snippets must type-check: `bun run check:snippets` compiles every `ts`/`tsx` fence. Import placeholders from `@/lib/...` instead of using undeclared helpers.
 - Follow the Constraints in README.md. Snippets are TypeScript and import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns` and, in testing pages, `@playwright/test` and `bun:test`. No other package, no Pages Router, no webpack or Babel config, no experimental API.
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.

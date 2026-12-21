@@ -318,3 +318,4 @@ https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/
 https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/preferredRegion	649	preferredRegion (deprecated)	caching	dont	legacy segment config
 https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/prefetch	1532	prefetch	navigation	core	
 https://nextjs.org/docs/app/api-reference/file-conventions/route-segment-config/runtime	420	runtime	caching	dont	legacy segment config
+https://nextjs.org/docs/app/api-reference/adapters/supported-providers	0	Supported Providers	-	skip	for platform authors

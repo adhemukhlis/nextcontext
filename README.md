@@ -96,9 +96,12 @@ Checks (CI runs the same ones on pushes and pull requests to `main`):
 
 ```bash
 bunx biome ci .      # lint and format (Biome)
+bun run check        # content lint + snippet typecheck
 bun run typecheck    # route types + TypeScript 7
 bun run build
 ```
+
+A weekly workflow also runs `bun run check:links` (source links resolve) and `bun run docs:inventory` (official docs pages added or removed since `docs/syllabus-inventory.tsv`).
 
 ## Configuration
 

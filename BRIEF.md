@@ -23,7 +23,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 - 15 reference pages across 5 pillars, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt`, per-pillar packs, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
-- Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 319 official App Router docs pages
+- Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
 - Deployed on Vercel at nextcontext.vercel.app; Docker and static snapshot supported
 - Content correctness relies on manual review only
 
@@ -46,6 +46,8 @@ Settle before the phase that needs them; none blocks phase 1.
 
 ### Phase 1. Guardrails
 
+Status: done 2026-12-21. Content lint, constraint lint and snippet typecheck run in CI; links and the docs inventory run weekly. Until phase 2, the `Do / Don't` or `Decision` section is optional.
+
 The more pages there are, the more it costs to keep them correct, so the checks come before the 35 new pages.
 
 1. **Content lint** (`scripts/check-content.ts`, in CI): frontmatter `title`, `description` (≤ 140 characters), `order`, `updated`; file ≤ ~2,300 characters; section order; the renderer's Markdown subset only; at least one nextjs.org source.
@@ -62,8 +64,9 @@ Done when CI fails on an over-budget page, a forbidden import, a legacy API in a
 2. URLs become `/<module>/<slug>`; navigation, breadcrumbs, `llms.txt` sections, per-module packs, sitemap, Open Graph images and the 404 rules follow.
 3. Redirect every old URL (HTML, `.md`, pillar `llms.txt`) with a 308 in `next.config.ts`, if phase 0 decides so.
 4. Split `route-handlers-proxy` into `route-handlers` and `proxy`.
-5. Bring the 14 existing pages in line with the constraints and 16.5: TypeScript-only snippets, Valibot, "Don't" lines from the syllabus map, Partial Prefetching and App Shell where relevant.
-6. Update README (pillars become the principles, not the navigation), AGENTS and `index.json`.
+5. Make the `Do / Don't` or `Decision` section required again in `scripts/check-content.ts`, and give the pages that lack it their "Don't" lines.
+6. Bring the 14 existing pages in line with the constraints and 16.5. Known: `static-shell-ppr` states `partialPrefetching: true` as a blanket rule, but the decision is to explain when to use it and when not. TypeScript-only snippets, Valibot, "Don't" lines from the syllabus map, Partial Prefetching and App Shell where relevant.
+7. Update README (pillars become the principles, not the navigation), AGENTS and `index.json`.
 
 Done when every old URL redirects or 404s as decided, every page passes phase 1, and the route table has no ƒ.
 

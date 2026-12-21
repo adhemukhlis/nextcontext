@@ -10,7 +10,7 @@ The syllabus follows the Constraints in the [README](../README.md#constraints): 
 
 |                                                                                            | Pages      | Tokens (chars ÷ 4) |
 | ------------------------------------------------------------------------------------------ | ---------- | ------------------ |
-| Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 319        | ~860,000           |
+| Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 320        | ~860,000           |
 | Kept as source material (`core`)                                                           | 178        | ~580,000           |
 | nextref today: one ~600-token page per decision (count follows the content, no quota)      | 50 drafted | ~30,000            |
 
@@ -23,7 +23,7 @@ Every official page gets one decision:
 | `core`   | Source for a nextref reference page or guide                                           | 178   |
 | `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 27    |
 | `watch`  | Experimental; left out until it is stable                                              | 9     |
-| `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 105   |
+| `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 106   |
 
 ## Modules
 

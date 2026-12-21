@@ -38,6 +38,12 @@ jobs:
    - name: Lint (Biome)
      run: bunx biome ci .
 
+   - name: Content lint
+     run: bun run check:content
+
+   - name: Snippet typecheck
+     run: bun run check:snippets
+
    - name: Typecheck (TypeScript 7)
      run: bun run typecheck
 
