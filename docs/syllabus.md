@@ -31,13 +31,13 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 1. Foundations
 
-| Page                    | Decides                                                                                                                                                                    | Main sources                                          |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `project-setup`         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript |
-| `project-structure`     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder          |
-| `mental-model`          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                        |
-| `environment-variables` | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                            |
-| `dependencies`          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                      |
+| Page                    | Decides                                                                                                                                                                    | Main sources                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `project-setup`         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript, next CLI, Turbopack, supported browsers, accessibility |
+| `project-structure`     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder                                                                  |
+| `mental-model`          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                                                                                |
+| `environment-variables` | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                                                                                    |
+| `dependencies`          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                                                                              |
 
 ### 2. Routing
 
@@ -95,10 +95,9 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 8. Errors
 
-| Page             | Decides                                                                          | Main sources                                           |
-| ---------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `error-handling` | Expected errors as return values, uncaught errors in `error.tsx` or `catchError` | error-handling, error.js, catchError, unstable_rethrow |
-| `not-found`      | `notFound()` and `not-found.tsx`, real 404 status                                | not-found.js, notFound                                 |
+| Page             | Decides                                                                                                                                   | Main sources                                                                   |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `error-handling` | Expected errors as return values, uncaught errors in `error.tsx` or `catchError`, `notFound()` with `not-found.tsx` and a real 404 status | error-handling, error.js, catchError, unstable_rethrow, not-found.js, notFound |
 
 ### 9. Security
 
@@ -151,7 +150,7 @@ The existing `route-handlers-proxy` page splits into the first two.
 | `debugging-devtools` | Debugger setup, Next.js DevTools                                                                                 | debugging, devtools                 |
 | `coding-agents`      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextref | ai-agents, mcp, react-introspection |
 
-Drafted: 50 reference pages. 14 existing pages map directly and `route-handlers-proxy` splits in two, so 35 are new. The count is a snapshot, not a target.
+Drafted: 49 reference pages. 14 existing pages map directly and `route-handlers-proxy` splits in two, so 34 are new. The count is a snapshot, not a target.
 
 ## Guides
 
@@ -208,3 +207,6 @@ Settled with the maintainer on 2026-12-21:
 | Runtime and platform                | Stable APIs only, Cache Components on, Node.js runtime, vendor-neutral                       |
 | Code                                | TypeScript strict only, server-first, Web Platform APIs first, `server-only` without install |
 | Data                                | Database-agnostic DAL, Valibot at every trust boundary                                       |
+| Foundations sources                 | Accessibility, supported browsers, the CLI and Turbopack fold into `project-setup`           |
+| Errors module                       | One `error-handling` page, `not-found` merged into it                                        |
+| Thin pages                          | Merge candidates (`after`, `dependencies`) are decided while writing them in phase 3         |

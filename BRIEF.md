@@ -33,22 +33,23 @@ Six phases, in order. Each phase lands on `development` and reaches `main` throu
 
 ### Phase 0. Remaining decisions
 
-Settle before the phase that needs them; none blocks phase 1.
+Decided with the maintainer on 2026-12-22, except the first row.
 
-| Decision                                                                                                         | Needed by            |
-| ---------------------------------------------------------------------------------------------------------------- | -------------------- |
-| Old pillar URLs: 308 redirects to the new module URLs (recommended) or let them break                            | Phase 2              |
-| Guide budget and placement: for example ~1,500 tokens under `/guides/<slug>`                                     | Phase 4              |
-| AI crawler policy in `robots.txt`: explicitly allow GPTBot, ClaudeBot, PerplexityBot and others, or stay generic | Phase 5              |
-| Name and domain: `nextref` vs `nextcontext`, and a custom domain                                                 | Before announcing    |
-| Version policy: latest Next.js minor only, or versioned paths once 16.6 or 17 ships                              | Next Next.js release |
-| Eval runner: which agent and model, in CI or by hand                                                             | Phase 6              |
+| Question                                  | Decision                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Old pillar URLs after the move to modules | **Open**: explained to the maintainer, decision pending. Needed by phase 2                  |
+| Guide budget and placement                | ~1,500 tokens under `/guides/<slug>`, with its own `llms.txt` section                       |
+| AI crawler policy in `robots.txt`         | Explicitly allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) |
+| Name and domain                           | **nextcontext** for the repo, the site name and the domain                                  |
+| Version policy                            | Latest Next.js minor only; content is updated in place on each release                      |
+| Eval runner                               | By hand, with Sonnet                                                                        |
+| `Vary: Accept` on HTML                    | Accept the limitation (Next.js overwrites `Vary` on HTML); no `proxy.ts` for it             |
 
 ### Phase 1. Guardrails
 
 Status: done 2026-12-21. Content lint, constraint lint and snippet typecheck run in CI; links and the docs inventory run weekly. Until phase 2, the `Do / Don't` or `Decision` section is optional.
 
-The more pages there are, the more it costs to keep them correct, so the checks come before the 35 new pages.
+The more pages there are, the more it costs to keep them correct, so the checks come before the 34 new pages.
 
 1. **Content lint** (`scripts/check-content.ts`, in CI): frontmatter `title`, `description` (≤ 140 characters), `order`, `updated`; file ≤ ~2,300 characters; section order; the renderer's Markdown subset only; at least one nextjs.org source.
 2. **Constraint lint** (same script): snippets import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns`, `@playwright/test` and `bun:test`; no legacy APIs (`export const dynamic`, `revalidate`, `fetchCache`, `runtime`, `middleware.ts`, `getServerSideProps`, `unstable_cache`) outside "Don't" lines.
@@ -60,31 +61,32 @@ Done when CI fails on an over-budget page, a forbidden import, a legacy API in a
 
 ### Phase 2. Restructure from pillars to modules
 
-1. Replace `pillars` with `modules` in `src/lib/site.ts`, in learning-path order, and move `content/<pillar>/` to `content/<module>/`.
-2. URLs become `/<module>/<slug>`; navigation, breadcrumbs, `llms.txt` sections, per-module packs, sitemap, Open Graph images and the 404 rules follow.
-3. Redirect every old URL (HTML, `.md`, pillar `llms.txt`) with a 308 in `next.config.ts`, if phase 0 decides so.
-4. Split `route-handlers-proxy` into `route-handlers` and `proxy`.
-5. Make the `Do / Don't` or `Decision` section required again in `scripts/check-content.ts`, and give the pages that lack it their "Don't" lines.
-6. Bring the 14 existing pages in line with the constraints and 16.5. Known: `static-shell-ppr` states `partialPrefetching: true` as a blanket rule, but the decision is to explain when to use it and when not. TypeScript-only snippets, Valibot, "Don't" lines from the syllabus map, Partial Prefetching and App Shell where relevant.
-7. Update README (pillars become the principles, not the navigation), AGENTS and `index.json`.
+1. Rename the project to **nextcontext**: `site.name`, README, `package.json`, titles and Open Graph. Renaming the GitHub repository is a manual step for the maintainer.
+2. Replace `pillars` with `modules` in `src/lib/site.ts`, in learning-path order, and move `content/<pillar>/` to `content/<module>/`.
+3. URLs become `/<module>/<slug>`; navigation, breadcrumbs, `llms.txt` sections, per-module packs, sitemap, Open Graph images and the 404 rules follow.
+4. Redirect every old URL (HTML, `.md`, pillar `llms.txt`) with a 308 in `next.config.ts`, if phase 0 decides so.
+5. Split `route-handlers-proxy` into `route-handlers` and `proxy`.
+6. Make the `Do / Don't` or `Decision` section required again in `scripts/check-content.ts`, and give the pages that lack it their "Don't" lines.
+7. Bring the 14 existing pages in line with the constraints and 16.5: TypeScript-only snippets, Valibot, "Don't" lines from the syllabus map, Partial Prefetching and App Shell where relevant. Known: `static-shell-ppr` states `partialPrefetching: true` as a blanket rule, but the decision is to explain when to use it and when not.
+8. Update README (pillars become the principles, not the navigation), AGENTS and `index.json`.
 
 Done when every old URL redirects or 404s as decided, every page passes phase 1, and the route table has no ƒ.
 
 ### Phase 3. Reference pages, module by module
 
-Write the 35 new pages from the syllabus, one pull request per module. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
+Write the 34 new pages from the syllabus, one pull request per module. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
 
 Order, by how often agents get it wrong and how much else depends on it:
 
 1. Foundations (`project-setup`, `project-structure`, `mental-model`, `environment-variables`, `dependencies`)
 2. Caching and Data (`cache-life-tags`, `private-remote-caches`, `keeping-pages-static`, `cdn-caching`, `streaming-suspense`, `request-apis`)
-3. Mutations and Errors (`forms`, `revalidation`, `after`, `error-handling`, `not-found`)
+3. Mutations and Errors (`forms`, `revalidation`, `after`, `error-handling`)
 4. Routing and Navigation (`dynamic-routes`, `parallel-intercepting-routes`, `internationalization`, `link-prefetching`, `instant-navigation`, `navigation-hooks`, `redirects`, `view-transitions-ui-state`)
 5. Components and Security (`interactivity`, `authentication`)
 6. Server endpoints (`backend-for-frontend`)
 7. Assets, Operate and Quality (`styling`, `web-vitals-analytics`, `deploying`, `observability`, `testing`, `debugging-devtools`, `coding-agents`)
 
-While writing, merge pages that turn out too thin (candidates: `after`, `not-found`, `dependencies`); the syllabus has no quota.
+While writing, merge pages that turn out too thin (candidates: `after`, `dependencies`); the syllabus has no quota.
 
 Done when every syllabus page exists or was merged on purpose, and the syllabus is updated to match.
 
