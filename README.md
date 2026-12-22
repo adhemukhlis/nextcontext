@@ -136,7 +136,13 @@ docker build --build-arg SITE_URL=https://nextcontext.example.com -t nextcontext
 docker run -p 3000:3000 nextcontext
 ```
 
-The image is multi-stage: Bun installs and builds, then the runtime stage copies only `output: 'standalone'`, `.next/static` and `public`, and runs `bun server.js` as the non-root `bun` user. In Coolify, choose the Dockerfile build pack, set `SITE_URL` as a build variable, and expose port 3000.
+The image is multi-stage: Bun installs, builds and compiles, and the runtime stage holds one executable on a distroless base, run as a non-root user. `scripts/compile.ts` (`bun run compile`, after a build) packs the Bun runtime, `output: 'standalone'`, `.next/static` and `public` into that executable.
+
+- It unpacks itself into the temporary directory when it starts, because the build output loads `next` from disk at runtime. With a read-only root filesystem, add `--tmpfs /tmp`.
+- The image has no shell and no `curl`, so check the health of the container from outside it.
+- An executable runs only on the operating system and architecture that built it.
+
+In Coolify, choose the Dockerfile build pack, set `SITE_URL` as a build variable, expose port 3000, and turn off the health check that runs `curl` inside the container.
 
 ### Static snapshot
 
