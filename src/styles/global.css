@@ -83,7 +83,7 @@ h3 {
 
 code,
 pre {
-	font-family: inherit;
+	font-family: var(--font-cascadia-code);
 	font-size: 0.9375em;
 }
 

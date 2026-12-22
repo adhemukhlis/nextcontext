@@ -122,7 +122,7 @@ export const modules: readonly Module[] = [
 	},
 	{
 		appliedHere: [
-			'DM Mono self-hosted with next/font, two weights',
+			'DM Mono for text and Cascadia Code for code, self-hosted with next/font',
 			'Plain CSS, no third-party scripts',
 		],
 		slug: 'assets',
