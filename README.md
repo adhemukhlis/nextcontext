@@ -46,7 +46,7 @@ Every page follows these. They are what makes the one way concrete.
 
 **Runtime and platform**
 
-- Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. Bun is not an officially supported Next.js runtime, so pages say so where it matters.
+- Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. The Next.js docs require Node.js 20.9+ and list Bun as a verified adapter, so pages say to test the production build on Bun.
 - The Node.js runtime only, never Edge.
 - Cache Components is always on (`cacheComponents: true`).
 - Vendor-neutral: self-hosting first, no platform-specific APIs or `@vercel/*` packages.
@@ -61,7 +61,7 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 21 pages across 11 modules, ordered as a learning path: Foundations, Routing, Server and Client Components, Data Fetching, Caching, Mutations, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
+- 25 pages across 11 modules, ordered as a learning path: Foundations, Routing, Server and Client Components, Data Fetching, Caching, Mutations, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, system fonts, no client code of its own
 
