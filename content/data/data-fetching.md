@@ -31,7 +31,7 @@ Decides where and in what order data is fetched and streamed.
 // app/blog/page.tsx
 import * as v from 'valibot'
 import { Suspense } from 'react'
-import { Posts } from '@/app/ui/posts' // client: use(posts)
+import { Posts } from '@/components/posts' // client: use(posts)
 import { getPosts, getAuthor } from '@/lib/data'
 
 type Props = PageProps<'/blog'>

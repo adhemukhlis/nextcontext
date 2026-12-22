@@ -31,13 +31,13 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 1. Foundations
 
-| Page                    | Decides                                                                                                                                                                    | Main sources                                                                                                  |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `project-setup`         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript, next CLI, Turbopack, supported browsers, accessibility |
-| `project-structure`     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder                                                                  |
-| `mental-model`          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                                                                                |
-| `environment-variables` | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                                                                                    |
-| `dependencies`          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                                                                              |
+| Page                                 | Decides                                                                                                                                                                    | Main sources                                                                                                  |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `project-setup` **(exists)**         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript, next CLI, Turbopack, supported browsers, accessibility |
+| `project-structure` **(exists)**     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder                                                                  |
+| `mental-model` **(exists)**          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                                                                                |
+| `environment-variables` **(exists)** | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                                                                                    |
+| `dependencies` **(exists)**          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                                                                              |
 
 ### 2. Routing
 
@@ -207,4 +207,4 @@ Settled with the maintainer on 2026-12-21:
 | Data                                | Database-agnostic DAL, Valibot at every trust boundary                                       |
 | Foundations sources                 | Accessibility, supported browsers, the CLI and Turbopack fold into `project-setup`           |
 | Errors module                       | One `error-handling` page, `not-found` merged into it                                        |
-| Thin pages                          | Merge candidates (`after`, `dependencies`) are decided while writing them in phase 3         |
+| Thin pages                          | `dependencies` stays its own page; `after` is decided while writing it in phase 3            |

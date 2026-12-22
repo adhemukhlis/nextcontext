@@ -3,7 +3,7 @@
 title: Server/Client Boundary
 description: Keep components on the server by default and add 'use client' only at the interactive leaves
 order: 1
-updated: 2026-12-20
+updated: 2026-12-22
 ---
 
 Pages and layouts are Server Components. This page decides where `'use client'` goes and what crosses it.
@@ -30,7 +30,7 @@ Pages and layouts are Server Components. This page decides where `'use client'` 
 ## Snippet
 
 ```tsx
-// app/ui/modal.tsx
+// components/modal.tsx
 'use client'
 import { useState, type ReactNode } from 'react'
 

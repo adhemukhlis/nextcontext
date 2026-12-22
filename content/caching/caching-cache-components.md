@@ -29,7 +29,7 @@ With `cacheComponents: true`, nothing is cached until you opt in. This page deci
 ## Snippet
 
 ```tsx
-// app/lib/posts.ts
+// lib/posts.ts
 import { cacheLife, cacheTag } from 'next/cache'
 
 export async function getPosts() {
