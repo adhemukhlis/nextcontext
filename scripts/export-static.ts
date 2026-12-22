@@ -23,6 +23,7 @@ type Catalog = {
 
 const port = Number(process.env.EXPORT_PORT ?? 3999)
 const origin = `http://127.0.0.1:${port}`
+const concurrency = 8
 const outDir = join(process.cwd(), 'out')
 
 async function waitForServer(server: ChildProcess): Promise<void> {
@@ -98,6 +99,14 @@ async function main(): Promise<void> {
 				'index.json',
 			],
 			[
+				'/.well-known/agent-skills/index.json',
+				'.well-known/agent-skills/index.json',
+			],
+			[
+				'/.well-known/agent-skills/nextcontext.tar.gz',
+				'.well-known/agent-skills/nextcontext.tar.gz',
+			],
+			[
 				'/sitemap.xml',
 				'sitemap.xml',
 			],
@@ -143,7 +152,10 @@ async function main(): Promise<void> {
 				)
 			}
 		}
-		await Promise.all(files.map(([path, file]) => save(path, file)))
+		// All at once is too many connections: the server resets some of them.
+		for (let index = 0; index < files.length; index += concurrency) {
+			await Promise.all(files.slice(index, index + concurrency).map(([path, file]) => save(path, file)))
+		}
 		await save('/__export-404__', '404.html', 404)
 		cpSync('.next/static', join(outDir, '_next/static'), {
 			recursive: true,

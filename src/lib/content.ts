@@ -1,7 +1,9 @@
+import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { type Module, absoluteUrl, guidesSlug, modules, site } from '@/lib/site'
+import { tasks } from '@/lib/tasks'
 
 export type Doc = {
 	module: string
@@ -10,10 +12,14 @@ export type Doc = {
 	description: string
 	order: number
 	body: string
+	/** Slug of the guide this one extends, from frontmatter `builds-on`. */
+	buildsOn?: string
 	path: string
 	markdownPath: string
 	markdown: string
 	tokens: number
+	/** Short hash of the source file. It changes with any edit, so a saved copy can be compared. */
+	rev: string
 	/** Last content change, YYYY-MM-DD, from frontmatter `updated`. */
 	updated: string
 }
@@ -49,10 +55,14 @@ function parseFrontmatter(
 	}
 }
 
-function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>): string {
-	// Site links become absolute Markdown URLs, so an agent can follow them from any copy of the page.
-	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${absoluteUrl(path)}.md)`)
-	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated}\n\n${body}\n`
+function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>, link: (path: string) => string): string {
+	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${link(path)}.md)`)
+	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated} (rev ${doc.rev})\n\n${body}\n`
+}
+
+/** The page for a local copy, where links point to files two levels below the root of the copy. */
+export function relativeMarkdown(doc: Doc): string {
+	return toMarkdown(doc, (path) => `..${path}`)
 }
 
 function loadDocs(): Doc[] {
@@ -61,19 +71,23 @@ function loadDocs(): Doc[] {
 		const dir = join(contentDir, module.slug)
 		for (const file of readdirSync(dir).filter((name) => name.endsWith('.md'))) {
 			const slug = file.slice(0, -3)
-			const { body, data } = parseFrontmatter(readFileSync(join(dir, file), 'utf8'), file)
+			const raw = readFileSync(join(dir, file), 'utf8')
+			const { body, data } = parseFrontmatter(raw, file)
 			const base = {
 				body,
+				buildsOn: data['builds-on'],
 				description: data.description ?? '',
 				markdownPath: `/${module.slug}/${slug}.md`,
 				module: module.slug,
 				order: Number(data.order ?? 99),
 				path: `/${module.slug}/${slug}`,
+				rev: createHash('sha256').update(raw).digest('hex').slice(0, 8),
 				slug,
 				title: data.title ?? slug,
 				updated: data.updated ?? site.contentUpdated,
 			}
-			const markdown = toMarkdown(base)
+			// Site links become absolute Markdown URLs, so an agent can follow them from any copy of the page.
+			const markdown = toMarkdown(base, absoluteUrl)
 			docs.push({
 				...base,
 				markdown,
@@ -122,7 +136,13 @@ export function getSiblings(doc: Doc): {
 }
 
 function docLine(doc: Doc): string {
-	return `- [${doc.title}](${absoluteUrl(doc.markdownPath)}): ${doc.description} (~${doc.tokens} tokens)`
+	const base = doc.buildsOn ? `. Extends ${guidesSlug}/${doc.buildsOn}` : ''
+	return `- [${doc.title}](${absoluteUrl(doc.markdownPath)}): ${doc.description}${base} (~${doc.tokens} tokens, rev ${doc.rev})`
+}
+
+/** One line per task with the pages to read, for llms.txt and the skill. */
+export function taskLines(format: (path: string) => string): string {
+	return tasks.map(({ pages, task }) => `- ${task}: ${pages.map(format).join(', ')}`).join('\n')
 }
 
 export function llmsIndex(): string {
@@ -130,7 +150,7 @@ export function llmsIndex(): string {
 	const sections = modules.map(
 		(module) => `## ${module.title}\n\n${module.summary} Scoped pack: ${absoluteUrl(`/${module.slug}/llms.txt`)}\n\n${getModuleDocs(module.slug).map(docLine).join('\n')}`,
 	)
-	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. Guides build one feature with complete code and link the reference pages they apply. ${pageCounts()}, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
+	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. Guides build one feature with complete code and link the reference pages they apply. ${pageCounts()}, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`. A page's \`rev\` changes with its content.\n\n## By task\n\nFind your task, then fetch only these pages, plus the guide that a guide extends; their URLs and descriptions are in the sections below.\n\n${taskLines((path) => path)}\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs, tasks, revisions and token estimates\n- [Agent skill](${absoluteUrl('/.well-known/agent-skills/index.json')}): all pages as an installable skill\n`
 }
 
 export function llmsModule(module: Module): string {
