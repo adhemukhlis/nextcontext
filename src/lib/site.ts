@@ -70,8 +70,16 @@ export const modules: readonly Module[] = [
 			'The site is read-only, so it exposes no Server Actions',
 		],
 		slug: 'mutations',
-		summary: 'Server Actions as the one path for changing data.',
+		summary: 'Server Actions and forms, revalidation after writes, and work after the response.',
 		title: 'Mutations',
+	},
+	{
+		appliedHere: [
+			'Pages are prerendered, so a content error fails the build instead of a request',
+		],
+		slug: 'errors',
+		summary: 'Expected errors as values, error boundaries for bugs, and missing data.',
+		title: 'Errors',
 	},
 	{
 		appliedHere: [
