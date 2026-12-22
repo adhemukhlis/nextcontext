@@ -11,7 +11,7 @@ The syllabus follows the Constraints in the [README](../README.md#constraints): 
 |                                                                                            | Pages      | Tokens (chars ÷ 4) |
 | ------------------------------------------------------------------------------------------ | ---------- | ------------------ |
 | Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 320        | ~860,000           |
-| Kept as source material (`core`)                                                           | 178        | ~580,000           |
+| Kept as source material (`core`)                                                           | 179        | ~580,000           |
 | nextcontext today: one ~600-token page per decision (count follows the content, no quota)  | 50 drafted | ~30,000            |
 
 The Pages Router docs (168 pages, ~350,000 tokens) are left out entirely.
@@ -20,14 +20,14 @@ Every official page gets one decision:
 
 | Decision | Meaning                                                                                | Pages |
 | -------- | -------------------------------------------------------------------------------------- | ----- |
-| `core`   | Source for a nextcontext reference page or guide                                       | 178   |
+| `core`   | Source for a nextcontext reference page or guide                                       | 179   |
 | `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 27    |
-| `watch`  | Experimental; left out until it is stable                                              | 9     |
+| `watch`  | Experimental; left out until it is stable                                              | 8     |
 | `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 106   |
 
 ## Modules
 
-Ordered as a learning path: an agent or developer reading top to bottom builds an app in this order. There is no quota of modules or pages: a page exists only if it carries a decision the philosophy supports, and modules split or merge as the content needs. Pages marked **(exists)** are already in `content/`; the rest are new. Slugs are working names.
+Ordered as a learning path: an agent or developer reading top to bottom builds an app in this order. There is no quota of modules or pages: a page exists only if it carries a decision the philosophy supports, and modules split or merge as the content needs. Pages marked **(exists)** are already in `content/`.
 
 ### 1. Foundations
 
@@ -63,7 +63,7 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | Page                                  | Decides                                                            | Main sources                                                         |
 | ------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
 | `server-client-boundary` **(exists)** | Where `'use client'` goes, what crosses the boundary               | server-and-client-components, server-and-client-boundary, use client |
-| `interactivity`                       | Interactive islands, lazy loading, avoiding flash before hydration | interactive-apps, lazy-loading, preventing-flash-before-hydration    |
+| `interactivity` **(exists)**          | Interactive islands, lazy loading, avoiding flash before hydration | interactive-apps, lazy-loading, preventing-flash-before-hydration    |
 
 ### 5. Data fetching and streaming
 
@@ -104,16 +104,16 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | Page                                | Decides                                                                                                    | Main sources                                         |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | `data-access-layer` **(exists)**    | All data access through a server-only layer                                                                | data-security                                        |
-| `authentication`                    | Hand-rolled sessions (Web Crypto, cookies), checks in the DAL, optimistic checks in proxy, no auth library | authentication, authentication-with-cache-components |
+| `authentication` **(exists)**       | Hand-rolled sessions (Web Crypto, cookies), checks in the DAL, optimistic checks in proxy, no auth library | authentication, authentication-with-cache-components |
 | `csp-security-headers` **(exists)** | Static CSP vs nonce, security headers                                                                      | content-security-policy, headers                     |
 
 ### 10. Server endpoints
 
-| Page                          | Decides                                                                  | Main sources                                             |
-| ----------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `route-handlers` **(exists)** | When a Route Handler, when a Server Action, `NextRequest`/`NextResponse` | route-handlers, route.js, NextRequest, NextResponse      |
-| `proxy` **(exists)**          | What belongs in `proxy.ts` and what belongs in `next.config.ts`          | proxy (getting started and reference), rewrites, headers |
-| `backend-for-frontend`        | Next.js as a BFF, background jobs, `maxDuration`                         | backend-for-frontend, background-jobs, maxDuration       |
+| Page                                | Decides                                                                  | Main sources                                             |
+| ----------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `route-handlers` **(exists)**       | When a Route Handler, when a Server Action, `NextRequest`/`NextResponse` | route-handlers, route.js, NextRequest, NextResponse      |
+| `proxy` **(exists)**                | What belongs in `proxy.ts` and what belongs in `next.config.ts`          | proxy (getting started and reference), rewrites, headers |
+| `backend-for-frontend` **(exists)** | Next.js as a BFF, background jobs, `maxDuration`                         | backend-for-frontend, background-jobs, maxDuration       |
 
 ### 11. Discoverable
 
@@ -127,28 +127,28 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 | Page                                | Decides                                                         | Main sources                                |
 | ----------------------------------- | --------------------------------------------------------------- | ------------------------------------------- |
-| `styling`                           | Built-in CSS only: global CSS and CSS Modules, no CSS framework | css                                         |
+| `styling` **(exists)**              | Built-in CSS only: global CSS and CSS Modules, no CSS framework | css                                         |
 | `images-fonts-scripts` **(exists)** | `next/image`, `next/font`, `next/script`                        | images, fonts, Image, Font, Script, scripts |
-| `web-vitals-analytics`              | Measuring real-user performance                                 | analytics, useReportWebVitals               |
+| `web-vitals-analytics` **(exists)** | Measuring real-user performance                                 | analytics, useReportWebVitals               |
 
 ### 13. Build, deploy and operate
 
 | Page                                | Decides                                                                               | Main sources                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------ |
 | `self-hosting-docker` **(exists)**  | Standalone output, Docker, non-root                                                   | self-hosting, output                             |
-| `deploying`                         | Platform choice, `deploymentId` and version skew, `assetPrefix`/`basePath`            | deploying, deploying-to-platforms, deploymentId  |
-| `observability`                     | `instrumentation.ts`, `instrumentation-client.ts`, logging; no OpenTelemetry packages | instrumentation, instrumentation-client, logging |
+| `deploying` **(exists)**            | Platform choice, `deploymentId` and version skew, `assetPrefix`/`basePath`            | deploying, deploying-to-platforms, deploymentId  |
+| `observability` **(exists)**        | `instrumentation.ts`, `instrumentation-client.ts`, logging; no OpenTelemetry packages | instrumentation, instrumentation-client, logging |
 | `production-checklist` **(exists)** | What to check before launch                                                           | production-checklist, building                   |
 
 ### 14. Quality and agents
 
-| Page                 | Decides                                                                                                              | Main sources                        |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `testing`            | `bun test` for units, Playwright for end-to-end                                                                      | testing, vitest, playwright         |
-| `debugging-devtools` | Debugger setup, Next.js DevTools                                                                                     | debugging, devtools                 |
-| `coding-agents`      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextcontext | ai-agents, mcp, react-introspection |
+| Page                              | Decides                                                                                                              | Main sources                        |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `testing` **(exists)**            | `bun test` for units, Playwright for end-to-end                                                                      | testing, vitest, playwright         |
+| `debugging-devtools` **(exists)** | Debugger setup, Next.js DevTools                                                                                     | debugging, devtools                 |
+| `coding-agents` **(exists)**      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextcontext | ai-agents, mcp, react-introspection |
 
-Drafted: 49 reference pages. 16 exist, so 33 are new. The count is a snapshot, not a target.
+All 49 drafted reference pages exist as of 2026-12-22. The count is a snapshot, not a target.
 
 ## Guides
 
@@ -183,12 +183,12 @@ These official topics appear only as a "don't" line inside the page that covers 
 | Zod, Yup or other validation libraries                                                                     | Valibot                                                          | forms                |
 | Moment, Day.js, Luxon                                                                                      | date-fns, `Intl` for display                                     | foundations          |
 | next-intl and other i18n libraries                                                                         | `[lang]` segment, proxy, `Intl`                                  | internationalization |
-| Auth libraries                                                                                             | Sessions with Web Crypto and cookies in the DAL                  | authentication       |
+| Auth libraries                                                                                             | Sessions, OAuth, TOTP and passkeys on built-in APIs              | authentication       |
 | `@vercel/*` and `@next/third-parties` packages                                                             | Built-in APIs; vendor-neutral                                    | deploying, assets    |
 
 ## Watch list (experimental)
 
-Stable APIs only, so these are left out until stable, then reconsidered: `authInterrupts` (so `forbidden()`, `unauthorized()` and their files), `taint`, `agentRules`, `agentFeedback`, `agentUpgrade`.
+Stable APIs only, so these are left out until stable, then reconsidered: `authInterrupts` (so `forbidden()`, `unauthorized()` and their files), `taint`, `agentFeedback`, `agentUpgrade`.
 
 ## Decisions
 

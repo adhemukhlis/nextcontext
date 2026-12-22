@@ -61,9 +61,9 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 39 pages across 13 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
+- 49 pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
-- Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, system fonts, no client code of its own
+- Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono through `next/font`, no client code of its own
 
 Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)
 
@@ -84,7 +84,7 @@ To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md
 
 ## Run locally
 
-Requires [Bun](https://bun.sh) 1.5+.
+Requires [Bun](https://bun.sh) 1.5+. The build downloads DM Mono from Google Fonts, so it needs network access; browsers load the font from this site.
 
 ```bash
 bun install
