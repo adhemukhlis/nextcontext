@@ -5,7 +5,7 @@ order: 1
 updated: 2026-12-22
 ---
 
-One command and one config file start a project.
+One command, one config file.
 
 ## Rules
 
@@ -14,8 +14,8 @@ One command and one config file start a project.
 - Add `poweredByHeader` and `typedRoutes` to `next.config.ts`; the scaffold omits them.
 - Run scripts as `bun --bun next …`; without `--bun`, `next` runs on Node.js.
 - Run Biome and `next typegen && tsc --noEmit` in CI. `next build` checks types but does not lint.
-- Turn on the Biome rules in [Code Style](/foundations/code-style).
-- Commit `bun.lock`; ignore `.next`, `.env*` and `next-env.d.ts`.
+- Use the Biome rules in [Code Style](/foundations/code-style).
+- Commit `bun.lock` and `.env.example`; ignore `.next`, `next-env.d.ts` and other `.env*`.
 - Set `lang` on `<html>` for screen readers.
 
 ## Do / Don't

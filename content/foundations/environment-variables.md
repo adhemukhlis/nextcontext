@@ -5,7 +5,7 @@ order: 5
 updated: 2026-12-22
 ---
 
-Read variables from one validated, server-only module, never from `process.env` across the app.
+Read variables from one validated, server-only module, never from `process.env`.
 
 ## Rules
 
@@ -13,7 +13,7 @@ Read variables from one validated, server-only module, never from `process.env` 
 - Import that module in `register()` so a bad value shows when the server starts.
 - Prefix with `NEXT_PUBLIC_` only for values any visitor may see. They are inlined into the bundle by `next build`.
 - For a value that changes per deployment, `await connection()` under `<Suspense>` before reading it.
-- Keep `.env*` files in the project root, not in `src/`, and out of Git.
+- Keep `.env*` files in the project root and out of Git, except `.env.example`: it lists every variable with a placeholder.
 
 ## Do / Don't
 
@@ -45,11 +45,18 @@ export async function register(): Promise<void> {
 }
 ```
 
+```txt
+# .gitignore
+.env*
+!.env.example
+```
+
 ## Gotchas
 
-- A throw in `register()` does not stop `next start`: the server stays up and answers 500, so add a health check.
+- The scaffold ignores `.env.example`; add line two.
+- A throw in `register()` does not stop `next start`: the server answers 500, so add a health check.
 - `next build` evaluates page modules, so a page that imports `env` needs the variables at build too.
-- A variable read during prerendering keeps its build value until the page is rendered again.
+- A variable read during prerendering keeps its build value until the next render.
 - First match wins: `process.env`, `.env.<NODE_ENV>.local`, `.env.local` (skipped in `test`), `.env.<NODE_ENV>`, `.env`.
 - Escape a literal `$` in a value as `\$`.
 
