@@ -148,7 +148,9 @@ import { purgeCdn } from '@/lib/cdn'
 import { setPrice } from '@/lib/products'
 
 const Input = v.object({ price: v.pipe(v.number(), v.minValue(0)) })
-const hash = (value: string) => createHash('sha256').update(value).digest()
+function hash(value: string) {
+	return createHash('sha256').update(value).digest()
+}
 
 function isAuthorized(request: Request): boolean {
 	const token = process.env.CATALOG_TOKEN

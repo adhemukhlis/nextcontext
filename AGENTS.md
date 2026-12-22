@@ -9,7 +9,7 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun install --frozen-lockfile`: install
 - `bun run dev`: dev server
 - `bunx biome ci .`: lint and format check (`bun run fix` applies safe fixes)
-- `bun run check`: content lint and snippet typecheck (`check:content`, `check:snippets`)
+- `bun run check`: content lint, snippet typecheck and snippet lint (`check:content`, `check:snippets`)
 - `bun run check:links`: external links in `content/` resolve (network; weekly in CI)
 - `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
@@ -33,7 +33,8 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Do not read `cookies()`, `headers()` or the request in pages or Route Handlers, because that makes them dynamic.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
 - Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), print styles, and DM Mono as the only font: loaded with `next/font/google` in `src/app/layout.tsx`, weights 400 and 500 (it has no bold). `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
-- Code style follows `biome.jsonc`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports.
+- Biome enforces code style. When a new convention is agreed, find the Biome rule for it (nursery included) or write a small GritQL plugin in `biome/`, and check that a wrong sample fails.
+- `biome.jsonc` covers the repository, `biome/snippets.jsonc` the snippets in `content/`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports, and `function` declarations instead of arrows assigned to a name. Use an arrow only where it is needed: a callback, a variable that needs a function type, or a lexical `this`. Name files and folders in lower-kebab-case.
 
 ## Content rules (`content/<module>/<slug>.md`)
 
@@ -42,7 +43,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - List every page in at least one task in `src/lib/tasks.ts`, with at most four pages per task. Word a task as what the reader wants to do.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
-- Snippets must type-check: `bun run check:snippets` compiles every `ts`/`tsx` fence. Import placeholders from `@/lib/...` instead of using undeclared helpers.
+- Snippets must type-check and lint: `bun run check:snippets` compiles every `ts`/`tsx` fence and runs Biome on it. Import placeholders from `@/lib/...` instead of using undeclared helpers.
 - Follow the Constraints in README.md. Snippets are TypeScript and import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns` and, in testing pages, `@playwright/test` and `bun:test`. No other package, no Pages Router, no webpack or Babel config, no experimental API.
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.

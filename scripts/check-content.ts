@@ -70,25 +70,28 @@ const fenceLanguages = new Set([
 ])
 
 /** Packages a snippet may import (README Constraints). Local `@/` and `./` imports are placeholders. */
-const allowedImport = (source: string): boolean =>
-	source === 'next' ||
-	source.startsWith('next/') ||
-	source === 'react' ||
-	source === 'react-dom' ||
-	source.startsWith('react/') ||
-	source.startsWith('react-dom/') ||
-	source.startsWith('node:') ||
-	source.startsWith('@/') ||
-	source.startsWith('.') ||
-	[
-		'valibot',
-		'date-fns',
-		'@playwright/test',
-		'bun:test',
-		'server-only',
-		'client-only',
-	].includes(source) ||
-	source.startsWith('date-fns/')
+function allowedImport(source: string): boolean {
+	return (
+		source === 'next' ||
+		source.startsWith('next/') ||
+		source === 'react' ||
+		source === 'react-dom' ||
+		source.startsWith('react/') ||
+		source.startsWith('react-dom/') ||
+		source.startsWith('node:') ||
+		source.startsWith('@/') ||
+		source.startsWith('.') ||
+		[
+			'valibot',
+			'date-fns',
+			'@playwright/test',
+			'bun:test',
+			'server-only',
+			'client-only',
+		].includes(source) ||
+		source.startsWith('date-fns/')
+	)
+}
 
 /** Legacy or experimental APIs. Never allowed in snippets, `## Rules` or `## Decision`. */
 const banned: [

@@ -95,7 +95,9 @@ function loadDocs(): Doc[] {
 			})
 		}
 	}
-	const moduleIndex = (slug: string): number => modules.findIndex((module) => module.slug === slug)
+	function moduleIndex(slug: string): number {
+		return modules.findIndex((module) => module.slug === slug)
+	}
 	return docs.sort((a, b) => moduleIndex(a.module) - moduleIndex(b.module) || a.order - b.order)
 }
 

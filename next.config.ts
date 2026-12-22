@@ -17,8 +17,13 @@ const slugsByModule = Object.fromEntries(
 			.map((file) => file.slice(0, -3)),
 	]),
 )
-const escape = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const oneOf = (values: string[]): string => values.map(escape).join('|')
+function escape(value: string): string {
+	return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function oneOf(values: string[]): string {
+	return values.map(escape).join('|')
+}
 const segment = '[a-z0-9-]+'
 // Generated metadata images live under module and page segments; the 404 rules must let them through.
 const segmentFiles = [

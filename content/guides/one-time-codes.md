@@ -30,10 +30,14 @@ const store = globalThis as typeof globalThis & { factors?: Map<string, Factor> 
 store.factors ??= new Map()
 const factors = store.factors
 const base32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
-const hash = (code: string) => createHash('sha256').update(code).digest('hex')
+function hash(code: string) {
+	return createHash('sha256').update(code).digest('hex')
+}
 
 /** 160 random bits in the form that authenticator apps expect. */
-export const createSecret = () => [...randomBytes(32)].map((byte) => base32[byte % 32]).join('')
+export function createSecret() {
+	return [...randomBytes(32)].map((byte) => base32[byte % 32]).join('')
+}
 
 function codeAt(secret: string, step: number) {
 	const bits = [...secret].map((char) => base32.indexOf(char).toString(2).padStart(5, '0')).join('')
@@ -49,7 +53,9 @@ function matchStep(secret: string, code: string, lastStep: number) {
 	return [now - 1, now, now + 1].find((step) => step > lastStep && codeAt(secret, step) === code)
 }
 
-export const hasFactor = (userId: string) => factors.has(userId)
+export function hasFactor(userId: string) {
+	return factors.has(userId)
+}
 
 /** Turns the factor on once a code proves that the app works. Returns the recovery codes. */
 export async function enableFactor(userId: string, secret: string, code: string) {
@@ -140,7 +146,9 @@ export async function enterCode(_previous: State, data: FormData): Promise<State
 import { useActionState } from 'react'
 import { type State, enterCode, setUp } from '@/app/account/mfa/actions'
 
-const Code = () => <input name="code" aria-label="Code" autoComplete="one-time-code" required />
+function Code() {
+	return <input name="code" aria-label="Code" autoComplete="one-time-code" required />
+}
 
 export function CodeForm() {
 	const [{ error }, action, pending] = useActionState(enterCode, {})

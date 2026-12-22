@@ -56,7 +56,9 @@ function tar(files: Record<string, string>): Buffer {
 		}
 		const body = Buffer.from(text)
 		const header = Buffer.alloc(512)
-		const octal = (value: number, length: number): string => `${value.toString(8).padStart(length - 1, '0')}\0`
+		function octal(value: number, length: number): string {
+			return `${value.toString(8).padStart(length - 1, '0')}\0`
+		}
 		header.write(name, 0)
 		header.write(octal(0o644, 8), 100)
 		header.write(octal(0, 8), 108)

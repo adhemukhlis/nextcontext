@@ -5,14 +5,15 @@ order: 1
 updated: 2026-12-22
 ---
 
-One command and one config file give every project the same start.
+One command and one config file start a project.
 
 ## Rules
 
-- Scaffold with the command below; its defaults already include the App Router, Turbopack, strict TypeScript, the `@/*` alias and Cache Components.
+- Scaffold with the command below; its defaults include the App Router, Turbopack, strict TypeScript, the `@/*` alias and Cache Components.
 - Set `cacheComponents`, `partialPrefetching` and `typedRoutes` in `next.config.ts`; the scaffold omits `typedRoutes`.
 - Run scripts as `bun --bun next …`; without `--bun`, the `next` binary starts on Node.js.
 - Run Biome and `next typegen && tsc --noEmit` in CI. `next build` checks types but does not lint.
+- Declare functions with `function`, so they stand out from variables. Use arrows only for callbacks and typed variables.
 - Commit `bun.lock`; ignore `.next`, `.env*` and `next-env.d.ts`.
 - Set `lang` on `<html>` in the root layout, for screen readers.
 
@@ -21,6 +22,7 @@ One command and one config file give every project the same start.
 | Do | Don't |
 | --- | --- |
 | Configure in `next.config.ts` | Add a custom server, webpack or Babel config |
+| `function total() {}` | `const total = () => {}` |
 | Fix type errors | Set `typescript.ignoreBuildErrors` |
 | Upgrade with `bunx next upgrade` | Stay behind on security patches |
 
@@ -47,10 +49,10 @@ export default nextConfig
 
 ## Gotchas
 
-- Next.js states Node.js 20.9+ as its requirement and lists Bun as a verified adapter. Test the production build on Bun before you ship.
+- Next.js requires Node.js 20.9+ and lists Bun as a verified adapter. Test the production build on Bun.
 - With `typedRoutes`, cast a non-literal `href` with `as Route`.
 - `next typegen` loads `next.config.ts`, so variables it reads must exist in CI.
-- Default browser support starts at Chrome, Edge and Firefox 111 and Safari 16.4.
+- Browser support starts at Chrome, Edge and Firefox 111, Safari 16.4.
 
 ## Sources
 

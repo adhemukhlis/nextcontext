@@ -1,0 +1,3 @@
+language js
+
+JsDirective() as $directive where { $directive <: r".use client.", register_diagnostic(span=$directive, message="This site ships no client code of its own.", severity="error") }

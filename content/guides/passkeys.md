@@ -40,8 +40,12 @@ const Client = v.object({ type: v.string(), challenge: v.string(), origin: v.str
 
 const app = new URL(process.env.APP_URL ?? 'http://localhost:3000')
 export const rpId = app.hostname
-const bytes = (value: string) => Buffer.from(value, 'base64url')
-const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest()
+function bytes(value: string) {
+	return Buffer.from(value, 'base64url')
+}
+function sha256(value: string | Buffer) {
+	return createHash('sha256').update(value).digest()
+}
 
 export async function createChallenge() {
 	const challenge = randomBytes(32).toString('base64url')
@@ -140,7 +144,7 @@ async function signIn() {
 function PasskeyButton({ run, label }: { run: () => Promise<string>; label: string }) {
 	const [message, setMessage] = useState('')
 	const [pending, start] = useTransition()
-	const click = () =>
+	function click() {
 		start(async () => {
 			const result = await run().catch((error) => {
 				if (error instanceof DOMException) return 'Cancelled'
@@ -148,11 +152,16 @@ function PasskeyButton({ run, label }: { run: () => Promise<string>; label: stri
 			})
 			setMessage(result)
 		})
+	}
 	return <><button type="button" disabled={pending} onClick={click}>{label}</button><p role="status">{message}</p></>
 }
 
-export const AddPasskey = () => <PasskeyButton run={register} label="Add a passkey" />
-export const PasskeySignIn = () => <PasskeyButton run={signIn} label="Sign in with a passkey" />
+export function AddPasskey() {
+	return <PasskeyButton run={register} label="Add a passkey" />
+}
+export function PasskeySignIn() {
+	return <PasskeyButton run={signIn} label="Sign in with a passkey" />
+}
 ```
 
 Render `<PasskeySignIn />` on the sign-in page and `<AddPasskey />` on the account page.
