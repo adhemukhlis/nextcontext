@@ -2,7 +2,7 @@
 
 title: CSP and Security Headers
 description: Ship a static CSP and baseline headers from next.config.ts; reserve nonces for strict policies
-order: 2
+order: 3
 updated: 2026-12-21
 ---
 

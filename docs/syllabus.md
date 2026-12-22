@@ -1,18 +1,18 @@
 # Syllabus
 
-Draft, 2026-12-21. The full topic structure of nextref, built from every page of the official Next.js 16.5.3 App Router docs. Each official page is classified in [`syllabus-inventory.tsv`](./syllabus-inventory.tsv). This draft still has to be refined against the README philosophy; the open decisions at the end come first.
+Draft, 2026-12-21. The full topic structure of nextcontext, built from every page of the official Next.js 16.5.3 App Router docs. Each official page is classified in [`syllabus-inventory.tsv`](./syllabus-inventory.tsv). This draft still has to be refined against the README philosophy; the open decisions at the end come first.
 
 ## Constraints
 
 The syllabus follows the Constraints in the [README](../README.md#constraints): App Router and Turbopack only, stable APIs only, no third-party packages except Biome, Valibot, date-fns and Playwright (plus the Next.js MCP server for agent tooling), Bun everywhere, Cache Components on, TypeScript strict.
 
-## From the docs to nextref
+## From the docs to nextcontext
 
 |                                                                                            | Pages      | Tokens (chars ÷ 4) |
 | ------------------------------------------------------------------------------------------ | ---------- | ------------------ |
 | Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 320        | ~860,000           |
 | Kept as source material (`core`)                                                           | 178        | ~580,000           |
-| nextref today: one ~600-token page per decision (count follows the content, no quota)      | 50 drafted | ~30,000            |
+| nextcontext today: one ~600-token page per decision (count follows the content, no quota)  | 50 drafted | ~30,000            |
 
 The Pages Router docs (168 pages, ~350,000 tokens) are left out entirely.
 
@@ -20,7 +20,7 @@ Every official page gets one decision:
 
 | Decision | Meaning                                                                                | Pages |
 | -------- | -------------------------------------------------------------------------------------- | ----- |
-| `core`   | Source for a nextref reference page or guide                                           | 178   |
+| `core`   | Source for a nextcontext reference page or guide                                       | 178   |
 | `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 27    |
 | `watch`  | Experimental; left out until it is stable                                              | 9     |
 | `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 106   |
@@ -80,7 +80,7 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | `caching-cache-components` **(exists)** | `use cache` and where it goes                                       | caching, use cache, cacheComponents                                                |
 | `cache-life-tags`                       | `cacheLife` profiles, `cacheTag` naming                             | cacheLife (function and config), cacheTag                                          |
 | `private-remote-caches`                 | `use cache: private` and `use cache: remote`, custom cache handlers | use cache: private, use cache: remote, cacheHandlers                               |
-| `static-shell-ppr` **(exists)**         | Optimizing the static shell                                         | optimizing-the-static-shell                                                        |
+| `static-shell-ppr` **(exists)**         | Optimizing the static shell; when to turn on Partial Prefetching    | optimizing-the-static-shell                                                        |
 | `keeping-pages-static`                  | `ensureStatic`, public pages, ISR with Cache Components             | keeping-pages-static, ensureStatic, public-static-pages, ISR with Cache Components |
 | `cdn-caching`                           | Cache headers, varying, a CDN in front                              | cdn-caching, expireTime                                                            |
 
@@ -109,13 +109,11 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 10. Server endpoints
 
-| Page                   | Decides                                                                  | Main sources                                             |
-| ---------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `route-handlers`       | When a Route Handler, when a Server Action, `NextRequest`/`NextResponse` | route-handlers, route.js, NextRequest, NextResponse      |
-| `proxy`                | What belongs in `proxy.ts` and what belongs in `next.config.ts`          | proxy (getting started and reference), rewrites, headers |
-| `backend-for-frontend` | Next.js as a BFF, background jobs, `maxDuration`                         | backend-for-frontend, background-jobs, maxDuration       |
-
-The existing `route-handlers-proxy` page splits into the first two.
+| Page                          | Decides                                                                  | Main sources                                             |
+| ----------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `route-handlers` **(exists)** | When a Route Handler, when a Server Action, `NextRequest`/`NextResponse` | route-handlers, route.js, NextRequest, NextResponse      |
+| `proxy` **(exists)**          | What belongs in `proxy.ts` and what belongs in `next.config.ts`          | proxy (getting started and reference), rewrites, headers |
+| `backend-for-frontend`        | Next.js as a BFF, background jobs, `maxDuration`                         | backend-for-frontend, background-jobs, maxDuration       |
 
 ### 11. Discoverable
 
@@ -123,7 +121,7 @@ The existing `route-handlers-proxy` page splits into the first two.
 | -------------------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | `metadata-seo` **(exists)**      | `metadata` vs `generateMetadata`, viewport, JSON-LD | metadata-and-og-images, generateMetadata, generateViewport, json-ld                  |
 | `sitemap-robots-og` **(exists)** | Metadata files, OG images with `ImageResponse`      | metadata files, sitemap, robots, opengraph-image, app-icons, manifest, ImageResponse |
-| `llms-txt-markdown` **(exists)** | Serving content to agents                           | (nextref's own pattern)                                                              |
+| `llms-txt-markdown` **(exists)** | Serving content to agents                           | (nextcontext's own pattern)                                                          |
 
 ### 12. Assets and UI
 
@@ -144,13 +142,13 @@ The existing `route-handlers-proxy` page splits into the first two.
 
 ### 14. Quality and agents
 
-| Page                 | Decides                                                                                                          | Main sources                        |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
-| `testing`            | `bun test` for units, Playwright for end-to-end                                                                  | testing, vitest, playwright         |
-| `debugging-devtools` | Debugger setup, Next.js DevTools                                                                                 | debugging, devtools                 |
-| `coding-agents`      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextref | ai-agents, mcp, react-introspection |
+| Page                 | Decides                                                                                                              | Main sources                        |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `testing`            | `bun test` for units, Playwright for end-to-end                                                                      | testing, vitest, playwright         |
+| `debugging-devtools` | Debugger setup, Next.js DevTools                                                                                     | debugging, devtools                 |
+| `coding-agents`      | The Next.js MCP server as the path for optimizing and improving, agent introspection, pointing agents at nextcontext | ai-agents, mcp, react-introspection |
 
-Drafted: 49 reference pages. 14 existing pages map directly and `route-handlers-proxy` splits in two, so 34 are new. The count is a snapshot, not a target.
+Drafted: 49 reference pages. 16 exist, so 33 are new. The count is a snapshot, not a target.
 
 ## Guides
 

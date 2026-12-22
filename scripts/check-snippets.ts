@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const contentDir = join(root, 'content')
-const fixture = join(root, 'node_modules', '.cache', 'nextref-snippets')
+const fixture = join(root, 'node_modules', '.cache', 'nextcontext-snippets')
 
 type Snippet = {
 	source: string

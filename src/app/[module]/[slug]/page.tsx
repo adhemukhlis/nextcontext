@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/json-ld'
-import { getDoc, getDocs, getPillar, getSiblings } from '@/lib/content'
+import { getDoc, getDocs, getModule, getSiblings } from '@/lib/content'
 import { Markdown } from '@/lib/markdown'
 import { absoluteUrl, site } from '@/lib/site'
 
@@ -10,18 +10,18 @@ import type { Metadata, Route } from 'next'
 import type { ReactNode } from 'react'
 
 export function generateStaticParams(): {
-	pillar: string
+	module: string
 	slug: string
 }[] {
 	return getDocs().map((doc) => ({
-		pillar: doc.pillar,
+		module: doc.module,
 		slug: doc.slug,
 	}))
 }
 
-export async function generateMetadata({ params }: PageProps<'/[pillar]/[slug]'>): Promise<Metadata> {
-	const { pillar, slug } = await params
-	const doc = getDoc(pillar, slug)
+export async function generateMetadata({ params }: PageProps<'/[module]/[slug]'>): Promise<Metadata> {
+	const { module, slug } = await params
+	const doc = getDoc(module, slug)
 	if (!doc) {
 		return {}
 	}
@@ -44,11 +44,11 @@ export async function generateMetadata({ params }: PageProps<'/[pillar]/[slug]'>
 	}
 }
 
-export default async function DocPage({ params }: PageProps<'/[pillar]/[slug]'>): Promise<ReactNode> {
-	const { pillar: pillarSlug, slug } = await params
-	const doc = getDoc(pillarSlug, slug)
-	const pillar = getPillar(pillarSlug)
-	if (!doc || !pillar) {
+export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>): Promise<ReactNode> {
+	const { module: moduleSlug, slug } = await params
+	const doc = getDoc(moduleSlug, slug)
+	const module = getModule(moduleSlug)
+	if (!doc || !module) {
 		notFound()
 	}
 	const { previous, next } = getSiblings(doc)
@@ -83,8 +83,8 @@ export default async function DocPage({ params }: PageProps<'/[pillar]/[slug]'>)
 								},
 								{
 									'@type': 'ListItem',
-									item: absoluteUrl(`/${pillar.slug}`),
-									name: pillar.title,
+									item: absoluteUrl(`/${module.slug}`),
+									name: module.title,
 									position: 2,
 								},
 								{
@@ -101,7 +101,7 @@ export default async function DocPage({ params }: PageProps<'/[pillar]/[slug]'>)
 			<nav
 				aria-label="Breadcrumb"
 				className="crumbs">
-				<Link href="/">{site.name}</Link> / <Link href={`/${pillar.slug}` as Route}>{pillar.title}</Link>
+				<Link href="/">{site.name}</Link> / <Link href={`/${module.slug}` as Route}>{module.title}</Link>
 			</nav>
 			<h1>{doc.title}</h1>
 			<p className="lead">{doc.description}</p>

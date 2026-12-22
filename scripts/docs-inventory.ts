@@ -1,7 +1,7 @@
 // Diffs the official Next.js docs index against docs/syllabus-inventory.tsv.
 // Run on each Next.js release: bun scripts/docs-inventory.ts
 // Lists pages added to or removed from the official App Router docs, so the syllabus and the
-// affected nextref pages can be updated. Exits 1 when the inventory is out of date.
+// affected nextcontext pages can be updated. Exits 1 when the inventory is out of date.
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -12,7 +12,7 @@ const indexUrl = 'https://nextjs.org/docs/llms.txt'
 
 const response = await fetch(indexUrl, {
 	headers: {
-		'User-Agent': 'nextref-docs-inventory',
+		'User-Agent': 'nextcontext-docs-inventory',
 	},
 })
 if (!response.ok) {
@@ -54,7 +54,7 @@ if (added.length > 0) {
 	}
 }
 if (removed.length > 0) {
-	console.info(`\nNo longer in the official index (${removed.length}): check the nextref pages that cite them`)
+	console.info(`\nNo longer in the official index (${removed.length}): check the nextcontext pages that cite them`)
 	for (const [url, title] of removed) {
 		console.info(`  - ${title}  ${url}`)
 	}

@@ -1,20 +1,20 @@
 import { notFound } from 'next/navigation'
 
-import { getPillar } from '@/lib/content'
+import { getModule } from '@/lib/content'
 import { ogImage, ogSize } from '@/lib/og'
-import { pillars, site } from '@/lib/site'
+import { modules, site } from '@/lib/site'
 
 import type { ImageResponse } from 'next/og'
 
-export const alt = `${site.name} pillar`
+export const alt = `${site.name} module`
 export const size = ogSize
 export const contentType = 'image/png'
 
 export function generateStaticParams(): {
-	pillar: string
+	module: string
 }[] {
-	return pillars.map((pillar) => ({
-		pillar: pillar.slug,
+	return modules.map((module) => ({
+		module: module.slug,
 	}))
 }
 
@@ -22,16 +22,16 @@ export default async function OpengraphImage({
 	params,
 }: {
 	params: Promise<{
-		pillar: string
+		module: string
 	}>
 }): Promise<ImageResponse> {
-	const pillar = getPillar((await params).pillar)
-	if (!pillar) {
+	const module = getModule((await params).module)
+	if (!module) {
 		notFound()
 	}
 	return ogImage({
 		eyebrow: site.name,
-		subtitle: pillar.summary,
-		title: pillar.title,
+		subtitle: module.summary,
+		title: module.title,
 	})
 }

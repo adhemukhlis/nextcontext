@@ -13,7 +13,7 @@ type OgCard = {
 	subtitle: string
 }
 
-/** Shared Open Graph card, rendered at build time for the home, pillar and page segments. */
+/** Shared Open Graph card, rendered at build time for the home, module and page segments. */
 export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 	return new ImageResponse(
 		<div

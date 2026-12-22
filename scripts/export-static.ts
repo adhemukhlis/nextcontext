@@ -13,7 +13,7 @@ import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 type Catalog = {
-	pillars: {
+	modules: {
 		slug: string
 		pages: {
 			slug: string
@@ -118,19 +118,19 @@ async function main(): Promise<void> {
 				'opengraph-image',
 			],
 		]
-		for (const pillar of catalog.pillars) {
+		for (const module of catalog.modules) {
 			files.push(
 				[
-					`/${pillar.slug}`,
-					`${pillar.slug}.html`,
+					`/${module.slug}`,
+					`${module.slug}.html`,
 				],
 				[
-					`/${pillar.slug}/llms.txt`,
-					`${pillar.slug}/llms.txt`,
+					`/${module.slug}/llms.txt`,
+					`${module.slug}/llms.txt`,
 				],
 			)
-			for (const page of pillar.pages) {
-				const path = `/${pillar.slug}/${page.slug}`
+			for (const page of module.pages) {
+				const path = `/${module.slug}/${page.slug}`
 				files.push(
 					[
 						path,

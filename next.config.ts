@@ -1,17 +1,18 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { pillars } from './src/lib/site'
+import { legacyModules, legacyPages } from './src/lib/legacy-urls'
+import { modules } from './src/lib/site'
 
 import type { NextConfig } from 'next'
 
 const isDev = process.env.NODE_ENV === 'development'
 
 // Known slugs, read from content/ so unknown URLs can be rewritten to a real 404.
-const slugsByPillar = Object.fromEntries(
-	pillars.map((pillar) => [
-		pillar.slug,
-		readdirSync(join(process.cwd(), 'content', pillar.slug))
+const slugsByModule = Object.fromEntries(
+	modules.map((module) => [
+		module.slug,
+		readdirSync(join(process.cwd(), 'content', module.slug))
 			.filter((file) => file.endsWith('.md'))
 			.map((file) => file.slice(0, -3)),
 	]),
@@ -19,12 +20,12 @@ const slugsByPillar = Object.fromEntries(
 const escape = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const oneOf = (values: string[]): string => values.map(escape).join('|')
 const segment = '[a-z0-9-]+'
-// Generated metadata images live under pillar and page segments; the 404 rules must let them through.
+// Generated metadata images live under module and page segments; the 404 rules must let them through.
 const segmentFiles = [
 	'llms.txt',
 	'opengraph-image',
 ]
-// Top-level paths that are not pillars but must not be rewritten to the 404 route.
+// Top-level paths that are not modules but must not be rewritten to the 404 route.
 const reserved = [
 	'md',
 	'_next',
@@ -41,8 +42,8 @@ const acceptsMarkdown = [
 // Paths that serve HTML or Markdown depending on `Accept`. Caches must key on `Accept` for these.
 const negotiated = [
 	'/',
-	`/:pillar(${oneOf(Object.keys(slugsByPillar))})`,
-	...Object.entries(slugsByPillar).map(([pillar, slugs]) => `/${pillar}/:slug(${oneOf(slugs)})`),
+	`/:module(${oneOf(Object.keys(slugsByModule))})`,
+	...Object.entries(slugsByModule).map(([module, slugs]) => `/${module}/:slug(${oneOf(slugs)})`),
 ]
 
 const contentSecurityPolicy = [
@@ -63,6 +64,14 @@ const contentSecurityPolicy = [
 				'upgrade-insecure-requests',
 			]),
 ].join('; ')
+
+// A redirect to a missing page would turn an old link into a 404; fail the build instead.
+for (const [from, to] of Object.entries(legacyPages)) {
+	const [moduleSlug, slug] = to.split('/')
+	if (!slugsByModule[moduleSlug]?.includes(slug)) {
+		throw new Error(`Legacy URL /${from} redirects to /${to}, which has no page in content/`)
+	}
+}
 
 const nextConfig: NextConfig = {
 	cacheComponents: true,
@@ -141,15 +150,15 @@ const nextConfig: NextConfig = {
 				source,
 			})),
 			// Let agents that only read HTTP headers find the Markdown version of an HTML page.
-			...Object.entries(slugsByPillar).map(([pillar, slugs]) => ({
+			...Object.entries(slugsByModule).map(([module, slugs]) => ({
 				headers: [
 					{
 						key: 'Link',
-						value: `</${pillar}/:slug.md>; rel="alternate"; type="text/markdown"`,
+						value: `</${module}/:slug.md>; rel="alternate"; type="text/markdown"`,
 					},
 				],
 				missing: acceptsMarkdown,
-				source: `/${pillar}/:slug(${oneOf(slugs)})`,
+				source: `/${module}/:slug(${oneOf(slugs)})`,
 			})),
 			{
 				headers: [
@@ -172,44 +181,73 @@ const nextConfig: NextConfig = {
 			},
 		]
 	},
+	// Permanent (308) redirects from the pillar URLs used before the move to modules.
+	async redirects() {
+		return [
+			...Object.entries(legacyPages).flatMap(([from, to]) => [
+				{
+					destination: `/${to}`,
+					permanent: true,
+					source: `/${from}`,
+				},
+				{
+					destination: `/${to}.md`,
+					permanent: true,
+					source: `/${from}.md`,
+				},
+			]),
+			...legacyModules.flatMap((slug) => [
+				{
+					destination: '/',
+					permanent: true,
+					source: `/${slug}`,
+				},
+				{
+					destination: '/llms.txt',
+					permanent: true,
+					source: `/${slug}/llms.txt`,
+				},
+			]),
+		]
+	},
 	async rewrites() {
 		return {
 			afterFiles: [
-				// Unknown pillar or slug: rewrite to the not-found route so the status is a real 404
+				// Unknown module or slug: rewrite to the not-found route so the status is a real 404
 				// (Cache Components has no `dynamicParams = false`).
 				{
 					destination: '/_not-found',
-					source: `/:pillar((?!(?:${oneOf([
-						...Object.keys(slugsByPillar),
+					source: `/:module((?!(?:${oneOf([
+						...Object.keys(slugsByModule),
 						...reserved,
 					])})(?:/|$))[^/]+)/:rest*`,
 				},
-				...Object.entries(slugsByPillar).map(([pillar, slugs]) => ({
+				...Object.entries(slugsByModule).map(([module, slugs]) => ({
 					destination: '/_not-found',
-					source: `/${pillar}/:slug((?!(?:${oneOf([
+					source: `/${module}/:slug((?!(?:${oneOf([
 						...slugs,
 						...segmentFiles,
 					])})(?:/|$))[^/]+)/:rest*`,
 				})),
-				...Object.entries(slugsByPillar).map(([pillar, slugs]) => ({
+				...Object.entries(slugsByModule).map(([module, slugs]) => ({
 					destination: '/_not-found',
-					source: `/${pillar}/:slug(${oneOf(slugs)})/:rest((?!opengraph-image$).+)`,
+					source: `/${module}/:slug(${oneOf(slugs)})/:rest((?!opengraph-image$).+)`,
 				})),
 			],
 			beforeFiles: [
 				{
-					destination: '/md/:pillar/:slug',
-					source: `/:pillar(${segment})/:slug(${segment})\\.md`,
+					destination: '/md/:module/:slug',
+					source: `/:module(${segment})/:slug(${segment})\\.md`,
 				},
 				{
-					destination: '/md/:pillar/:slug',
+					destination: '/md/:module/:slug',
 					has: acceptsMarkdown,
-					source: `/:pillar(${segment})/:slug(${segment})`,
+					source: `/:module(${segment})/:slug(${segment})`,
 				},
 				{
-					destination: '/:pillar/llms.txt',
+					destination: '/:module/llms.txt',
 					has: acceptsMarkdown,
-					source: `/:pillar(${oneOf(Object.keys(slugsByPillar))})`,
+					source: `/:module(${oneOf(Object.keys(slugsByModule))})`,
 				},
 				{
 					destination: '/llms.txt',

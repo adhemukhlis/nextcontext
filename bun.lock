@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "nextref",
+      "name": "nextcontext",
       "dependencies": {
         "next": "^16.5.3",
         "react": "^19.3.1",

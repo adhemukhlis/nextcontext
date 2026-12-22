@@ -2,8 +2,8 @@
 
 title: Caching With Cache Components
 description: Opt in to caching with 'use cache', set lifetimes with cacheLife, and invalidate by tag
-order: 3
-updated: 2026-12-21
+order: 1
+updated: 2026-12-22
 ---
 
 With `cacheComponents: true`, nothing is cached until you opt in. This page decides what to cache and how to invalidate it.
@@ -43,19 +43,19 @@ export async function getPosts() {
 // app/actions.ts
 'use server'
 import { updateTag } from 'next/cache'
-import { db } from '@/lib/db'
+import { publishPost } from '@/lib/dal' // checks auth and input
 
-export async function createPost(formData: FormData) {
-	await db.createPost({ title: String(formData.get('title')) })
+export async function publish(formData: FormData) {
+	await publishPost(formData.get('id'))
 	updateTag('posts')
 }
 ```
 
 ## Gotchas
 
-- `fetch` is not cached by default; only fetches inside a cache scope are.
+- `fetch` is not cached by default; use a cache scope, not `next.revalidate` or `unstable_cache`.
 - Passing an unresolved `params` or `cookies()` promise into a cached function hangs the build.
-- The default store is in-memory; on serverless, entries rarely survive between requests.
+- The default store is in-memory; serverless instances rarely keep it.
 
 ## Sources
 

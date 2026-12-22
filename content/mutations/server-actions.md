@@ -2,7 +2,7 @@
 
 title: Server Actions
 description: Mutate data with Server Functions secured like public POST endpoints
-order: 2
+order: 1
 updated: 2026-12-21
 ---
 

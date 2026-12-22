@@ -1,5 +1,5 @@
 import { getDocs } from '@/lib/content'
-import { absoluteUrl, pillars, site } from '@/lib/site'
+import { absoluteUrl, modules, site } from '@/lib/site'
 
 import type { MetadataRoute } from 'next'
 
@@ -11,10 +11,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 1,
 			url: absoluteUrl('/'),
 		},
-		...pillars.map((pillar) => ({
+		...modules.map((module) => ({
 			lastModified,
 			priority: 0.8,
-			url: absoluteUrl(`/${pillar.slug}`),
+			url: absoluteUrl(`/${module.slug}`),
 		})),
 		...getDocs().map((doc) => ({
 			lastModified: doc.updated,
