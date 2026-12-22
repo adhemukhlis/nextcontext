@@ -89,15 +89,15 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | Page                          | Decides                                                         | Main sources                                                                            |
 | ----------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `server-actions` **(exists)** | Server Actions as the only mutation path                        | mutating-data, server-actions, use server, serverActions                                |
-| `forms`                       | `<Form>`, `useActionState`, Valibot validation, pending state   | forms, Form component                                                                   |
-| `revalidation`                | `updateTag` vs `revalidateTag` vs `revalidatePath` vs `refresh` | revalidating, how-revalidation-works, updateTag, revalidateTag, revalidatePath, refresh |
-| `after`                       | Work after the response: logging, analytics, side effects       | after                                                                                   |
+| `forms` **(exists)**          | `<Form>`, `useActionState`, Valibot validation, pending state   | forms, Form component                                                                   |
+| `revalidation` **(exists)**   | `updateTag` vs `revalidateTag` vs `revalidatePath` vs `refresh` | revalidating, how-revalidation-works, updateTag, revalidateTag, revalidatePath, refresh |
+| `after` **(exists)**          | Work after the response: logging, analytics, side effects       | after                                                                                   |
 
 ### 8. Errors
 
-| Page             | Decides                                                                                                                                   | Main sources                                                                   |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `error-handling` | Expected errors as return values, uncaught errors in `error.tsx` or `catchError`, `notFound()` with `not-found.tsx` and a real 404 status | error-handling, error.js, catchError, unstable_rethrow, not-found.js, notFound |
+| Page                          | Decides                                                                                                                                   | Main sources                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| `error-handling` **(exists)** | Expected errors as return values, uncaught errors in `error.tsx` or `catchError`, `notFound()` with `not-found.tsx` and a real 404 status | error-handling, error.js, catchError, unstable_rethrow, not-found.js, notFound |
 
 ### 9. Security
 
@@ -207,4 +207,4 @@ Settled with the maintainer on 2026-12-21:
 | Data                                | Database-agnostic DAL, Valibot at every trust boundary                                       |
 | Foundations sources                 | Accessibility, supported browsers, the CLI and Turbopack fold into `project-setup`           |
 | Errors module                       | One `error-handling` page, `not-found` merged into it                                        |
-| Thin pages                          | `dependencies` stays its own page; `after` is decided while writing it in phase 3            |
+| Thin pages                          | `dependencies` and `after` stay their own pages                                              |
