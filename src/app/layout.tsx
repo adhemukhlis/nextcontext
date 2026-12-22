@@ -1,3 +1,4 @@
+import { DM_Mono } from 'next/font/google'
 import Link from 'next/link'
 
 import { modules, site } from '@/lib/site'
@@ -5,6 +6,22 @@ import '@/styles/global.css'
 
 import type { Metadata, Route, Viewport } from 'next'
 import type { ReactNode } from 'react'
+
+// Self-hosted at build. DM Mono has no bold; 500 is its heaviest weight.
+const dmMono = DM_Mono({
+	fallback: [
+		'ui-monospace',
+		'monospace',
+	],
+	subsets: [
+		'latin',
+	],
+	variable: '--font-dm-mono',
+	weight: [
+		'400',
+		'500',
+	],
+})
 
 export const metadata: Metadata = {
 	alternates: {
@@ -53,7 +70,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }): ReactNode {
 	return (
-		<html lang="en">
+		<html
+			className={dmMono.variable}
+			lang="en">
 			<body>
 				<a
 					className="skip"
