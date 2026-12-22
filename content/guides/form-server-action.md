@@ -19,7 +19,7 @@ A guestbook at `/guestbook`: anyone can post, errors appear next to the field, a
 
 ### 1. Create the data layer
 
-The store is in memory so the guide runs as is. Replace the two function bodies with your database and keep the signatures.
+The store is in memory so the guide runs as is. Replace the two function bodies with your database and keep the signatures. `Bun.randomUUIDv7()` gives IDs that sort by time; its types come from `@types/bun`.
 
 ```ts
 // src/lib/messages.ts
@@ -38,7 +38,7 @@ export async function getMessages(): Promise<Message[]> {
 }
 
 export async function addMessage(input: Omit<Message, 'id'>): Promise<void> {
-	store.messages = [{ id: crypto.randomUUID(), ...input }, ...(store.messages ?? [])]
+	store.messages = [{ id: Bun.randomUUIDv7(), ...input }, ...(store.messages ?? [])]
 }
 ```
 

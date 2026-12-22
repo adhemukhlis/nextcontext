@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const contentDir = join(root, 'content')
 
-/** Whole-file budgets at characters ÷ 4: about 600 tokens for a reference page, 1,500 for a guide. */
+/** Whole-file budgets at characters ÷ 4: about 600 tokens for a reference page, 1,750 for a guide. */
 const maxChars = {
-	guide: 6000,
+	guide: 7000,
 	reference: 2300,
 }
 const maxDescription = 140

@@ -6,7 +6,8 @@
 // Placeholder imports such as `@/lib/db` resolve to `any`; route helper types are declared loosely.
 //
 // A guide is complete code, so its files are written to their real paths and compiled as one project:
-// `@/` resolves to the guide's own `src/`, and a missing file or export is an error.
+// `@/` resolves to the guide's own `src/`, and a missing file or export is an error. A guide with
+// `builds-on: <slug>` in its frontmatter is compiled on top of that guide and may replace its files.
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -86,6 +87,15 @@ const declarations = `/// <reference types="next" />
 // Test packages used by the testing page; they are not dependencies of this repository.
 declare module '@playwright/test'
 declare module 'bun:test'
+
+// The Bun APIs that snippets use; the full types would add a dependency.
+declare const Bun: {
+	password: {
+		hash(password: string, algorithm?: 'argon2id'): Promise<string>
+		verify(password: string, hash: string): Promise<boolean>
+	}
+	randomUUIDv7(): string
+}
 
 // Loose stand-ins for the route helper types that \`next typegen\` generates per app.
 // biome-ignore lint/suspicious/noExplicitAny: generated types are exact per route; any avoids false positives here
@@ -200,8 +210,8 @@ const errors = typecheck(
 	),
 )
 
-let guideFiles = 0
-for (const guide of guides) {
+/** The files of one guide, by path. */
+function guideProject(guide: string): Map<string, Snippet> {
 	const project = new Map<string, Snippet>()
 	for (const snippet of extract(guide)) {
 		const path = fileComment.exec(snippet.code)?.[0].slice(3)
@@ -211,7 +221,41 @@ for (const guide of guides) {
 		}
 		project.set(path, snippet)
 	}
-	guideFiles += project.size
+	return project
+}
+
+const projects = new Map(
+	guides.map((guide) => [
+		guide,
+		guideProject(guide),
+	]),
+)
+
+/** The guide's files on top of those of the guides it builds on. */
+function withBase(guide: string, seen: string[] = []): Map<string, Snippet> {
+	const own = projects.get(guide) ?? new Map<string, Snippet>()
+	const base = /^builds-on: (.+)$/m.exec(readFileSync(guide, 'utf8'))?.[1].trim()
+	if (!base) {
+		return own
+	}
+	const basePath = join(guidesDir, `${base}.md`)
+	if (!projects.has(basePath) || seen.includes(basePath)) {
+		errors.push(`${relative(root, guide)}:1  \`builds-on: ${base}\` is not another guide`)
+		return own
+	}
+	return new Map([
+		...withBase(basePath, [
+			...seen,
+			guide,
+		]),
+		...own,
+	])
+}
+
+let guideFiles = 0
+for (const guide of guides) {
+	const project = withBase(guide)
+	guideFiles += projects.get(guide)?.size ?? 0
 	errors.push(
 		...typecheck(
 			join(fixture, relative(contentDir, guide).replace(/\.md$/, '')),

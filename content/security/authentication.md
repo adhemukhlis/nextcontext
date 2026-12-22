@@ -5,7 +5,7 @@ order: 2
 updated: 2026-12-22
 ---
 
-Cookies, built-in crypto and a table do it.
+Cookies, built-in crypto and a table.
 
 ## Rules
 
@@ -13,8 +13,9 @@ Cookies, built-in crypto and a table do it.
 - Call `verifySession()` in every DAL function and Server Action.
 - Read the session inside `<Suspense>`, never at the top of a layout.
 - In `proxy.ts`, only check that the cookie exists, then redirect.
-- Hash passwords with a salt and `scrypt` (`N` = 2^17); rate-limit sign-in.
-- At sign-out, delete the row too.
+- Hash passwords with `Bun.password.hash()` (Argon2id); rate-limit sign-in.
+- Encrypt secrets you must read back (AES-GCM).
+- Sign-out deletes the row.
 
 ## Do / Don't
 
@@ -59,8 +60,8 @@ export const verifySession = cache(async () => {
 ## Gotchas
 
 - In a Route Handler, answer 401 instead of redirecting.
-- That `N` needs `maxmem` raised, or `scrypt` throws.
-- The Next.js docs suggest a library; built-ins also cover OAuth, TOTP and passkeys.
+- `Bun.password` needs `bun --bun next`.
+- Next.js suggests a library; built-ins suffice.
 
 ## Sources
 

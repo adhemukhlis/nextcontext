@@ -47,6 +47,8 @@ Every page follows these. They are what makes the one way concrete.
 **Runtime and platform**
 
 - Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. The Next.js docs require Node.js 20.9+ and list Bun as a verified adapter, so pages say to test the production build on Bun.
+- Bun's built-ins where they fit: `Bun.password` with Argon2id for passwords and `Bun.randomUUIDv7()` for record IDs.
+- AES-GCM from Web Crypto for stored values that must be read back; SHA-256 for tokens that are only looked up.
 - The Node.js runtime only, never Edge.
 - Cache Components is always on (`cacheComponents: true`).
 - Vendor-neutral: self-hosting first, no platform-specific APIs or `@vercel/*` packages.
@@ -63,7 +65,7 @@ nextcontext does not replace the official docs. Each page cites the nextjs.org p
 
 - 49 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
 - Each reference page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
-- 2 guides under `/guides`, up to about 1,500 tokens each: complete code for one feature, with links to the reference pages it applies
+- 7 guides under `/guides`, up to about 1,750 tokens each: complete code for one feature, with links to the reference pages it applies
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono through `next/font`, no client code of its own
 
 Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)

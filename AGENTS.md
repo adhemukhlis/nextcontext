@@ -50,7 +50,8 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 ### Guides (`content/guides/<slug>.md`)
 
 - A guide builds one feature. Format: frontmatter, a lead, then `## Applies` (links to reference pages), `## Steps` (one `###` per step), `## Check` (observable results), `## Before production` (what the guide leaves out) and `## Sources`.
-- Budget: 6,000 characters, about 1,500 tokens. Split a guide that does not fit.
+- Budget: 7,000 characters, about 1,750 tokens. Split a guide that does not fit.
+- A guide that extends another sets `builds-on: <slug>` in its frontmatter and links that guide in its lead. `check:snippets` compiles it on top of the other guide's files, which it may replace.
 - The code is complete. Every `ts`/`tsx` fence starts with its path (`// src/app/...`), and `check:snippets` compiles each guide as one project, so a missing file or export fails.
 - Keep storage in memory behind a small `src/lib/` module and say so, so that the guide runs as is and works with any database.
 - Before publishing, build the guide in a scratch app and confirm each `## Check` line in a browser.
