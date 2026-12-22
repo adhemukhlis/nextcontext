@@ -39,7 +39,7 @@ function markdownFiles(dir: string): string[] {
 	})
 }
 
-const fileComment = /^\/\/ [\w@.[\]()-]+\/[\w@.[\]()/-]*\.(ts|tsx)\b/
+const fileComment = /^\/\/ [\w@.[\]()/-]+\.(ts|tsx)\b/
 
 function extract(path: string): Snippet[] {
 	const lines = readFileSync(path, 'utf8').split('\n')

@@ -65,7 +65,7 @@ nextcontext does not replace the official docs. Each page cites the nextjs.org p
 
 - 49 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
 - Each reference page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
-- 7 guides under `/guides`, up to about 1,750 tokens each: complete code for one feature, with links to the reference pages it applies
+- 9 guides under `/guides`, up to about 1,750 tokens each: complete code for one feature, with links to the reference pages it applies
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono through `next/font`, no client code of its own
 
 Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)

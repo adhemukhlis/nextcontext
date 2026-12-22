@@ -159,8 +159,8 @@ Each guide builds one feature end to end and links the reference pages it applie
 | `form-server-action` **(exists)**: form with a Server Action, validation and revalidation                                | 7, 8, 9         |
 | `sessions-passwords`, `sign-in-pages`, `google-sign-in`, `one-time-codes`, `passkeys` **(exist)**: native authentication | 9, 10, 6        |
 | `cached-listing` **(exists)**: cached listing with tag-based revalidation                                                | 5, 6, 7         |
-| Internationalized site                                                                                                   | 2, 10, 11       |
-| Self-hosting with Docker behind a CDN                                                                                    | 6, 13           |
+| `multilingual-site` **(exists)**: two languages with static pages, typed dictionaries and `Intl`                         | 2, 10, 11       |
+| `docker-cdn` **(exists)**: standalone Bun image behind a CDN, purged after a write                                       | 6, 13           |
 | Multi-tenant app (later; the official page is still a stub)                                                              | 2, 10           |
 
 ## Only as "don't"
