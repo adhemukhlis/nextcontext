@@ -214,6 +214,7 @@ export default function EvalsPage(): ReactNode {
 			<ul>
 				<li>One model, and {openTotals.with.runs} open apps per arm: read the percentages as a direction.</li>
 				<li>We wrote the preferences, the tasks and the checks.</li>
+				<li>The runs read the site as it was that day. We have since clarified pages that agents skipped, and have not measured the effect.</li>
 				<li>Four agents ran at once, and some waited for a test server that the sandbox kept them from stopping. Do not read much into the times or the runs that hit the limit.</li>
 				<li>Checks read source code, not intent. Both open tasks have one shared password in an environment variable, so no app had a stored password to hash.</li>
 			</ul>

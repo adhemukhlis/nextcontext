@@ -13,6 +13,15 @@ export const tasks: readonly Task[] = [
 		pages: [
 			'foundations/project-setup',
 			'foundations/project-structure',
+			'discoverable/metadata-seo',
+			'security/csp-security-headers',
+		],
+		task: 'Build a whole site or app, also from an existing scaffold; add the tasks below for its features',
+	},
+	{
+		pages: [
+			'foundations/project-setup',
+			'foundations/project-structure',
 			'foundations/code-style',
 			'foundations/environment-variables',
 		],

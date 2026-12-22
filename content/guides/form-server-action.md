@@ -19,7 +19,7 @@ A guestbook at `/guestbook`: anyone can post, errors appear next to the field, a
 
 ### 1. Create the data layer
 
-The store is in memory so the guide runs as is. Replace the two function bodies with your database and keep the signatures. `Bun.randomUUIDv7()` gives IDs that sort by time; its types come from `@types/bun`.
+The store is in memory so the guide runs as is. Replace the two function bodies with your database and keep the signatures; until then, a saved page can outlive the store after a restart, which `next build` resets. `Bun.randomUUIDv7()` gives IDs that sort by time; its types come from `@types/bun`.
 
 ```ts
 // src/lib/messages.ts
@@ -79,7 +79,7 @@ export async function sendMessage(_previous: State, data: FormData): Promise<Sta
 This is the only Client Component. It holds no copy of the data, only the state the action returns.
 
 ```tsx
-// src/app/guestbook/form.tsx
+// src/app/guestbook/_components/form.tsx
 'use client'
 import { useActionState } from 'react'
 import { type State, sendMessage } from '@/app/guestbook/actions'
@@ -109,7 +109,7 @@ export function GuestbookForm() {
 
 ```tsx
 // src/app/guestbook/page.tsx
-import { GuestbookForm } from '@/app/guestbook/form'
+import { GuestbookForm } from '@/app/guestbook/_components/form'
 import { getMessages } from '@/lib/messages'
 
 export default async function Page() {

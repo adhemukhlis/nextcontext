@@ -9,8 +9,8 @@ Plain CSS covers it: custom properties for the design, CSS Modules for scope.
 
 ## Rules
 
-- Import one `global.css` in the root layout, for tokens, resets and element styles.
-- Style each component in a `<name>.module.css` file beside it.
+- Import one `global.css` in the root layout, for tokens, resets and element styles only. A class selector does not belong there.
+- Style each component in a `<name>.module.css` file beside it, also in a small app.
 - Declare colors, spacing and type as custom properties on `:root`; redefine them for dark mode.
 - Put global rules in `@layer base`, so any module rule wins regardless of load order.
 - Express state with attributes the markup already has, such as `aria-current` or `data-state`.

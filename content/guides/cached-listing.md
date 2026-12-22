@@ -21,6 +21,8 @@ A catalog at `/products` with a category filter, a page per product, and an endp
 
 The store is in memory so the guide runs as is. Replace the function bodies with your database.
 
+Until then, expect one oddity: Next.js saves refreshed pages in `.next`, so after a restart a product page can show a price that the store has lost. Run `next build` again to reset it. No config option is needed; a database ends the problem.
+
 ```ts
 // src/lib/products.ts
 import 'server-only'

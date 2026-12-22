@@ -123,7 +123,7 @@ export async function finishSignIn(credential: unknown) {
 ### 3. Add the buttons
 
 ```tsx
-// src/app/login/passkey/buttons.tsx
+// src/app/login/passkey/_components/buttons.tsx
 'use client'
 import { useState, useTransition } from 'react'
 import { finishRegistration, finishSignIn, startRegistration, startSignIn } from '@/app/login/passkey/actions'

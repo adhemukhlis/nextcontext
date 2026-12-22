@@ -141,7 +141,7 @@ export async function enterCode(_previous: State, data: FormData): Promise<State
 ### 4. Add the pages
 
 ```tsx
-// src/app/account/mfa/form.tsx
+// src/app/account/mfa/_components/form.tsx
 'use client'
 import { useActionState } from 'react'
 import { type State, enterCode, setUp } from '@/app/account/mfa/actions'
@@ -176,7 +176,7 @@ export function SetUpForm() {
 
 ```tsx
 // src/app/account/mfa/page.tsx
-import { SetUpForm } from '@/app/account/mfa/form'
+import { SetUpForm } from '@/app/account/mfa/_components/form'
 
 export default function Page() {
 	return <main><h1>Two-step sign-in</h1><SetUpForm /></main>
@@ -185,7 +185,7 @@ export default function Page() {
 
 ```tsx
 // src/app/login/code/page.tsx
-import { CodeForm } from '@/app/account/mfa/form'
+import { CodeForm } from '@/app/account/mfa/_components/form'
 
 export default function Page() {
 	return <main><h1>Enter your code</h1><CodeForm /></main>

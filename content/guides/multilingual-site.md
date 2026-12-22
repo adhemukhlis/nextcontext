@@ -5,7 +5,7 @@ order: 8
 updated: 2026-12-22
 ---
 
-An events page in English and Indonesian. Each language has its own URLs and static pages, and a missing translation is a type error.
+An events page in English and Indonesian. Each language has its own static pages, and a missing translation is a type error.
 
 ## Applies
 
@@ -17,7 +17,7 @@ An events page in English and Indonesian. Each language has its own URLs and sta
 
 ### 1. List the locales and translate
 
-`Dictionary` comes from the default language, so TypeScript reports missing keys. Plurals use the categories of `Intl.PluralRules`; Indonesian has only `other`.
+`Dictionary` comes from the default language, so TypeScript finds gaps. Plurals use the categories of `Intl.PluralRules`; Indonesian has only `other`.
 
 ```ts
 // src/lib/locales.ts
@@ -118,7 +118,7 @@ The layout in `[lang]` is the root layout, with none above.
 ```tsx
 // src/app/[lang]/layout.tsx
 import type { Metadata } from 'next'
-import { LanguageSwitcher } from '@/app/[lang]/language-switcher'
+import { LanguageSwitcher } from '@/app/[lang]/_components/language-switcher'
 import { getLocale } from '@/lib/i18n'
 import { locales } from '@/lib/locales'
 
@@ -141,7 +141,7 @@ export default async function Layout({ children }: LayoutProps<'/[lang]'>) {
 ```
 
 ```tsx
-// src/app/[lang]/language-switcher.tsx
+// src/app/[lang]/_components/language-switcher.tsx
 'use client'
 import type { Route } from 'next'
 import Link from 'next/link'

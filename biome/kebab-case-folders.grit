@@ -4,6 +4,6 @@ language js
 // _private, (group), (.)intercepted, @slot and [param]. `useFilenamingConvention` checks only the file.
 file(name=$name, body=$body) where {
 	$name <: r".*/src/.*",
-	not $name <: r".*/src/(?:(?:(?:\([.]+\))*[._]?(?:%5F)?[a-z0-9]+(?:[.-][a-z0-9]+)*|\([a-z0-9]+(?:-[a-z0-9]+)*\)|@[a-z][A-Za-z0-9]*|(?:\([.]+\))*\[{1,2}(?:[.]{3})?[a-z][A-Za-z0-9]*\]{1,2})/)*[^/]+",
+	not $name <: r".*/src/(?:(?:(?:\([.]+\))*[._]?[a-z0-9]+(?:[.-][a-z0-9]+)*|\([a-z0-9]+(?:-[a-z0-9]+)*\)|@[a-z][A-Za-z0-9]*|(?:\([.]+\))*\[{1,2}(?:[.]{3})?[a-z][A-Za-z0-9]*\]{1,2})/)*[^/]+",
 	register_diagnostic(span=$body, message="Name folders in lower-kebab-case.", severity="error")
 }
