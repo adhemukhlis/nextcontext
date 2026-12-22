@@ -117,7 +117,7 @@ Pages are prerendered, so changing `SITE_URL` requires a rebuild.
 
 ### Vercel
 
-Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and is deployed from `main`. Vercel builds use that domain as `SITE_URL` unless the project sets `SITE_URL` itself, so set it there if the domain changes. Headers, rewrites and 404s all work on Vercel with `output: 'standalone'`.
+Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and is deployed from `main` only; `vercel.json` turns off builds for every other branch. Vercel builds use that domain as `SITE_URL` unless the project sets `SITE_URL` itself, so set it there if the domain changes. Headers, rewrites and 404s all work on Vercel with `output: 'standalone'`.
 
 ### Docker (Coolify or any container host)
 

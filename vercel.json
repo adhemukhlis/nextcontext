@@ -3,6 +3,12 @@
 	"bunVersion": "1.x",
 	"fluid": true,
 	"framework": "nextjs",
+	"git": {
+		"deploymentEnabled": {
+			"**": false,
+			"main": true
+		}
+	},
 	"installCommand": "bun install",
 	"regions": [
 		"sin1"

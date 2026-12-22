@@ -18,6 +18,13 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 
 Before finishing a change, run lint, `bun run check`, typecheck and build. CI runs the same four.
 
+## Git workflow
+
+- Commit all work to `development`. Do not open a pull request per module.
+- `main` accepts pull requests from `development` only; the `validate` check rejects any other source.
+- Batch work: open one pull request when a phase or release is ready, because every merge to `main` triggers a Vercel build.
+- After a merge, run `git fetch origin && git merge --ff-only origin/main` on `development`, then push. `main` requires an up-to-date source branch.
+
 ## Hard constraints
 
 - Runtime dependencies stay at `next`, `react` and `react-dom`. No CSS framework, MDX, Markdown library or UI kit. Ask before adding any dependency, including dev dependencies.

@@ -29,7 +29,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 
 ## Plan
 
-Six phases, in order. Each phase lands on `development` and reaches `main` through one pull request (one per module in phase 3). A phase is done only when its "done when" holds and lint, typecheck and build pass.
+Six phases, in order. Each phase lands on `development` and reaches `main` through one pull request from `development`. A phase is done only when its "done when" holds and lint, typecheck and build pass.
 
 ### Phase 0. Remaining decisions
 
