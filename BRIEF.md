@@ -2,7 +2,7 @@
 
 Where this repository is going. README.md says what nextcontext is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
 
-Status: phases 1 and 2 done, 2026-12-22. Phase 3 in progress: Foundations, Caching, Data, Mutations, Errors, Routing and Navigation written.
+Status: phases 1, 2 and 3 done, 2026-12-22. Next: phase 4, the guides.
 
 ## Goal
 
@@ -12,7 +12,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 
 | Kind          | Answers                    | Shape                                                                                                              | Today                    |
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 39 pages                 |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 49 pages                 |
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | none                     |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and module packs |
 
@@ -20,7 +20,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 
 ## Where we are
 
-- 39 reference pages across 13 modules, each about 540–600 tokens, with sources and a per-page `updated` date
+- 49 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt`, per-module packs, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
 - Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
@@ -29,7 +29,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 
 ## Plan
 
-Six phases, in order. Each phase lands on `development` and reaches `main` through one pull request (one per module in phase 3). A phase is done only when its "done when" holds and lint, typecheck and build pass.
+Six phases, in order. Each phase lands on `development` and reaches `main` through one pull request from `development`. A phase is done only when its "done when" holds and lint, typecheck and build pass.
 
 ### Phase 0. Remaining decisions
 
@@ -61,7 +61,7 @@ Done when CI fails on an over-budget page, a forbidden import, a legacy API in a
 
 ### Phase 2. Restructure from pillars to modules
 
-Status: done 2026-12-22, except renaming the GitHub repository. A module is listed on the site once it has a page, so 10 of the 14 exist; the rest arrive in phase 3. Old pillar indexes redirect to `/` and their `llms.txt` to `/llms.txt`.
+Status: done 2026-12-22, except renaming the GitHub repository. A module is listed on the site once it has a page, so 10 of the 14 existed then; phase 3 added the rest. Old pillar indexes redirect to `/` and their `llms.txt` to `/llms.txt`.
 
 1. Rename the project to **nextcontext**: `site.name`, README, `package.json`, titles and Open Graph. Renaming the GitHub repository is a manual step for the maintainer.
 2. Replace `pillars` with `modules` in `src/lib/site.ts`, in learning-path order, and move `content/<pillar>/` to `content/<module>/`.
@@ -76,9 +76,9 @@ Done when every old URL redirects or 404s as decided, every page passes phase 1,
 
 ### Phase 3. Reference pages, module by module
 
-Status: in progress. Foundations, Caching, Data, Mutations, Errors, Routing and Navigation written 2026-12-22 (23 of 33 pages); `dependencies` and `after` stay their own pages.
+Status: done 2026-12-22. All 33 pages are written, none was merged into another; `dependencies` and `after` stay their own pages.
 
-Write the 33 new pages from the syllabus, one pull request per module. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
+Write the 33 new pages from the syllabus. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
 
 Order, by how often agents get it wrong and how much else depends on it:
 
@@ -98,6 +98,7 @@ Done when every syllabus page exists or was merged on purpose, and the syllabus 
 
 1. Add the guide content type: budget and placement from phase 0, the same Markdown endpoints, its own `llms.txt` section.
 2. Write the five guides: form with a Server Action; authentication with a DAL; cached listing with tag revalidation; internationalized site; self-hosting with Docker behind a CDN. Multi-tenant waits for the official page.
+   - The authentication guide stays native, with no auth or session library (decided 2026-12-22): sessions, `scrypt` passwords, OAuth with PKCE, TOTP and passkeys, built only on `fetch`, Web Crypto, `node:crypto` and the browser's WebAuthn API. A prototype confirmed that the built-in crypto covers all of them on Bun and Node.js. OAuth against a real provider is still to be tested. Split it into several guides if it exceeds the budget.
 3. Each guide ends in working code and links the reference pages it applies instead of restating them.
 
 Done when each guide's code builds in a scratch app with no ƒ routes it did not ask for.

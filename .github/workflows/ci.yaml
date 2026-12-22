@@ -24,6 +24,12 @@ jobs:
   env:
    NEXT_TELEMETRY_DISABLED: 1
   steps:
+   - name: Require development as the pull request source
+     if: github.event_name == 'pull_request' && (github.head_ref != 'development' || github.event.pull_request.head.repo.full_name != github.repository)
+     run: |
+      echo "::error::main accepts pull requests from development only"
+      exit 1
+
    - name: Checkout
      uses: actions/checkout@v5
 

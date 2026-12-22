@@ -18,6 +18,13 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 
 Before finishing a change, run lint, `bun run check`, typecheck and build. CI runs the same four.
 
+## Git workflow
+
+- Commit all work to `development`. Do not open a pull request per module.
+- `main` accepts pull requests from `development` only; the `validate` check rejects any other source.
+- Batch work: open one pull request when a phase or release is ready, because every merge to `main` triggers a Vercel build.
+- After a merge, run `git fetch origin && git merge --ff-only origin/main` on `development`, then push. `main` requires an up-to-date source branch.
+
 ## Hard constraints
 
 - Runtime dependencies stay at `next`, `react` and `react-dom`. No CSS framework, MDX, Markdown library or UI kit. Ask before adding any dependency, including dev dependencies.
@@ -25,7 +32,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - No `proxy.ts`. Static routing logic, redirects, rewrites and headers belong in `next.config.ts`.
 - Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Do not read `cookies()`, `headers()` or the request in pages or Route Handlers, because that makes them dynamic.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
-- Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), system fonts and print styles.
+- Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), print styles, and DM Mono as the only font: loaded with `next/font/google` in `src/app/layout.tsx`, weights 400 and 500 (it has no bold).
 - Code style follows `biome.jsonc`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports.
 
 ## Content rules (`content/<module>/<slug>.md`)

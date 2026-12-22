@@ -53,7 +53,7 @@ export const modules: readonly Module[] = [
 			'Server Components only: no client component of its own',
 		],
 		slug: 'components',
-		summary: "Where 'use client' goes and what crosses the boundary.",
+		summary: "Where 'use client' goes, what crosses the boundary, and small interactive islands.",
 		title: 'Server and Client Components',
 	},
 	{
@@ -95,7 +95,7 @@ export const modules: readonly Module[] = [
 			'Static CSP, HSTS, nosniff and frame-ancestors on every response',
 		],
 		slug: 'security',
-		summary: 'Data Access Layer; Content Security Policy and security headers.',
+		summary: 'Data Access Layer, sessions and authentication, Content Security Policy and security headers.',
 		title: 'Security',
 	},
 	{
@@ -104,7 +104,7 @@ export const modules: readonly Module[] = [
 			'Markdown negotiation and redirects in next.config.ts; no proxy.ts',
 		],
 		slug: 'endpoints',
-		summary: 'Route Handlers for HTTP endpoints; Proxy for per-request logic.',
+		summary: 'Route Handlers for HTTP endpoints, Proxy for per-request logic, and Next.js in front of other services.',
 		title: 'Server Endpoints',
 	},
 	{
@@ -119,11 +119,11 @@ export const modules: readonly Module[] = [
 	},
 	{
 		appliedHere: [
-			'System font stack: zero font bytes',
+			'DM Mono self-hosted with next/font, two weights',
 			'Plain CSS, no third-party scripts',
 		],
 		slug: 'assets',
-		summary: 'Images, fonts and third-party scripts.',
+		summary: 'Global CSS and CSS Modules; images, fonts and scripts; Web Vitals from real visitors.',
 		title: 'Assets and UI',
 	},
 	{
@@ -132,8 +132,17 @@ export const modules: readonly Module[] = [
 			'Lint, content checks, typecheck and build run on every pull request',
 		],
 		slug: 'operate',
-		summary: 'Self-hosting with Docker; the production checklist.',
+		summary: 'Self-hosting with Docker, deploying, observability and the production checklist.',
 		title: 'Build, Deploy and Operate',
+	},
+	{
+		appliedHere: [
+			'Content rules and snippet types are checked by scripts in CI',
+			'AGENTS.md tells coding agents how to work on this repository',
+		],
+		slug: 'quality',
+		summary: 'Testing with bun test and Playwright, debugging tools, and setting up coding agents.',
+		title: 'Quality and Agents',
 	},
 ]
 

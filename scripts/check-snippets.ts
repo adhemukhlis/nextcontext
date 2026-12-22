@@ -82,6 +82,10 @@ const declarations = `/// <reference types="next" />
 // Placeholder modules used by snippets (data layer, auth, UI) resolve to \`any\`.
 declare module '@/*'
 
+// Test packages used by the testing page; they are not dependencies of this repository.
+declare module '@playwright/test'
+declare module 'bun:test'
+
 // Loose stand-ins for the route helper types that \`next typegen\` generates per app.
 // biome-ignore lint/suspicious/noExplicitAny: generated types are exact per route; any avoids false positives here
 type RouteParams = Record<string, any>

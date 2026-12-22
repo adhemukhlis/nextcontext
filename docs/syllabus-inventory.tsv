@@ -222,7 +222,7 @@ https://nextjs.org/docs/app/guides/upgrading/version-15	4938	How to upgrade to v
 https://nextjs.org/docs/app/guides/upgrading/version-16	11820	How to upgrade to version 16	-	skip	target state only, no migration path
 https://nextjs.org/docs/app/api-reference/config/next-config-js/adapterPath	902	adapterPath	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/agentFeedback	1688	agentFeedback	quality	watch	experimental
-https://nextjs.org/docs/app/api-reference/config/next-config-js/agentRules	1057	agentRules	quality	watch	experimental
+https://nextjs.org/docs/app/api-reference/config/next-config-js/agentRules	1057	agentRules	quality	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/agentUpgrade	1420	agentUpgrade	quality	watch	experimental
 https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins	799	allowedDevOrigins	foundations	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/appDir	352	appDir	-	skip	niche or tuning option
