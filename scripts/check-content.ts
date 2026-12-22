@@ -1,14 +1,17 @@
 // Content and constraint lint for content/<group>/<slug>.md. Run: bun scripts/check-content.ts
 // Enforces the format and budget rules in AGENTS.md and the Constraints in README.md.
-import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const contentDir = join(root, 'content')
 
-/** Whole-file budget: about 600 tokens at characters ÷ 4. */
-const maxChars = 2300
+/** Whole-file budgets at characters ÷ 4: about 600 tokens for a reference page, 1,500 for a guide. */
+const maxChars = {
+	guide: 6000,
+	reference: 2300,
+}
 const maxDescription = 140
 const requiredKeys = [
 	'title',
@@ -30,6 +33,23 @@ const sectionOrder = [
 	],
 	[
 		'Gotchas',
+	],
+	[
+		'Sources',
+	],
+] as const
+const guideSectionOrder = [
+	[
+		'Applies',
+	],
+	[
+		'Steps',
+	],
+	[
+		'Check',
+	],
+	[
+		'Before production',
 	],
 	[
 		'Sources',
@@ -141,9 +161,10 @@ function checkFile(path: string): void {
 	const file = relative(root, path)
 	const raw = readFileSync(path, 'utf8')
 	const lines = raw.split('\n')
+	const kind = file.startsWith(join('content', 'guides')) ? 'guide' : 'reference'
 
-	if (raw.length > maxChars) {
-		report(file, 1, `file is ${raw.length} characters; the budget is ${maxChars}`)
+	if (raw.length > maxChars[kind]) {
+		report(file, 1, `file is ${raw.length} characters; the budget is ${maxChars[kind]}`)
 	}
 
 	// Frontmatter
@@ -185,6 +206,7 @@ function checkFile(path: string): void {
 	let fenceStart = 0
 	let leadSeen = false
 	const sourcesLinks: string[] = []
+	const appliesLinks: string[] = []
 
 	for (let index = bodyStart; index < lines.length; index++) {
 		const line = lines[index]
@@ -240,7 +262,15 @@ function checkFile(path: string): void {
 		if (/^\s+([-*+]|\d+\.) /.test(line)) {
 			report(file, lineNo, 'nested lists are not supported')
 		}
-		if (section === 'Rules' || section === 'Decision') {
+		for (const [, link] of prose.matchAll(/\]\((\/[^)]*)\)/g)) {
+			if (!existsSync(join(contentDir, `${link}.md`))) {
+				report(file, lineNo, `\`${link}\` is not a page; link pages as /<module>/<slug>`)
+			}
+			if (section === 'Applies') {
+				appliesLinks.push(link)
+			}
+		}
+		if (section === 'Rules' || section === 'Decision' || section === 'Steps') {
 			for (const [pattern, why] of banned) {
 				if (pattern.test(line)) {
 					report(file, lineNo, `${why} in ## ${section}`)
@@ -260,10 +290,14 @@ function checkFile(path: string): void {
 	if (!leadSeen) {
 		report(file, bodyStart + 1, 'a lead paragraph must come before the first section')
 	}
-	const expected = sectionOrder.map((slot) => slot.join(' or ')).join(', ')
-	const matches = sections.length === sectionOrder.length && sections.every((name, index) => (sectionOrder[index] as readonly string[]).includes(name))
+	const order: readonly (readonly string[])[] = kind === 'guide' ? guideSectionOrder : sectionOrder
+	const expected = order.map((slot) => slot.join(' or ')).join(', ')
+	const matches = sections.length === order.length && sections.every((name, index) => order[index].includes(name))
 	if (!matches) {
 		report(file, bodyStart + 1, `sections are [${sections.join(', ')}]; expected ${expected}`)
+	}
+	if (kind === 'guide' && appliesLinks.length === 0) {
+		report(file, lines.length, '## Applies needs links to the reference pages the guide uses')
 	}
 	if (!sourcesLinks.some((link) => link.startsWith('https://nextjs.org/docs/'))) {
 		report(file, lines.length, '## Sources needs at least one https://nextjs.org/docs/ link')

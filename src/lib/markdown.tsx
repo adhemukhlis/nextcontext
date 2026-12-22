@@ -1,3 +1,6 @@
+import Link from 'next/link'
+
+import type { Route } from 'next'
 import type { ReactNode } from 'react'
 
 /**
@@ -136,16 +139,20 @@ export function renderInline(text: string): ReactNode[] {
 			const [, label = '', href = ''] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token) ?? []
 			const external = /^https?:\/\//.test(href)
 			nodes.push(
-				<a
-					href={href}
-					key={index}
-					{...(external
-						? {
-								rel: 'noopener noreferrer',
-							}
-						: {})}>
-					{renderInline(label)}
-				</a>,
+				external ? (
+					<a
+						href={href}
+						key={index}
+						rel="noopener noreferrer">
+						{renderInline(label)}
+					</a>
+				) : (
+					<Link
+						href={href as Route}
+						key={index}>
+						{renderInline(label)}
+					</Link>
+				),
 			)
 		}
 		last = index + token.length

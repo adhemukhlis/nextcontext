@@ -47,6 +47,15 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.
 - When a page changes, set its `updated` to today. It feeds the sitemap, JSON-LD, Open Graph, `index.json` and the Markdown header. Also update `site.contentUpdated` in `src/lib/site.ts`.
 
+### Guides (`content/guides/<slug>.md`)
+
+- A guide builds one feature. Format: frontmatter, a lead, then `## Applies` (links to reference pages), `## Steps` (one `###` per step), `## Check` (observable results), `## Before production` (what the guide leaves out) and `## Sources`.
+- Budget: 6,000 characters, about 1,500 tokens. Split a guide that does not fit.
+- The code is complete. Every `ts`/`tsx` fence starts with its path (`// src/app/...`), and `check:snippets` compiles each guide as one project, so a missing file or export fails.
+- Keep storage in memory behind a small `src/lib/` module and say so, so that the guide runs as is and works with any database.
+- Before publishing, build the guide in a scratch app and confirm each `## Check` line in a browser.
+- Link other pages as `/<module>/<slug>`; the served Markdown turns these into absolute `.md` URLs, and the content lint rejects dead ones.
+
 ## Verifying behaviour
 
 After `bun run build && PORT=3000 bun run start`, check:

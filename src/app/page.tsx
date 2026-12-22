@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/json-ld'
-import { getDocs, getModuleDocs } from '@/lib/content'
+import { getDocs, getModuleDocs, pageCounts } from '@/lib/content'
 import { absoluteUrl, modules, site } from '@/lib/site'
 
 import type { Route } from 'next'
@@ -24,11 +24,11 @@ export default function HomePage(): ReactNode {
 			<section className="hero">
 				<h1>{site.tagline}</h1>
 				<p className="lead">
-					Short, normative rules for Next.js {site.nextVersion} App Router with Cache Components. Each page is a few hundred tokens, cites its official source, and is available as
-					Markdown.
+					Short, normative rules for Next.js {site.nextVersion} App Router with Cache Components. Each page is a few hundred tokens and cites its official source. Guides put the rules
+					together into working features. Everything is available as Markdown.
 				</p>
 				<p className="meta">
-					{docs.length} pages · ~{total} tokens in total · start an agent at <a href="/llms.txt">/llms.txt</a>
+					{pageCounts()} · ~{total} tokens in total · start an agent at <a href="/llms.txt">/llms.txt</a>
 				</p>
 			</section>
 			<div className="modules">

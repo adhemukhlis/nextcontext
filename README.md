@@ -61,8 +61,9 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 49 pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
-- Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
+- 49 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
+- Each reference page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
+- 2 guides under `/guides`, up to about 1,500 tokens each: complete code for one feature, with links to the reference pages it applies
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono through `next/font`, no client code of its own
 
 Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)
@@ -155,7 +156,7 @@ Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML respons
 ## How it works
 
 ```
-content/<module>/<slug>.md     Markdown + frontmatter, read once at build
+content/<module>/<slug>.md     Markdown + frontmatter, read once at build; `guides/` holds the guides
 src/lib/site.ts                site name, URL, module definitions
 src/lib/legacy-urls.ts         old pillar URLs and their new paths
 src/lib/content.ts             loader, token estimates, llms.txt builders

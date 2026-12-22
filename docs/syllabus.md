@@ -154,14 +154,14 @@ All 49 drafted reference pages exist as of 2026-12-22. The count is a snapshot, 
 
 Each guide builds one feature end to end and links the reference pages it applies.
 
-| Guide                                                        | Applies modules |
-| ------------------------------------------------------------ | --------------- |
-| Form with a Server Action, validation and revalidation       | 7, 8, 9         |
-| Authentication with a Data Access Layer and protected routes | 9, 10, 6        |
-| Cached listing with tag-based revalidation                   | 5, 6, 7         |
-| Internationalized site                                       | 2, 10, 11       |
-| Self-hosting with Docker behind a CDN                        | 6, 13           |
-| Multi-tenant app (later; the official page is still a stub)  | 2, 10           |
+| Guide                                                                                     | Applies modules |
+| ----------------------------------------------------------------------------------------- | --------------- |
+| `form-server-action` **(exists)**: form with a Server Action, validation and revalidation | 7, 8, 9         |
+| Authentication with a Data Access Layer and protected routes                              | 9, 10, 6        |
+| `cached-listing` **(exists)**: cached listing with tag-based revalidation                 | 5, 6, 7         |
+| Internationalized site                                                                    | 2, 10, 11       |
+| Self-hosting with Docker behind a CDN                                                     | 6, 13           |
+| Multi-tenant app (later; the official page is still a stub)                               | 2, 10           |
 
 ## Only as "don't"
 

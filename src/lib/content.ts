@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { type Module, absoluteUrl, modules, site } from '@/lib/site'
+import { type Module, absoluteUrl, guidesSlug, modules, site } from '@/lib/site'
 
 export type Doc = {
 	module: string
@@ -50,7 +50,9 @@ function parseFrontmatter(
 }
 
 function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>): string {
-	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated}\n\n${doc.body}\n`
+	// Site links become absolute Markdown URLs, so an agent can follow them from any copy of the page.
+	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${absoluteUrl(path)}.md)`)
+	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated}\n\n${body}\n`
 }
 
 function loadDocs(): Doc[] {
@@ -90,6 +92,12 @@ export function getDocs(): Doc[] {
 	return docs
 }
 
+/** Page counts for the home page and llms.txt, such as "49 reference pages and 2 guides". */
+export function pageCounts(): string {
+	const guides = getModuleDocs(guidesSlug).length
+	return `${docs.length - guides} reference pages and ${guides} guides`
+}
+
 export function getModule(slug: string): Module | undefined {
 	return modules.find((module) => module.slug === slug)
 }
@@ -122,7 +130,7 @@ export function llmsIndex(): string {
 	const sections = modules.map(
 		(module) => `## ${module.title}\n\n${module.summary} Scoped pack: ${absoluteUrl(`/${module.slug}/llms.txt`)}\n\n${getModuleDocs(module.slug).map(docLine).join('\n')}`,
 	)
-	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. ${docs.length} pages, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
+	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. Guides build one feature with complete code and link the reference pages they apply. ${pageCounts()}, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
 }
 
 export function llmsModule(module: Module): string {

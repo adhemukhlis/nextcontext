@@ -97,6 +97,7 @@ pre {
 	padding: 1rem;
 	overflow-x: auto;
 	line-height: 1.5;
+	tab-size: 2;
 	background: var(--code-bg);
 	border: 1px solid var(--border);
 	border-radius: 8px;

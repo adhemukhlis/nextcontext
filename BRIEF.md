@@ -2,7 +2,7 @@
 
 Where this repository is going. README.md says what nextcontext is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
 
-Status: phases 1, 2 and 3 done, 2026-12-22. Next: phase 4, the guides.
+Status: phases 1, 2 and 3 done, 2026-12-22. Phase 4 in progress: 2 guides written.
 
 ## Goal
 
@@ -13,7 +13,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 | Kind          | Answers                    | Shape                                                                                                              | Today                    |
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 49 pages                 |
-| **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | none                     |
+| **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | 2 guides                 |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and module packs |
 
 Every direction below serves one of three things: **cover** what agents get wrong, **prove** the content is correct, and **show** that it helps.
@@ -95,6 +95,8 @@ While writing, merge pages that turn out too thin; the syllabus has no quota.
 Done when every syllabus page exists or was merged on purpose, and the syllabus is updated to match.
 
 ### Phase 4. Guides
+
+Status: in progress. Done: the content type, `form-server-action` and `cached-listing`. Left: authentication (native, probably several guides), internationalized site, self-hosting with Docker behind a CDN.
 
 1. Add the guide content type: budget and placement from phase 0, the same Markdown endpoints, its own `llms.txt` section.
 2. Write the five guides: form with a Server Action; authentication with a DAL; cached listing with tag revalidation; internationalized site; self-hosting with Docker behind a CDN. Multi-tenant waits for the official page.
