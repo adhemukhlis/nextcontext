@@ -53,7 +53,7 @@ export const modules: readonly Module[] = [
 			'No data fetched in the browser',
 		],
 		slug: 'data',
-		summary: 'Fetching in Server Components, parallel requests and streaming.',
+		summary: 'Fetching in Server Components, streaming with Suspense and reading the request.',
 		title: 'Data Fetching',
 	},
 	{

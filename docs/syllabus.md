@@ -67,11 +67,11 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 5. Data fetching and streaming
 
-| Page                         | Decides                                                                                      | Main sources                                |
-| ---------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| `data-fetching` **(exists)** | Fetch in Server Components, parallel vs sequential, no client fetching libraries             | fetching-data                               |
-| `streaming-suspense`         | Suspense boundaries, `loading.tsx`, what blocks the shell                                    | streaming, loading.js                       |
-| `request-apis`               | `cookies`, `headers`, `connection`, `io`, `draftMode`, and how each affects the static shell | cookies, headers, connection, io, draftMode |
+| Page                              | Decides                                                                                      | Main sources                                |
+| --------------------------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `data-fetching` **(exists)**      | Fetch in Server Components, parallel vs sequential, no client fetching libraries             | fetching-data                               |
+| `streaming-suspense` **(exists)** | Suspense boundaries, `loading.tsx`, what blocks the shell                                    | streaming, loading.js                       |
+| `request-apis` **(exists)**       | `cookies`, `headers`, `connection`, `io`, `draftMode`, and how each affects the static shell | cookies, headers, connection, io, draftMode |
 
 ### 6. Caching
 
