@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+import { ogFonts } from '@/lib/og-fonts'
 import { site } from '@/lib/site'
 
 export const ogSize = {
@@ -29,15 +30,15 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 			}}>
 			<div
 				style={{
-					fontSize: 32,
+					fontSize: 30,
 					opacity: 0.6,
 				}}>
 				{eyebrow}
 			</div>
 			<div
 				style={{
-					fontSize: 88,
-					fontWeight: 700,
+					fontSize: 72,
+					fontWeight: 500,
 					lineHeight: 1.1,
 					marginTop: 24,
 				}}>
@@ -45,7 +46,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 			</div>
 			<div
 				style={{
-					fontSize: 38,
+					fontSize: 34,
 					lineHeight: 1.3,
 					marginTop: 32,
 					opacity: 0.85,
@@ -54,11 +55,14 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 			</div>
 			<div
 				style={{
-					fontSize: 26,
+					fontSize: 24,
 					marginTop: 56,
 					opacity: 0.6,
 				}}>{`Next.js ${site.nextVersion} · Cache Components · llms.txt · Markdown per page`}</div>
 		</div>,
-		ogSize,
+		{
+			...ogSize,
+			fonts: ogFonts,
+		},
 	)
 }
