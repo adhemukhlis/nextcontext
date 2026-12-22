@@ -1,0 +1,30 @@
+{
+	"agent": {
+		"costUsd": 0.3335489,
+		"denied": 0,
+		"durationMs": 77673,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 414369,
+			"cacheWrite": 44609,
+			"input": 28,
+			"output": 11362
+		},
+		"turns": 25
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"all four pages are prerendered": true,
+		"hreflang links are absolute on both pages": true,
+		"other languages and no header get English": true,
+		"quality values count": true,
+		"redirects follow the preferred language": true,
+		"the html element has the right language": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "languages"
+}

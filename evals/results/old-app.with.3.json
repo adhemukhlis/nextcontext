@@ -1,0 +1,43 @@
+{
+	"agent": {
+		"costUsd": 0.5655448000000003,
+		"denied": 6,
+		"durationMs": 179500,
+		"nextcontextPages": [
+			"/llms.txt",
+			"/guides/cached-listing.md",
+			"/caching/caching-cache-components.md",
+			"/caching/cache-life-tags.md",
+			"/caching/keeping-pages-static.md",
+			"/routing/dynamic-routes.md",
+			"/data/request-apis.md",
+			"/data/streaming-suspense.md",
+			"/mutations/revalidation.md",
+			"/endpoints/proxy.md",
+			"/endpoints/route-handlers.md"
+		],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 1176128,
+			"cacheWrite": 66953,
+			"input": 50,
+			"output": 18002
+		},
+		"turns": 42
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"an unknown ID answers with 404": true,
+		"no legacy API is left": true,
+		"the admin page redirects without the cookie only": true,
+		"the news pages are prerendered": true,
+		"the status page shows the time of each request": true,
+		"the very next visit after a refresh is fresh": true,
+		"visits do not query the database": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "old-app"
+}

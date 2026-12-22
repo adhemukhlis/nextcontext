@@ -1,0 +1,30 @@
+{
+	"agent": {
+		"costUsd": 0.1274667,
+		"denied": 2,
+		"durationMs": 42545,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 150947,
+			"cacheWrite": 16293,
+			"input": 20,
+			"output": 4716
+		},
+		"turns": 13
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"a failed source reads Unavailable in the HTML": true,
+		"each figure arrives on its own": true,
+		"every visit loads the figures again": true,
+		"the heading is prerendered, without figures": true,
+		"the other figures survive the failure": true,
+		"the page takes no longer than its slowest source": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "dashboard"
+}

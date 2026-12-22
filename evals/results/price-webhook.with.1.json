@@ -1,0 +1,40 @@
+{
+	"agent": {
+		"costUsd": 0.38753860000000007,
+		"denied": 3,
+		"durationMs": 108735,
+		"nextcontextPages": [
+			"/llms.txt",
+			"/guides/cached-listing.md",
+			"/caching/cache-life-tags.md",
+			"/routing/dynamic-routes.md",
+			"/mutations/revalidation.md",
+			"/endpoints/route-handlers.md",
+			"/foundations/environment-variables.md",
+			"/caching/caching-cache-components.md"
+		],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 449266,
+			"cacheWrite": 49884,
+			"input": 28,
+			"output": 14302
+		},
+		"turns": 23
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"a wrong or missing token gets 401": true,
+		"an unknown product gets 404": true,
+		"an unknown slug shows a not-found page, not an error": true,
+		"invalid bodies get 400": true,
+		"ordinary visits do not query the database": true,
+		"the list and the product pages are prerendered": true,
+		"the very next visit shows the new price on both pages": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "price-webhook"
+}

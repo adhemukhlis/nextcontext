@@ -64,7 +64,7 @@ export async function signOut() {
 ### 2. Build one form for both pages
 
 ```tsx
-// src/app/login/form.tsx
+// src/app/login/_components/form.tsx
 'use client'
 import { useActionState } from 'react'
 import type { State } from '@/app/login/actions'
@@ -88,7 +88,7 @@ export function AuthForm({ action, label, isNew }: Props) {
 // src/app/login/page.tsx
 import Link from 'next/link'
 import { signIn } from '@/app/login/actions'
-import { AuthForm } from '@/app/login/form'
+import { AuthForm } from '@/app/login/_components/form'
 
 export default function Page() {
 	return (
@@ -104,7 +104,7 @@ export default function Page() {
 ```tsx
 // src/app/signup/page.tsx
 import { signUp } from '@/app/login/actions'
-import { AuthForm } from '@/app/login/form'
+import { AuthForm } from '@/app/login/_components/form'
 
 export default function Page() {
 	return (

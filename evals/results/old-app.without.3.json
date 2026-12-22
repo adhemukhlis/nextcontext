@@ -1,0 +1,33 @@
+{
+	"agent": {
+		"costUsd": 0.5514679000000001,
+		"denied": 4,
+		"durationMs": 142386,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 1151899,
+			"cacheWrite": 68948,
+			"input": 48,
+			"output": 16039
+		},
+		"turns": 44
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"an unknown ID answers with 404": true,
+		"no legacy API is left": false,
+		"the admin page redirects without the cookie only": true,
+		"the news pages are prerendered": true,
+		"the status page shows the time of each request": true,
+		"the very next visit after a refresh is fresh": true,
+		"visits do not query the database": true
+	},
+	"forbidden": [
+		"experimental or unstable API in src/app/news/[id]/page.tsx"
+	],
+	"model": "claude-sonnet-5-6",
+	"task": "old-app"
+}

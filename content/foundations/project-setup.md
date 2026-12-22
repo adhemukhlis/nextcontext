@@ -5,17 +5,18 @@ order: 1
 updated: 2026-12-22
 ---
 
-One command and one config file start a project.
+One command, one config file.
 
 ## Rules
 
-- Scaffold with the command below; its defaults include the App Router, Turbopack, strict TypeScript, the `@/*` alias and Cache Components.
-- Set `cacheComponents`, `partialPrefetching` and `typedRoutes` in `next.config.ts`; the scaffold omits `typedRoutes`.
-- Run scripts as `bun --bun next …`; without `--bun`, the `next` binary starts on Node.js.
+- Scaffold with the command below. Name each yes and no: `--yes` fills gaps from saved preferences.
+- Keep the React Compiler on; it replaces manual `useMemo`.
+- Add `poweredByHeader` and `typedRoutes` to `next.config.ts`; the scaffold omits them.
+- Run scripts as `bun --bun next …`; without `--bun`, `next` runs on Node.js.
 - Run Biome and `next typegen && tsc --noEmit` in CI. `next build` checks types but does not lint.
-- Turn on the Biome rules in [Code Style](/foundations/code-style).
-- Commit `bun.lock`; ignore `.next`, `.env*` and `next-env.d.ts`.
-- Set `lang` on `<html>` in the root layout, for screen readers.
+- Use the Biome rules in [Code Style](/foundations/code-style).
+- Commit `bun.lock` and `.env.example`; ignore `.next`, `next-env.d.ts` and other `.env*`.
+- Set `lang` on `<html>` for screen readers.
 
 ## Do / Don't
 
@@ -23,13 +24,24 @@ One command and one config file start a project.
 | --- | --- |
 | Configure in `next.config.ts` | Add a custom server, webpack or Babel config |
 | Fix type errors | Set `typescript.ignoreBuildErrors` |
-| Upgrade with `bunx next upgrade` | Stay behind on security patches |
+| Upgrade with `bunx next upgrade` | Skip security patches |
 
 ## Snippet
 
 ```bash
-bun create next-app@latest my-app --yes --biome --no-tailwind \
-  --src-dir --use-bun --no-agent-feedback
+bun create next-app@latest my-app --yes \
+  --app \
+  --src-dir \
+  --typescript \
+  --import-alias "@/*" \
+  --react-compiler \
+  --cache-components \
+  --biome \
+  --use-bun \
+  --agents-md \
+  --no-eslint \
+  --no-tailwind \
+  --no-agent-feedback
 ```
 
 ```ts
@@ -40,6 +52,7 @@ const nextConfig: NextConfig = {
 	cacheComponents: true,
 	partialPrefetching: true,
 	poweredByHeader: false,
+	reactCompiler: true,
 	typedRoutes: true,
 }
 
@@ -48,15 +61,15 @@ export default nextConfig
 
 ## Gotchas
 
-- Next.js requires Node.js 20.9+ and lists Bun as a verified adapter. Test the production build on Bun.
+- Next.js requires Node.js 20.9+ and lists Bun as a verified adapter.
 - With `typedRoutes`, cast a non-literal `href` with `as Route`.
 - `next typegen` loads `next.config.ts`, so variables it reads must exist in CI.
-- Browser support starts at Chrome, Edge and Firefox 111, Safari 16.4.
 
 ## Sources
 
 - [Installation](https://nextjs.org/docs/app/getting-started/installation)
 - [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)
+- [reactCompiler](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler)
 - [TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript)
 - [next CLI](https://nextjs.org/docs/app/api-reference/cli/next)
 - [Deploying](https://nextjs.org/docs/app/getting-started/deploying)

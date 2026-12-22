@@ -47,7 +47,7 @@ Every page follows these. They are what makes the one way concrete.
 **Runtime and platform**
 
 - Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. The Next.js docs require Node.js 20.9+ and list Bun as a verified adapter, so pages say to test the production build on Bun.
-- Bun's built-ins where they fit: `Bun.password` with Argon2id for passwords and `Bun.randomUUIDv7()` for record IDs.
+- Bun's built-ins where they fit: `Bun.password` with Argon2id for passwords, `Bun.randomUUIDv7()` for record IDs, and `Bun.sql`, `bun:sqlite` and `Bun.Image` instead of `pg`, `better-sqlite3` and `sharp`.
 - AES-GCM from Web Crypto for stored values that must be read back; SHA-256 for tokens that are only looked up.
 - The Node.js runtime only, never Edge.
 - Cache Components is always on (`cacheComponents: true`).
@@ -217,6 +217,25 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
 4. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
 
 To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, and create its folder under `content/`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
+
+## Evaluate it
+
+`evals/` holds the tasks behind [`/evals`](https://nextcontext.vercel.app/evals). An agent does each task in an empty directory, with and without the nextcontext lines in its `AGENTS.md`. Both arms have the official docs that ship with Next.js.
+
+- `evals/tasks/<task>/`: a fixed task, with its prompt, starter files, behaviour checks and a reference solution
+- `evals/open/<task>/`: an open task, with a prompt that leaves the choices to the agent
+- `evals/preferences.ts`: the choices that open tasks are scored on, read from the source code
+- `evals/results/`: one JSON file per run, which `/evals` reads at build time
+
+```bash
+bun scripts/eval.ts validate guestbook   # the reference solution passes, the starter fails
+bun scripts/eval.ts run guestbook with 1 # one run
+bun scripts/eval.ts all tasks 3          # every fixed task, both arms, three times
+bun scripts/eval.ts all open 3
+bun scripts/eval.ts record guestbook with 1 <app directory> # score a run again, or one that timed out
+```
+
+Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
 
 ## Licence and attribution
 

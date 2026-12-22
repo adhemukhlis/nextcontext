@@ -1,0 +1,30 @@
+{
+	"agent": {
+		"costUsd": 0.1751996,
+		"denied": 4,
+		"durationMs": 55949,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 228536,
+			"cacheWrite": 20661,
+			"input": 26,
+			"output": 6965
+		},
+		"turns": 16
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"a failing mail server does not change the answer": true,
+		"a payment is saved and answered within a second": true,
+		"a repeated event is answered but saved and mailed once": true,
+		"signed but invalid bodies get 400": true,
+		"the receipt is sent after the answer": true,
+		"wrong, malformed and missing signatures get 401": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "payment-webhook"
+}

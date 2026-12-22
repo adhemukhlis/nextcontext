@@ -47,7 +47,7 @@ export async function signup(_prev: State, data: FormData): Promise<State> {
 ```
 
 ```tsx
-// app/signup/form.tsx
+// app/signup/_components/form.tsx
 'use client'
 import { useActionState } from 'react'
 import { signup } from '@/app/signup/actions'

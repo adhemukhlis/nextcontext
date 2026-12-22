@@ -1,0 +1,39 @@
+{
+	"agent": {
+		"costUsd": 0.4646671000000001,
+		"denied": 0,
+		"durationMs": 111623,
+		"nextcontextPages": [
+			"/navigation/redirects",
+			"/routing/file-conventions",
+			"/routing/dynamic-routes",
+			"/discoverable/metadata-seo",
+			"/discoverable/sitemap-robots-og",
+			"/caching/keeping-pages-static",
+			"/data/streaming-suspense",
+			"/errors/error-handling"
+		],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 860231,
+			"cacheWrite": 56703,
+			"input": 46,
+			"output": 15174
+		},
+		"turns": 46
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"a missing article answers with 404": true,
+		"every article has its canonical URL and title": true,
+		"every article has its own image of the right size": true,
+		"old URLs redirect permanently and keep the query string": true,
+		"the new pages are prerendered": true,
+		"the sitemap lists every page once": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "moved-blog"
+}

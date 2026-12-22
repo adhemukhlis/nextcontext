@@ -11,6 +11,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			priority: 1,
 			url: absoluteUrl('/'),
 		},
+		{
+			lastModified,
+			priority: 0.5,
+			url: absoluteUrl('/evals'),
+		},
 		...modules.map((module) => ({
 			lastModified,
 			priority: 0.8,

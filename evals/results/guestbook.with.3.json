@@ -1,0 +1,37 @@
+{
+	"agent": {
+		"costUsd": 0.4634513,
+		"denied": 7,
+		"durationMs": 142334,
+		"nextcontextPages": [
+			"/llms.txt",
+			"/guides/form-server-action.md",
+			"/mutations/forms.md",
+			"/mutations/server-actions.md",
+			"/mutations/revalidation.md",
+			"/caching/caching-cache-components.md"
+		],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 748253,
+			"cacheWrite": 57360,
+			"input": 38,
+			"output": 15911
+		},
+		"turns": 28
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"both errors show next to the form without JavaScript": true,
+		"ordinary visits do not query the database": true,
+		"the length limits are enforced on the server": true,
+		"the page is prerendered with its entries": true,
+		"the very next visit shows the new entry, newest first": true,
+		"typed values stay after an error": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "guestbook"
+}

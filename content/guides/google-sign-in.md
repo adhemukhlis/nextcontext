@@ -144,7 +144,7 @@ Use `<a>`, not `<Link>`: a prefetch would start a sign-in.
 // src/app/login/page.tsx
 import { Suspense } from 'react'
 import { signIn } from '@/app/login/actions'
-import { AuthForm } from '@/app/login/form'
+import { AuthForm } from '@/app/login/_components/form'
 
 const messages = new Map([
 	['google', 'Google sign-in failed. Try again.'],
