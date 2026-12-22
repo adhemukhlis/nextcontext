@@ -19,6 +19,11 @@ const slugsByPillar = Object.fromEntries(
 const escape = (value: string): string => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const oneOf = (values: string[]): string => values.map(escape).join('|')
 const segment = '[a-z0-9-]+'
+// Generated metadata images live under pillar and page segments; the 404 rules must let them through.
+const segmentFiles = [
+	'llms.txt',
+	'opengraph-image',
+]
 // Top-level paths that are not pillars but must not be rewritten to the 404 route.
 const reserved = [
 	'md',
@@ -31,6 +36,13 @@ const acceptsMarkdown = [
 		type: 'header' as const,
 		value: '(.*)text/markdown(.*)',
 	},
+]
+
+// Paths that serve HTML or Markdown depending on `Accept`. Caches must key on `Accept` for these.
+const negotiated = [
+	'/',
+	`/:pillar(${oneOf(Object.keys(slugsByPillar))})`,
+	...Object.entries(slugsByPillar).map(([pillar, slugs]) => `/${pillar}/:slug(${oneOf(slugs)})`),
 ]
 
 const contentSecurityPolicy = [
@@ -68,9 +80,6 @@ const nextConfig: NextConfig = {
 				}
 			: {}),
 	},
-	experimental: {
-		turbopackRustReactCompiler: true,
-	},
 	output: 'standalone',
 	// Content is read at build; include it so on-demand 404 handling never misses it.
 	outputFileTracingIncludes: {
@@ -84,15 +93,9 @@ const nextConfig: NextConfig = {
 	],
 	poweredByHeader: false,
 	productionBrowserSourceMaps: false,
-	reactCompiler: true,
 	reactStrictMode: true,
 	trailingSlash: false,
 	typedRoutes: true,
-	typescript: {
-		// Type errors are caught by `bun run typecheck` in CI.
-		ignoreBuildErrors: true,
-		tsconfigPath: 'tsconfig.json',
-	},
 	async headers() {
 		return [
 			{
@@ -128,6 +131,36 @@ const nextConfig: NextConfig = {
 				],
 				source: '/:path*',
 			},
+			...negotiated.map((source) => ({
+				headers: [
+					{
+						key: 'Vary',
+						value: 'Accept',
+					},
+				],
+				source,
+			})),
+			// Let agents that only read HTTP headers find the Markdown version of an HTML page.
+			...Object.entries(slugsByPillar).map(([pillar, slugs]) => ({
+				headers: [
+					{
+						key: 'Link',
+						value: `</${pillar}/:slug.md>; rel="alternate"; type="text/markdown"`,
+					},
+				],
+				missing: acceptsMarkdown,
+				source: `/${pillar}/:slug(${oneOf(slugs)})`,
+			})),
+			{
+				headers: [
+					{
+						key: 'Link',
+						value: '</llms.txt>; rel="alternate"; type="text/plain"',
+					},
+				],
+				missing: acceptsMarkdown,
+				source: '/',
+			},
 			{
 				headers: [
 					{
@@ -155,12 +188,12 @@ const nextConfig: NextConfig = {
 					destination: '/_not-found',
 					source: `/${pillar}/:slug((?!(?:${oneOf([
 						...slugs,
-						'llms.txt',
+						...segmentFiles,
 					])})(?:/|$))[^/]+)/:rest*`,
 				})),
 				...Object.entries(slugsByPillar).map(([pillar, slugs]) => ({
 					destination: '/_not-found',
-					source: `/${pillar}/:slug(${oneOf(slugs)})/:rest+`,
+					source: `/${pillar}/:slug(${oneOf(slugs)})/:rest((?!opengraph-image$).+)`,
 				})),
 			],
 			beforeFiles: [

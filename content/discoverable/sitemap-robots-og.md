@@ -3,6 +3,7 @@
 title: Sitemap, Robots and OG Images
 description: File-based metadata routes (sitemap.ts, robots.ts, opengraph-image.tsx, icon, generateSitemaps)
 order: 2
+updated: 2026-12-21
 ---
 
 Decides which metadata files to generate in code and how to keep them prerendered.
@@ -30,6 +31,7 @@ Decides which metadata files to generate in code and how to keep them prerendere
 // app/sitemap.ts
 import type { MetadataRoute } from 'next'
 import { cacheLife } from 'next/cache'
+import { getPosts } from '@/lib/posts'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 	'use cache'
@@ -44,10 +46,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 ## Gotchas
 
-- No build warning for a dynamic sitemap; check the route table for `○` vs `ƒ`.
+- No build warning for a dynamic sitemap; check the route table.
 - Page `openGraph.images` overrides a colocated `opengraph-image` file, even when set to `[]`.
 - `ImageResponse` supports flexbox only (no grid), ttf/otf/woff fonts, and a 500KB bundle.
-- In v16, `params` and the sitemap `id` are Promises; await them.
+- `params` and the sitemap `id` are Promises; await them.
 
 ## Sources
 

@@ -3,6 +3,7 @@
 title: Server/Client Boundary
 description: Keep components on the server by default and add 'use client' only at the interactive leaves
 order: 1
+updated: 2026-12-20
 ---
 
 Pages and layouts are Server Components. This page decides where `'use client'` goes and what crosses it.

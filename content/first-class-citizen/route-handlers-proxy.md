@@ -3,6 +3,7 @@
 title: Route Handlers and Proxy
 description: Use route.ts for endpoints, next.config for static routing, proxy.ts for per-request logic
 order: 3
+updated: 2026-12-21
 ---
 
 Route Handlers serve HTTP endpoints; `proxy.ts` runs before routing. Pick the lightest tool.
@@ -49,7 +50,7 @@ export const config = {
 
 ## Gotchas
 
-- `middleware.ts` is deprecated in v16; the `middleware-to-proxy` codemod renames it.
+- `middleware.ts` is deprecated; name the file `proxy.ts`.
 - Proxy runs on Node.js; setting a `runtime` export there throws, and `'use cache'` has no effect.
 - Proxy checks are optimistic; re-verify auth in pages, actions, and handlers.
 - Cache Components rejects `dynamic`, `revalidate`, and `runtime` exports in `route.ts`.

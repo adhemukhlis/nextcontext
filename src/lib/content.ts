@@ -14,6 +14,8 @@ export type Doc = {
 	markdownPath: string
 	markdown: string
 	tokens: number
+	/** Last content change, YYYY-MM-DD, from frontmatter `updated`. */
+	updated: string
 }
 
 const contentDir = join(process.cwd(), 'content')
@@ -48,7 +50,7 @@ function parseFrontmatter(
 }
 
 function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>): string {
-	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\n\n${doc.body}\n`
+	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated}\n\n${doc.body}\n`
 }
 
 function loadDocs(): Doc[] {
@@ -67,6 +69,7 @@ function loadDocs(): Doc[] {
 				pillar: pillar.slug,
 				slug,
 				title: data.title ?? slug,
+				updated: data.updated ?? site.contentUpdated,
 			}
 			const markdown = toMarkdown(base)
 			docs.push({
@@ -119,7 +122,7 @@ export function llmsIndex(): string {
 	const sections = pillars.map(
 		(pillar) => `## ${pillar.title}\n\n${pillar.summary} Scoped pack: ${absoluteUrl(`/${pillar.slug}/llms.txt`)}\n\n${getPillarDocs(pillar.slug).map(docLine).join('\n')}`,
 	)
-	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative; each page cites its official source. ${docs.length} pages, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
+	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. ${docs.length} pages, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
 }
 
 export function llmsPillar(pillar: Pillar): string {

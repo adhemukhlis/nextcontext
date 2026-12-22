@@ -3,6 +3,7 @@
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
 order: 3
+updated: 2026-12-21
 ---
 
 Run this list against a real production build before every launch.
@@ -11,7 +12,7 @@ Run this list against a real production build before every launch.
 
 - Read the `next build` route table: each page should be `○` or `◐`, and every `ƒ` intentional.
 - Wrap request-time reads in `<Suspense>` and keep `'use client'` boundaries low; pass Client Components only the props they use.
-- Inspect bundles with `next analyze` (Turbopack, 16.1+); use `@next/bundle-analyzer` only on webpack builds.
+- Inspect bundles with `next analyze` (Turbopack, 16.1+).
 - Measure with **Lighthouse** in incognito against `next build && next start`, never `next dev`.
 - Report field data with `useReportWebVitals` from a small `'use client'` component in the root layout.
 - Add `error.tsx`, `app/global-error.tsx` and `not-found.tsx`, plus metadata, sitemap, robots and security headers or a CSP.

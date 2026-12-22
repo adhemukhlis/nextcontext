@@ -3,6 +3,7 @@
 title: Server Actions
 description: Mutate data with Server Functions secured like public POST endpoints
 order: 2
+updated: 2026-12-21
 ---
 
 `'use server'` functions replace hand-written mutation APIs for your own UI.
@@ -29,14 +30,14 @@ order: 2
 ```ts
 // app/posts/actions.ts
 'use server'
-import { z } from 'zod'
+import * as v from 'valibot'
 import { updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
 import { db } from '@/lib/db'
 
-const Post = z.object({
-	title: z.string().min(1),
+const Post = v.object({
+	title: v.pipe(v.string(), v.minLength(1)),
 })
 
 export async function createPost(_prev: unknown, formData: FormData) {
@@ -45,18 +46,16 @@ export async function createPost(_prev: unknown, formData: FormData) {
 		return {
 			error: 'Sign in first',
 		}
-	const parsed = Post.safeParse({
+	const parsed = v.safeParse(Post, {
 		title: formData.get('title'),
 	})
 	if (!parsed.success)
 		return {
 			error: 'Title is required',
 		}
-	await db.post.create({
-		data: {
-			...parsed.data,
-			authorId: session.user.id,
-		},
+	await db.createPost({
+		...parsed.output,
+		authorId: session.user.id,
 	})
 	updateTag('posts')
 	redirect('/posts')

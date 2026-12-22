@@ -3,6 +3,7 @@
 title: Caching With Cache Components
 description: Opt in to caching with 'use cache', set lifetimes with cacheLife, and invalidate by tag
 order: 3
+updated: 2026-12-21
 ---
 
 With `cacheComponents: true`, nothing is cached until you opt in. This page decides what to cache and how to invalidate it.
@@ -42,9 +43,10 @@ export async function getPosts() {
 // app/actions.ts
 'use server'
 import { updateTag } from 'next/cache'
+import { db } from '@/lib/db'
 
 export async function createPost(formData: FormData) {
-	await db.post.create({ data: { title: String(formData.get('title')) } })
+	await db.createPost({ title: String(formData.get('title')) })
 	updateTag('posts')
 }
 ```

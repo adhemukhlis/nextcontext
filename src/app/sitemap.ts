@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			url: absoluteUrl(`/${pillar.slug}`),
 		})),
 		...getDocs().map((doc) => ({
-			lastModified,
+			lastModified: doc.updated,
 			priority: 0.6,
 			url: absoluteUrl(doc.path),
 		})),

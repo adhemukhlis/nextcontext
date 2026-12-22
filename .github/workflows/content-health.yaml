@@ -1,0 +1,43 @@
+name: Content health
+
+on:
+ schedule:
+  # Mondays 03:17 UTC
+  - cron: "17 3 * * 1"
+ workflow_dispatch:
+
+permissions:
+ contents: read
+
+jobs:
+ links:
+  name: links
+  runs-on: ubuntu-latest
+  timeout-minutes: 10
+  steps:
+   - name: Checkout
+     uses: actions/checkout@v5
+
+   - name: Setup Bun
+     uses: oven-sh/setup-bun@v2
+     with:
+      bun-version-file: package.json
+
+   - name: Check source links
+     run: bun run check:links
+
+ docs-inventory:
+  name: docs-inventory
+  runs-on: ubuntu-latest
+  timeout-minutes: 10
+  steps:
+   - name: Checkout
+     uses: actions/checkout@v5
+
+   - name: Setup Bun
+     uses: oven-sh/setup-bun@v2
+     with:
+      bun-version-file: package.json
+
+   - name: Diff the official docs index against the inventory
+     run: bun run docs:inventory

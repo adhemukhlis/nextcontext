@@ -3,6 +3,7 @@
 title: Data Fetching
 description: Fetch in Server Components near where data is used, run requests in parallel, and stream with Suspense
 order: 2
+updated: 2026-12-20
 ---
 
 Decides where data is fetched, how requests are ordered, and where loading boundaries go.

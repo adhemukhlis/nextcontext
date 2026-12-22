@@ -10,12 +10,12 @@ const productionUrl = 'https://nextcontext.vercel.app'
 const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? productionUrl : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
-	contentUpdated: '2026-12-20',
-	description: 'Unofficial, distilled Next.js 16 reference for developers and AI coding agents: short normative rules, minimal snippets, Markdown endpoints and llms.txt.',
+	contentUpdated: '2026-12-21',
+	description: 'Unofficial, opinionated Next.js 16 for AI coding agents and developers: one modern way per decision, no legacy patterns, as lean Markdown and llms.txt.',
 	disclaimer: 'Unofficial. Not affiliated with Vercel or the Next.js team.',
 	name: 'nextref',
 	nextVersion: '16.5',
-	tagline: 'Distilled Next.js 16 reference for humans and agents',
+	tagline: 'One modern way to build with Next.js 16',
 	url: siteUrl,
 } as const
 

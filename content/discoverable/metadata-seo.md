@@ -3,6 +3,7 @@
 title: Metadata and SEO
 description: Static metadata vs generateMetadata, title templates, metadataBase, canonicals, JSON-LD under Cache Components
 order: 1
+updated: 2026-12-21
 ---
 
 Decides where page metadata lives and how it stays prerenderable under Cache Components.
@@ -10,7 +11,7 @@ Decides where page metadata lives and how it stays prerenderable under Cache Com
 ## Rules
 
 - Export a static **metadata** object when values are known at build time.
-- Set `metadataBase` once in the root layout so relative URLs (images, canonicals) resolve to absolute ones.
+- Set `metadataBase` once in the root layout so relative URLs resolve.
 - Define `title.template` plus the required `title.default` in a layout; it applies to child segments only.
 - Set a canonical per page with `alternates.canonical`.
 - Render JSON-LD as a native `<script type="application/ld+json">` in the page, escaping `<` as `\u003c`.
@@ -28,6 +29,7 @@ Decides where page metadata lives and how it stays prerenderable under Cache Com
 ```tsx
 // app/blog/[slug]/page.tsx
 import type { Metadata } from 'next'
+import { getPost } from '@/lib/posts'
 
 export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): Promise<Metadata> {
 	const { slug } = await params

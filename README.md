@@ -1,6 +1,64 @@
 # nextref
 
-An unofficial, distilled reference for Next.js 16, for developers and AI coding agents. It gives short normative rules and minimal snippets for the App Router with Cache Components. Every page is also available as Markdown and is indexed by `llms.txt`.
+An opinionated way to build with Next.js 16, as a website that AI coding agents and developers can read directly. It gives reference rules, guides and ready-to-load context for the App Router with Cache Components. Every page is also available as Markdown and is indexed by `llms.txt`.
+
+## Why this exists
+
+This overlaps with the official Next.js documentation on purpose. The official docs have to cover every feature, every option and every way that still works, including legacy ones. That breadth is right for a framework's docs, but it is a poor context for an agent: too much to load, several valid ways to do the same thing, and no answer to "which one should I use?" The result is code that is overloaded and inconsistent from one task to the next.
+
+Next.js itself is worth committing to. Its batteries are mature and complete, it is built for where the web is going, and it improves fast. nextref picks one way through it and states it firmly.
+
+**One way per decision.** For each decision there is one recommended approach, and alternatives appear only as a "don't". Legacy conventions are left out: no Pages Router, no `middleware.ts`, no `dynamic`, `revalidate` or `fetchCache` segment config.
+
+**No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextref describes the target state only. For a migration, it is the destination, not a step-by-step path.
+
+What that one way follows:
+
+- **Best practice**: what the Next.js team currently recommends
+- **First-class citizen**: framework features and file conventions over custom workarounds
+- **Modern**: the latest stable APIs (App Router, Server Components, Cache Components, `proxy.ts`)
+- **Ideal**: secure, static by default, and fast without extra tooling
+
+What the content aims to be:
+
+- **Lean**: each page is short enough to load whole, and covers only what you need to decide and act
+- **Consistent**: the same patterns and names on every page, so code an agent writes from one page fits code written from another
+- **Firm**: rules are stated as rules, not as options
+
+## Constraints
+
+Every page follows these. They are what makes the one way concrete.
+
+**Scope**
+
+- App Router only. The Pages Router is out of scope.
+- Turbopack only. Webpack and Babel are out of scope: no `webpack` config, no Babel config or plugins.
+- Stable APIs only. Experimental and canary features wait on a watch list until they are stable.
+- No backward compatibility and no migration paths.
+
+**Packages**
+
+- Agnostic of third-party packages: no CSS framework, UI kit, auth library, ORM, i18n library, state library or data-fetching library.
+- Allowed: **Biome** (lint and format), **Valibot** (validation), **date-fns** (dates) and **Playwright** (end-to-end tests). For agent tooling, the Next.js MCP server (`next-devtools-mcp`) is allowed as the path for optimizing and improving an app.
+- Web Platform APIs before anything else: `fetch`, `Request`/`Response`, `FormData`, `URL`, Web Crypto, `Intl`.
+- `server-only` and `client-only` are imported without installing them; Next.js handles them internally.
+
+**Runtime and platform**
+
+- Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. Bun is not an officially supported Next.js runtime, so pages say so where it matters.
+- The Node.js runtime only, never Edge.
+- Cache Components is always on (`cacheComponents: true`).
+- Vendor-neutral: self-hosting first, no platform-specific APIs or `@vercel/*` packages.
+
+**Code**
+
+- TypeScript only, `strict`, with `typedRoutes`. No JavaScript snippets.
+- Server-first: no client state library, and initial data is never fetched on the client.
+- Valibot at every trust boundary: Server Actions, Route Handlers, `searchParams` and environment variables.
+- The Data Access Layer is shown against an interface, never a specific database or ORM.
+- date-fns for date arithmetic, `Intl.DateTimeFormat` for display.
+
+nextref does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
 - 15 pages across 5 pillars: Discoverable, Best Practice, First Class Citizen, Hardening, Optimization
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
@@ -38,9 +96,12 @@ Checks (CI runs the same ones on pushes and pull requests to `main`):
 
 ```bash
 bunx biome ci .      # lint and format (Biome)
+bun run check        # content lint + snippet typecheck
 bun run typecheck    # route types + TypeScript 7
 bun run build
 ```
+
+A weekly workflow also runs `bun run check:links` (source links resolve) and `bun run docs:inventory` (official docs pages added or removed since `docs/syllabus-inventory.tsv`).
 
 ## Configuration
 
@@ -87,7 +148,7 @@ A snapshot loses everything that needs a server:
 
 ### CDN in front
 
-Next.js sets its own `Vary` header, which does not include `Accept`. A CDN must vary its cache key on `Accept` itself, or it may serve Markdown to browsers or HTML to agents. The `.md` URLs are not affected.
+Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML responses do not: Next.js sets their `Vary` header itself and overwrites `Vary` from `headers()`. A CDN must therefore key its cache on `Accept` for `/`, `/<pillar>` and `/<pillar>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
 
 ## How it works
 
@@ -106,7 +167,7 @@ How a request is served:
 1. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handler `/md/[pillar]/[slug]`.
 2. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
 3. `afterFiles` rewrites send any unknown pillar or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
-4. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
+4. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others), `Vary: Accept` on negotiated paths and a `Link: <…md>; rel="alternate"` header on HTML pages come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
 
 The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap scripts. A nonce-based CSP would force every page to render dynamically and lose the static shell.
 
@@ -119,6 +180,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
    title: Short Title
    description: One sentence, at most 140 characters
    order: 4
+   updated: 2026-12-20
    ---
 
    One or two sentences on what this page decides.

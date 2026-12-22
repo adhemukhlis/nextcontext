@@ -1,0 +1,135 @@
+# BRIEF.md
+
+Where this repository is going. README.md says what nextref is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
+
+Status: plan, 2026-12-21. Open decisions are in phase 0.
+
+## Goal
+
+nextref is an agent-friendly website: a source AI agents can fetch directly for how to apply Next.js. It should be what an agent reads before it writes Next.js 16 code, and it should measurably reduce the mistakes agents make.
+
+It serves three kinds of content, all readable by people and fetchable as Markdown by agents:
+
+| Kind          | Answers                    | Shape                                                                                                              | Today                    |
+| ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 15 pages                 |
+| **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | none                     |
+| **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-pillar and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and pillar packs |
+
+Every direction below serves one of three things: **cover** what agents get wrong, **prove** the content is correct, and **show** that it helps.
+
+## Where we are
+
+- 15 reference pages across 5 pillars, each about 540–600 tokens, with sources and a per-page `updated` date
+- `llms.txt`, per-pillar packs, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
+- Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
+- Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
+- Deployed on Vercel at nextcontext.vercel.app; Docker and static snapshot supported
+- Content correctness relies on manual review only
+
+## Plan
+
+Six phases, in order. Each phase lands on `development` and reaches `main` through one pull request (one per module in phase 3). A phase is done only when its "done when" holds and lint, typecheck and build pass.
+
+### Phase 0. Remaining decisions
+
+Decided with the maintainer on 2026-12-22, except the first row.
+
+| Question                                  | Decision                                                                                    |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Old pillar URLs after the move to modules | **Open**: explained to the maintainer, decision pending. Needed by phase 2                  |
+| Guide budget and placement                | ~1,500 tokens under `/guides/<slug>`, with its own `llms.txt` section                       |
+| AI crawler policy in `robots.txt`         | Explicitly allow AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) |
+| Name and domain                           | **nextcontext** for the repo, the site name and the domain                                  |
+| Version policy                            | Latest Next.js minor only; content is updated in place on each release                      |
+| Eval runner                               | By hand, with Sonnet                                                                        |
+| `Vary: Accept` on HTML                    | Accept the limitation (Next.js overwrites `Vary` on HTML); no `proxy.ts` for it             |
+
+### Phase 1. Guardrails
+
+Status: done 2026-12-21. Content lint, constraint lint and snippet typecheck run in CI; links and the docs inventory run weekly. Until phase 2, the `Do / Don't` or `Decision` section is optional.
+
+The more pages there are, the more it costs to keep them correct, so the checks come before the 34 new pages.
+
+1. **Content lint** (`scripts/check-content.ts`, in CI): frontmatter `title`, `description` (≤ 140 characters), `order`, `updated`; file ≤ ~2,300 characters; section order; the renderer's Markdown subset only; at least one nextjs.org source.
+2. **Constraint lint** (same script): snippets import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns`, `@playwright/test` and `bun:test`; no legacy APIs (`export const dynamic`, `revalidate`, `fetchCache`, `runtime`, `middleware.ts`, `getServerSideProps`, `unstable_cache`) outside "Don't" lines.
+3. **Compiled snippets**: extract `ts`/`tsx` fences into a fixture and run `tsc`. Needs `valibot` and `date-fns` as dev dependencies, which AGENTS.md says to ask for first.
+4. **Source links**: a scheduled workflow checks that every cited nextjs.org URL resolves.
+5. **Docs inventory script** (`scripts/docs-inventory.ts`): fetches the official `llms.txt`, diffs it against `docs/syllabus-inventory.tsv`, and lists new, removed and renamed pages. Run on each Next.js release; not part of the build.
+
+Done when CI fails on an over-budget page, a forbidden import, a legacy API in a rule, a snippet that does not compile, or a dead source link.
+
+### Phase 2. Restructure from pillars to modules
+
+1. Rename the project to **nextcontext**: `site.name`, README, `package.json`, titles and Open Graph. Renaming the GitHub repository is a manual step for the maintainer.
+2. Replace `pillars` with `modules` in `src/lib/site.ts`, in learning-path order, and move `content/<pillar>/` to `content/<module>/`.
+3. URLs become `/<module>/<slug>`; navigation, breadcrumbs, `llms.txt` sections, per-module packs, sitemap, Open Graph images and the 404 rules follow.
+4. Redirect every old URL (HTML, `.md`, pillar `llms.txt`) with a 308 in `next.config.ts`, if phase 0 decides so.
+5. Split `route-handlers-proxy` into `route-handlers` and `proxy`.
+6. Make the `Do / Don't` or `Decision` section required again in `scripts/check-content.ts`, and give the pages that lack it their "Don't" lines.
+7. Bring the 14 existing pages in line with the constraints and 16.5: TypeScript-only snippets, Valibot, "Don't" lines from the syllabus map, Partial Prefetching and App Shell where relevant. Known: `static-shell-ppr` states `partialPrefetching: true` as a blanket rule, but the decision is to explain when to use it and when not.
+8. Update README (pillars become the principles, not the navigation), AGENTS and `index.json`.
+
+Done when every old URL redirects or 404s as decided, every page passes phase 1, and the route table has no ƒ.
+
+### Phase 3. Reference pages, module by module
+
+Write the 34 new pages from the syllabus, one pull request per module. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
+
+Order, by how often agents get it wrong and how much else depends on it:
+
+1. Foundations (`project-setup`, `project-structure`, `mental-model`, `environment-variables`, `dependencies`)
+2. Caching and Data (`cache-life-tags`, `private-remote-caches`, `keeping-pages-static`, `cdn-caching`, `streaming-suspense`, `request-apis`)
+3. Mutations and Errors (`forms`, `revalidation`, `after`, `error-handling`)
+4. Routing and Navigation (`dynamic-routes`, `parallel-intercepting-routes`, `internationalization`, `link-prefetching`, `instant-navigation`, `navigation-hooks`, `redirects`, `view-transitions-ui-state`)
+5. Components and Security (`interactivity`, `authentication`)
+6. Server endpoints (`backend-for-frontend`)
+7. Assets, Operate and Quality (`styling`, `web-vitals-analytics`, `deploying`, `observability`, `testing`, `debugging-devtools`, `coding-agents`)
+
+While writing, merge pages that turn out too thin (candidates: `after`, `dependencies`); the syllabus has no quota.
+
+Done when every syllabus page exists or was merged on purpose, and the syllabus is updated to match.
+
+### Phase 4. Guides
+
+1. Add the guide content type: budget and placement from phase 0, the same Markdown endpoints, its own `llms.txt` section.
+2. Write the five guides: form with a Server Action; authentication with a DAL; cached listing with tag revalidation; internationalized site; self-hosting with Docker behind a CDN. Multi-tenant waits for the official page.
+3. Each guide ends in working code and links the reference pages it applies instead of restating them.
+
+Done when each guide's code builds in a scratch app with no ƒ routes it did not ask for.
+
+### Phase 5. Context for agents
+
+1. **By-task index** in `/llms.txt`: "build a form" → `server-actions`, `forms`, `data-access-layer`, so an agent fetches two or three pages.
+2. **Change signals**: a content hash per page in `index.json` and `llms.txt`, next to `updated`.
+3. **Drop-in packs**: copy-ready lines for `AGENTS.md` and `CLAUDE.md` on the `coding-agents` page, and a skill package generated from `content/` at build time.
+4. **robots.txt** AI crawler rules, as decided in phase 0.
+
+Done when an agent given only `/llms.txt` can pick the right pages for a task without loading `llms-full.txt`.
+
+### Phase 6. Show that it helps
+
+1. About 10 Next.js 16 tasks that touch the modules agents get wrong most.
+2. Run each with and without nextref; score: builds, no forbidden APIs, routes stay static, relevant rules followed.
+3. Publish the method and results on the site; rerun when content changes.
+
+Done when the results page exists and the run is repeatable.
+
+### Ongoing
+
+- On each Next.js release: run the docs inventory script, update the syllabus and the affected pages, bump `site.nextVersion`.
+- Keep the site itself an example of its rules: no experimental flags, no ignored build errors, every route static.
+
+## Not doing
+
+- Becoming a full mirror of the Next.js docs. A page exists only if it carries a decision or a rule.
+- Presenting alternatives as equals. Each decision has one recommended way; others appear only as "don't".
+- Legacy conventions: Pages Router, `middleware.ts`, the legacy segment config (`dynamic`, `revalidate`, `fetchCache`), or migration paths to the modern APIs.
+- Hosting an MCP server or any endpoint that needs POST or per-request work, because every route must stay prerendered. (Recommending the Next.js MCP server to readers is fine.)
+- Search, comments, analytics or anything else that needs client code.
+- New runtime dependencies. Tooling is written as Bun scripts using what is already installed; ask before adding anything.
+
+## Settled
+
+- **Pitfalls format**: "Don't" lines inside each page, mapped in the syllabus; no separate pillar.
+- **Structure, constraints, testing, Bun, Partial Prefetching**: see the Decisions table in [`docs/syllabus.md`](docs/syllabus.md).

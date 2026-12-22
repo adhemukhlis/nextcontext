@@ -15,6 +15,7 @@ export function GET(): Response {
 				slug: doc.slug,
 				title: doc.title,
 				tokens: doc.tokens,
+				updated: doc.updated,
 				url: absoluteUrl(doc.path),
 			})),
 			slug: pillar.slug,

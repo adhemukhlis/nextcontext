@@ -3,6 +3,7 @@
 title: Images, Fonts and Scripts
 description: next/image sizing and preload, next/font self-hosting, and next/script strategies that keep third parties off the critical path
 order: 2
+updated: 2026-12-20
 ---
 
 Use the built-in components for every image, font and third-party script; each prevents a layout-shift or blocking cost.
