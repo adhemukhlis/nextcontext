@@ -112,8 +112,8 @@ export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>)
 			<nav
 				aria-label="Pagination"
 				className="pager">
-				{previous ? <Link href={previous.path as Route}>← {previous.title}</Link> : <span />}
-				{next ? <Link href={next.path as Route}>{next.title} →</Link> : <span />}
+				{previous ? <Link href={previous.path as Route}>‹ {previous.title}</Link> : <span />}
+				{next ? <Link href={next.path as Route}>{next.title} ›</Link> : <span />}
 			</nav>
 		</article>
 	)
