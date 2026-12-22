@@ -41,22 +41,22 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 2. Routing
 
-| Page                            | Decides                                                                                    | Main sources                                             |
-| ------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
-| `file-conventions` **(exists)** | Which file does what in a segment                                                          | layout, page, template, default, route groups            |
-| `dynamic-routes`                | `params` as a Promise, `generateStaticParams`, root params                                 | dynamic-routes, generate-static-params, next/root-params |
-| `parallel-intercepting-routes`  | Slots, modals, `default.tsx`                                                               | parallel-routes, intercepting-routes                     |
-| `internationalization`          | `[lang]` root segment, locale negotiation in proxy, `Intl` for formatting, no i18n library | internationalization, next/root-params                   |
+| Page                                        | Decides                                                                                    | Main sources                                             |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| `file-conventions` **(exists)**             | Which file does what in a segment                                                          | layout, page, template, default, route groups            |
+| `dynamic-routes` **(exists)**               | `params` as a Promise, `generateStaticParams`, root params                                 | dynamic-routes, generate-static-params, next/root-params |
+| `parallel-intercepting-routes` **(exists)** | Slots, modals, `default.tsx`                                                               | parallel-routes, intercepting-routes                     |
+| `internationalization` **(exists)**         | `[lang]` root segment, locale negotiation in proxy, `Intl` for formatting, no i18n library | internationalization, next/root-params                   |
 
 ### 3. Navigation
 
-| Page                        | Decides                                                                                                                         | Main sources                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| `link-prefetching`          | `<Link>`; when to turn on Partial Prefetching (`partialPrefetching`) and when not; the App Shell; the `prefetch` segment option | Link, prefetching, optimizing-prefetching, adopting-partial-prefetching, partialPrefetching |
-| `instant-navigation`        | The `instant` option, loading boundaries, `useLinkStatus`                                                                       | instant-navigation, instant, useLinkStatus                                                  |
-| `navigation-hooks`          | `useRouter`, `usePathname`, `useSearchParams`, `useParams`, and when not to use them                                            | navigation, useRouter, usePathname, useSearchParams, useParams                              |
-| `redirects`                 | `redirect` vs `permanentRedirect` vs config redirects vs proxy                                                                  | redirecting, redirect, permanentRedirect, redirects                                         |
-| `view-transitions-ui-state` | View transitions, state preserved with Activity                                                                                 | view-transitions, preserving-ui-state                                                       |
+| Page                                     | Decides                                                                                                                         | Main sources                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `link-prefetching` **(exists)**          | `<Link>`; when to turn on Partial Prefetching (`partialPrefetching`) and when not; the App Shell; the `prefetch` segment option | Link, prefetching, optimizing-prefetching, adopting-partial-prefetching, partialPrefetching |
+| `instant-navigation` **(exists)**        | The `instant` option, loading boundaries, `useLinkStatus`                                                                       | instant-navigation, instant, useLinkStatus                                                  |
+| `navigation-hooks` **(exists)**          | `useRouter`, `usePathname`, `useSearchParams`, `useParams`, and when not to use them                                            | navigation, useRouter, usePathname, useSearchParams, useParams                              |
+| `redirects` **(exists)**                 | `redirect` vs `permanentRedirect` vs config redirects vs proxy                                                                  | redirecting, redirect, permanentRedirect, redirects                                         |
+| `view-transitions-ui-state` **(exists)** | View transitions, state preserved with Activity                                                                                 | view-transitions, preserving-ui-state                                                       |
 
 ### 4. Server and Client Components
 
