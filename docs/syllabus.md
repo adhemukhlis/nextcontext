@@ -135,7 +135,7 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 | Page                                | Decides                                                                               | Main sources                                     |
 | ----------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| `self-hosting-docker` **(exists)**  | Standalone output, Docker, non-root                                                   | self-hosting, output                             |
+| `self-hosting-docker` **(exists)**  | Standalone output as one Bun executable, Docker, non-root                             | self-hosting, output                             |
 | `deploying` **(exists)**            | Platform choice, `deploymentId` and version skew, `assetPrefix`/`basePath`            | deploying, deploying-to-platforms, deploymentId  |
 | `observability` **(exists)**        | `instrumentation.ts`, `instrumentation-client.ts`, logging; no OpenTelemetry packages | instrumentation, instrumentation-client, logging |
 | `production-checklist` **(exists)** | What to check before launch                                                           | production-checklist, building                   |
@@ -160,7 +160,7 @@ Each guide builds one feature end to end and links the reference pages it applie
 | `sessions-passwords`, `sign-in-pages`, `google-sign-in`, `one-time-codes`, `passkeys` **(exist)**: native authentication | 9, 10, 6        |
 | `cached-listing` **(exists)**: cached listing with tag-based revalidation                                                | 5, 6, 7         |
 | `multilingual-site` **(exists)**: two languages with static pages, typed dictionaries and `Intl`                         | 2, 10, 11       |
-| `docker-cdn` **(exists)**: standalone Bun image behind a CDN, purged after a write                                       | 6, 13           |
+| `docker-cdn` **(exists)**: one Bun executable behind a CDN, purged after a write                                         | 6, 13           |
 | Multi-tenant app (later; the official page is still a stub)                                                              | 2, 10           |
 
 ## Only as "don't"

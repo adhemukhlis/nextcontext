@@ -1,6 +1,6 @@
 ---
 title: Docker Behind a CDN
-description: Ship the product catalog as a standalone Bun image, let a CDN cache its static pages, and purge them when a price changes
+description: Ship the product catalog as one Bun executable, let a CDN cache its static pages, and purge them when a price changes
 order: 9
 updated: 2026-12-22
 builds-on: cached-listing
@@ -10,7 +10,7 @@ One container serves the catalog from [Cached Listing With Tags](/guides/cached-
 
 ## Applies
 
-- [Self-Hosting with Docker](/operate/self-hosting-docker): standalone output, non-root user
+- [Self-Hosting with Docker](/operate/self-hosting-docker): one executable, no shell
 - [CDN Caching](/caching/cdn-caching): what may be cached, and when to purge
 - [Work After the Response](/mutations/after): the purge runs in `after()`
 - [Deploying](/operate/deploying): every release has an ID
@@ -43,30 +43,42 @@ export function GET() {
 
 ### 3. Write the image
 
+The image holds one executable: the Bun runtime plus the packed server. It unpacks itself when it starts, and checks its own health when called with `health`, because the image has no shell. Install `@types/bun`.
+
+```ts
+// entry.ts
+if (process.argv[2] === 'health') {
+	const response = await fetch('http://127.0.0.1:3000/api/health').catch(() => null)
+	process.exit(response?.ok ? 0 : 1)
+}
+const dir = '/tmp/app'
+const [archive] = Bun.embeddedFiles
+await new Bun.Archive(await archive.bytes()).extract(dir)
+await import(`${dir}/server.js`)
+export {}
+```
+
 The `public` folder must exist, even if it is empty. The build needs no secrets, so none end up in a layer.
 
 ```dockerfile
 # Dockerfile
-FROM oven/bun:1-slim AS base
+FROM oven/bun:1-slim AS build
 WORKDIR /app
-
-FROM base AS build
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 COPY . .
 ARG NEXT_DEPLOYMENT_ID
 ENV NEXT_DEPLOYMENT_ID=$NEXT_DEPLOYMENT_ID
-RUN bun --bun next build
+RUN bun --bun next build \
+ && tar -czf app.tar.gz -C .next/standalone . -C ../.. public .next/static \
+ && bun build --compile --compile-autoload-package-json --outfile server entry.ts app.tar.gz
 
-FROM base
+FROM gcr.io/distroless/cc-debian13:nonroot
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
-COPY --from=build --chown=bun:bun /app/.next/standalone ./
-COPY --from=build --chown=bun:bun /app/.next/static ./.next/static
-COPY --from=build --chown=bun:bun /app/public ./public
-USER bun
+COPY --from=build /app/server /server
 EXPOSE 3000
-HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["bun", "-e", "if (!(await fetch('http://127.0.0.1:3000/api/health')).ok) process.exit(1)"]
-CMD ["bun", "server.js"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=5s CMD ["/server", "health"]
+CMD ["/server"]
 ```
 
 ```txt
@@ -158,7 +170,7 @@ export async function PATCH(request: Request, { params }: RouteContext<'/api/pro
 
 ## Check
 
-- `docker compose ps` shows the container as healthy, and it runs as `bun`.
+- `docker compose ps` shows the container as healthy, and `docker compose exec app sh` finds no shell.
 - The second request for `/products/oak-chair` is a CDN hit; `/products` never is.
 - After a `PATCH`, the next visit through the CDN shows the new price.
 
@@ -170,5 +182,6 @@ export async function PATCH(request: Request, { params }: RouteContext<'/api/pro
 ## Sources
 
 - [Self-Hosting](https://nextjs.org/docs/app/guides/self-hosting)
+- [Bun bundler](https://bun.com/docs/bundler)
 - [CDN caching](https://nextjs.org/docs/app/guides/cdn-caching)
 - [Cloudflare purge by prefix](https://developers.cloudflare.com/cache/how-to/purge-cache/purge_by_prefix/)

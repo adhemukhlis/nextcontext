@@ -95,6 +95,8 @@ declare const Bun: {
 		verify(password: string, hash: string): Promise<boolean>
 	}
 	randomUUIDv7(): string
+	embeddedFiles: readonly Blob[]
+	Archive: new (data: Uint8Array) => { extract(dir: string): Promise<number> }
 }
 
 // Loose stand-ins for the route helper types that \`next typegen\` generates per app.
