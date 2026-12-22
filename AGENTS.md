@@ -32,7 +32,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - No `proxy.ts`. Static routing logic, redirects, rewrites and headers belong in `next.config.ts`.
 - Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Do not read `cookies()`, `headers()` or the request in pages or Route Handlers, because that makes them dynamic.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
-- Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), print styles, and DM Mono as the only font: loaded with `next/font/google` in `src/app/layout.tsx`, weights 400 and 500 (it has no bold).
+- Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), print styles, and DM Mono as the only font: loaded with `next/font/google` in `src/app/layout.tsx`, weights 400 and 500 (it has no bold). `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
 - Code style follows `biome.jsonc`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports.
 
 ## Content rules (`content/<module>/<slug>.md`)
@@ -46,6 +46,16 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.
 - Biome skips `content/` on purpose, because it would reformat the code inside snippets. Keep tables compact (`| a | b |`) to save tokens.
 - When a page changes, set its `updated` to today. It feeds the sitemap, JSON-LD, Open Graph, `index.json` and the Markdown header. Also update `site.contentUpdated` in `src/lib/site.ts`.
+
+### Guides (`content/guides/<slug>.md`)
+
+- A guide builds one feature. Format: frontmatter, a lead, then `## Applies` (links to reference pages), `## Steps` (one `###` per step), `## Check` (observable results), `## Before production` (what the guide leaves out) and `## Sources`.
+- Budget: 7,000 characters, about 1,750 tokens. Split a guide that does not fit.
+- A guide that extends another sets `builds-on: <slug>` in its frontmatter and links that guide in its lead. `check:snippets` compiles it on top of the other guide's files, which it may replace.
+- The code is complete. Every `ts`/`tsx` fence starts with its path (`// src/app/...`), and `check:snippets` compiles each guide as one project, so a missing file or export fails.
+- Keep storage in memory behind a small `src/lib/` module and say so, so that the guide runs as is and works with any database.
+- Before publishing, build the guide in a scratch app and confirm each `## Check` line in a browser.
+- Link other pages as `/<module>/<slug>`; the served Markdown turns these into absolute `.md` URLs, and the content lint rejects dead ones.
 
 ## Verifying behaviour
 

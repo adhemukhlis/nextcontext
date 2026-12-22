@@ -19,7 +19,10 @@ export const site = {
 	url: siteUrl,
 } as const
 
-// In learning-path order (docs/syllabus.md). A module is listed once it has a page.
+/** The section that holds guides: longer pages that build one feature with the rules of the others. */
+export const guidesSlug = 'guides'
+
+// In learning-path order (docs/syllabus.md), then the guides. A module is listed once it has a page.
 export const modules: readonly Module[] = [
 	{
 		appliedHere: [
@@ -143,6 +146,12 @@ export const modules: readonly Module[] = [
 		slug: 'quality',
 		summary: 'Testing with bun test and Playwright, debugging tools, and setting up coding agents.',
 		title: 'Quality and Agents',
+	},
+	{
+		appliedHere: [],
+		slug: guidesSlug,
+		summary: 'Step-by-step builds of common features, with complete code and links to the rules they apply.',
+		title: 'Guides',
 	},
 ]
 

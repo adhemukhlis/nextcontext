@@ -91,12 +91,16 @@ export default async function ModulePage({ params }: PageProps<'/[module]'>): Pr
 					</li>
 				))}
 			</ul>
-			<h2>Applied to this site</h2>
-			<ul>
-				{module.appliedHere.map((item) => (
-					<li key={item}>{item}</li>
-				))}
-			</ul>
+			{module.appliedHere.length > 0 && (
+				<>
+					<h2>Applied to this site</h2>
+					<ul>
+						{module.appliedHere.map((item) => (
+							<li key={item}>{item}</li>
+						))}
+					</ul>
+				</>
+			)}
 		</article>
 	)
 }

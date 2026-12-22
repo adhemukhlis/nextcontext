@@ -1,5 +1,7 @@
 import { ImageResponse } from 'next/og'
 
+import { ogFonts } from '@/lib/og-fonts'
+
 export const size = {
 	height: 32,
 	width: 32,
@@ -15,14 +17,17 @@ export default function Icon(): ImageResponse {
 				borderRadius: 6,
 				color: '#fafafa',
 				display: 'flex',
-				fontSize: 20,
-				fontWeight: 700,
+				fontSize: 22,
+				fontWeight: 500,
 				height: '100%',
 				justifyContent: 'center',
 				width: '100%',
 			}}>
-			n
+			nc
 		</div>,
-		size,
+		{
+			...size,
+			fonts: ogFonts,
+		},
 	)
 }
