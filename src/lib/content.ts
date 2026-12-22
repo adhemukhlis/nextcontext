@@ -1,10 +1,10 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
-import { type Pillar, absoluteUrl, pillars, site } from '@/lib/site'
+import { type Module, absoluteUrl, modules, site } from '@/lib/site'
 
 export type Doc = {
-	pillar: string
+	module: string
 	slug: string
 	title: string
 	description: string
@@ -55,18 +55,18 @@ function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>): string {
 
 function loadDocs(): Doc[] {
 	const docs: Doc[] = []
-	for (const pillar of pillars) {
-		const dir = join(contentDir, pillar.slug)
+	for (const module of modules) {
+		const dir = join(contentDir, module.slug)
 		for (const file of readdirSync(dir).filter((name) => name.endsWith('.md'))) {
 			const slug = file.slice(0, -3)
 			const { body, data } = parseFrontmatter(readFileSync(join(dir, file), 'utf8'), file)
 			const base = {
 				body,
 				description: data.description ?? '',
-				markdownPath: `/${pillar.slug}/${slug}.md`,
+				markdownPath: `/${module.slug}/${slug}.md`,
+				module: module.slug,
 				order: Number(data.order ?? 99),
-				path: `/${pillar.slug}/${slug}`,
-				pillar: pillar.slug,
+				path: `/${module.slug}/${slug}`,
 				slug,
 				title: data.title ?? slug,
 				updated: data.updated ?? site.contentUpdated,
@@ -79,8 +79,8 @@ function loadDocs(): Doc[] {
 			})
 		}
 	}
-	const pillarIndex = (slug: string): number => pillars.findIndex((pillar) => pillar.slug === slug)
-	return docs.sort((a, b) => pillarIndex(a.pillar) - pillarIndex(b.pillar) || a.order - b.order)
+	const moduleIndex = (slug: string): number => modules.findIndex((module) => module.slug === slug)
+	return docs.sort((a, b) => moduleIndex(a.module) - moduleIndex(b.module) || a.order - b.order)
 }
 
 // Read once per process: at build time every route is prerendered from this list.
@@ -90,16 +90,16 @@ export function getDocs(): Doc[] {
 	return docs
 }
 
-export function getPillar(slug: string): Pillar | undefined {
-	return pillars.find((pillar) => pillar.slug === slug)
+export function getModule(slug: string): Module | undefined {
+	return modules.find((module) => module.slug === slug)
 }
 
-export function getPillarDocs(pillar: string): Doc[] {
-	return docs.filter((doc) => doc.pillar === pillar)
+export function getModuleDocs(module: string): Doc[] {
+	return docs.filter((doc) => doc.module === module)
 }
 
-export function getDoc(pillar: string, slug: string): Doc | undefined {
-	return docs.find((doc) => doc.pillar === pillar && doc.slug === slug)
+export function getDoc(module: string, slug: string): Doc | undefined {
+	return docs.find((doc) => doc.module === module && doc.slug === slug)
 }
 
 export function getSiblings(doc: Doc): {
@@ -119,15 +119,15 @@ function docLine(doc: Doc): string {
 
 export function llmsIndex(): string {
 	const total = docs.reduce((sum, doc) => sum + doc.tokens, 0)
-	const sections = pillars.map(
-		(pillar) => `## ${pillar.title}\n\n${pillar.summary} Scoped pack: ${absoluteUrl(`/${pillar.slug}/llms.txt`)}\n\n${getPillarDocs(pillar.slug).map(docLine).join('\n')}`,
+	const sections = modules.map(
+		(module) => `## ${module.title}\n\n${module.summary} Scoped pack: ${absoluteUrl(`/${module.slug}/llms.txt`)}\n\n${getModuleDocs(module.slug).map(docLine).join('\n')}`,
 	)
 	return `# ${site.name}\n\n> ${site.description}\n\nTarget: Next.js ${site.nextVersion} App Router with Cache Components. Rules are normative: one recommended way per decision, modern APIs only, no legacy or backward-compatible patterns. Each page cites its official source. ${docs.length} pages, ~${total} tokens in total (chars ÷ 4). Content updated ${site.contentUpdated}. ${site.disclaimer}\n\nEvery page is Markdown at its .md URL, or at its HTML URL with \`Accept: text/markdown\`.\n\n${sections.join('\n\n')}\n\n## Optional\n\n- [All pages in one file](${absoluteUrl('/llms-full.txt')}): ~${total} tokens\n- [Machine-readable catalog](${absoluteUrl('/index.json')}): JSON with URLs and token estimates\n`
 }
 
-export function llmsPillar(pillar: Pillar): string {
-	const pillarDocs = getPillarDocs(pillar.slug)
-	return `# ${site.name}: ${pillar.title}\n\n> ${pillar.summary}\n\nScoped context pack for Next.js ${site.nextVersion}. Full index: ${absoluteUrl('/llms.txt')}\n\n${pillarDocs.map((doc) => doc.markdown).join('\n---\n\n')}`
+export function llmsModule(module: Module): string {
+	const moduleDocs = getModuleDocs(module.slug)
+	return `# ${site.name}: ${module.title}\n\n> ${module.summary}\n\nScoped context pack for Next.js ${site.nextVersion}. Full index: ${absoluteUrl('/llms.txt')}\n\n${moduleDocs.map((doc) => doc.markdown).join('\n---\n\n')}`
 }
 
 export function llmsFull(): string {

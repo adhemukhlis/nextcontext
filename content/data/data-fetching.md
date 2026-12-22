@@ -2,11 +2,11 @@
 
 title: Data Fetching
 description: Fetch in Server Components near where data is used, run requests in parallel, and stream with Suspense
-order: 2
-updated: 2026-12-20
+order: 1
+updated: 2026-12-22
 ---
 
-Decides where data is fetched, how requests are ordered, and where loading boundaries go.
+Decides where and in what order data is fetched and streamed.
 
 ## Rules
 
@@ -14,9 +14,8 @@ Decides where data is fetched, how requests are ordered, and where loading bound
 - Start independent requests first, then await them together with **Promise.all**.
 - Wrap DB or ORM helpers in React `cache()` to share one result per request.
 - Put `<Suspense>` close to slow reads; treat `loading.tsx` as a page-wide fallback.
-- To stream into a Client Component, pass the unawaited promise and read it with `use()`.
-- `params` and `searchParams` are promises; await them in a child inside `<Suspense>`.
-- With Cache Components, code using `cookies()`, `headers()` or `connection()` must sit under Suspense.
+- To stream into a Client Component, pass the promise and read it with `use()`.
+- Await `params`, `searchParams`, `cookies()`, `headers()` and `connection()` in a child inside `<Suspense>`.
 
 ## Do / Don't
 
@@ -24,16 +23,19 @@ Decides where data is fetched, how requests are ordered, and where loading bound
 | --- | --- |
 | `await Promise.all([getA(), getB()])` | `await getA(); await getB()` when independent |
 | Read `cookies()` in a child under `<Suspense>` | Read `cookies()` at the top of a page or layout |
+| Fetch initial data on the server | SWR, TanStack Query or `useEffect` for initial data |
 
 ## Snippet
 
 ```tsx
 // app/blog/page.tsx
+import * as v from 'valibot'
 import { Suspense } from 'react'
 import { Posts } from '@/app/ui/posts' // client: use(posts)
 import { getPosts, getAuthor } from '@/lib/data'
 
 type Props = PageProps<'/blog'>
+const Query = v.object({ by: v.fallback(v.string(), 'team') })
 
 export default function Page({ searchParams }: Props) {
 	return (
@@ -45,15 +47,15 @@ export default function Page({ searchParams }: Props) {
 }
 
 async function Author({ searchParams }: Pick<Props, 'searchParams'>) {
-	const { by } = await searchParams
-	const author = await getAuthor(String(by ?? ''))
+	const { by } = v.parse(Query, await searchParams)
+	const author = await getAuthor(by)
 	return <h2>{author.name}</h2>
 }
 ```
 
 ## Gotchas
 
-- A layout reading runtime data is not covered by its own `loading.tsx` and blocks navigation.
+- `loading.tsx` does not cover runtime reads in its own layout.
 - `Promise.all` rejects on the first failure; use `Promise.allSettled` for optional data.
 - React `cache()` results are not shared across separate `'use cache'` functions.
 

@@ -36,7 +36,7 @@ async function status(url: string): Promise<number> {
 	const request = async (method: 'HEAD' | 'GET'): Promise<number> => {
 		const response = await fetch(url, {
 			headers: {
-				'User-Agent': 'nextref-link-check',
+				'User-Agent': 'nextcontext-link-check',
 			},
 			method,
 			redirect: 'follow',

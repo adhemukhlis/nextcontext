@@ -1,4 +1,4 @@
-export type Pillar = {
+export type Module = {
 	slug: string
 	title: string
 	summary: string
@@ -10,20 +10,81 @@ const productionUrl = 'https://nextcontext.vercel.app'
 const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? productionUrl : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
-	contentUpdated: '2026-12-21',
+	contentUpdated: '2026-12-22',
 	description: 'Unofficial, opinionated Next.js 16 for AI coding agents and developers: one modern way per decision, no legacy patterns, as lean Markdown and llms.txt.',
 	disclaimer: 'Unofficial. Not affiliated with Vercel or the Next.js team.',
-	name: 'nextref',
+	name: 'nextcontext',
 	nextVersion: '16.5',
 	tagline: 'One modern way to build with Next.js 16',
 	url: siteUrl,
 } as const
 
-export const pillars: readonly Pillar[] = [
+// In learning-path order (docs/syllabus.md). A module is listed once it has a page.
+export const modules: readonly Module[] = [
+	{
+		appliedHere: [
+			'Framework file conventions, no custom server',
+			'Unknown URLs return a real 404 through rewrites in next.config.ts',
+		],
+		slug: 'routing',
+		summary: 'File conventions: which file does what in a route segment.',
+		title: 'Routing',
+	},
+	{
+		appliedHere: [
+			'Server Components only: no client component of its own',
+		],
+		slug: 'components',
+		summary: "Where 'use client' goes and what crosses the boundary.",
+		title: 'Server and Client Components',
+	},
+	{
+		appliedHere: [
+			'Content read once at build from Markdown files',
+			'No data fetched in the browser',
+		],
+		slug: 'data',
+		summary: 'Fetching in Server Components, parallel requests and streaming.',
+		title: 'Data Fetching',
+	},
+	{
+		appliedHere: [
+			'Cache Components on, every route prerendered',
+			'Partial Prefetching on: links to the same route share one App Shell',
+		],
+		slug: 'caching',
+		summary: "'use cache', lifetimes and tags; the static shell and Partial Prerendering.",
+		title: 'Caching',
+	},
+	{
+		appliedHere: [
+			'The site is read-only, so it exposes no Server Actions',
+		],
+		slug: 'mutations',
+		summary: 'Server Actions as the one path for changing data.',
+		title: 'Mutations',
+	},
+	{
+		appliedHere: [
+			'Static CSP, HSTS, nosniff and frame-ancestors on every response',
+		],
+		slug: 'security',
+		summary: 'Data Access Layer; Content Security Policy and security headers.',
+		title: 'Security',
+	},
+	{
+		appliedHere: [
+			'Markdown, llms.txt and index.json served by prerendered Route Handlers',
+			'Markdown negotiation and redirects in next.config.ts; no proxy.ts',
+		],
+		slug: 'endpoints',
+		summary: 'Route Handlers for HTTP endpoints; Proxy for per-request logic.',
+		title: 'Server Endpoints',
+	},
 	{
 		appliedHere: [
 			'Canonical URL, Open Graph and JSON-LD on every page',
-			'sitemap.xml, robots.txt and an Open Graph image',
+			'sitemap.xml, robots.txt and an Open Graph image per page',
 			'llms.txt indexes, a .md URL per page and Accept: text/markdown negotiation',
 		],
 		slug: 'discoverable',
@@ -32,41 +93,21 @@ export const pillars: readonly Pillar[] = [
 	},
 	{
 		appliedHere: [
-			'Server Components only: no client component of its own',
-			'Content read once at build from Markdown files',
-		],
-		slug: 'best-practice',
-		summary: 'Server/Client boundary; data fetching; caching with Cache Components.',
-		title: 'Best Practice',
-	},
-	{
-		appliedHere: [
-			'Framework file conventions and Route Handlers over custom servers',
-			'Routing logic (Markdown negotiation, 404s) in next.config.ts; no proxy.ts',
-		],
-		slug: 'first-class-citizen',
-		summary: 'File conventions; Server Actions; Route Handlers and Proxy.',
-		title: 'First Class Citizen',
-	},
-	{
-		appliedHere: [
-			'Static CSP, HSTS, nosniff and frame-ancestors on every response',
-			'Real 404 status for unknown URLs',
-			'Standalone output and a non-root Docker image',
-		],
-		slug: 'hardening',
-		summary: 'Data Access Layer; CSP and security headers; self-hosting and Docker.',
-		title: 'Hardening',
-	},
-	{
-		appliedHere: [
-			'Every route prerendered into the static shell',
 			'System font stack: zero font bytes',
-			'No client-side code of its own',
+			'Plain CSS, no third-party scripts',
 		],
-		slug: 'optimization',
-		summary: 'Static shell and PPR; images, fonts and scripts; production checklist.',
-		title: 'Optimization',
+		slug: 'assets',
+		summary: 'Images, fonts and third-party scripts.',
+		title: 'Assets and UI',
+	},
+	{
+		appliedHere: [
+			'Standalone output and a non-root Docker image',
+			'Lint, content checks, typecheck and build run on every pull request',
+		],
+		slug: 'operate',
+		summary: 'Self-hosting with Docker; the production checklist.',
+		title: 'Build, Deploy and Operate',
 	},
 ]
 

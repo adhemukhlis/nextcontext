@@ -28,9 +28,10 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), system fonts and print styles.
 - Code style follows `biome.jsonc`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports.
 
-## Content rules (`content/<pillar>/<slug>.md`)
+## Content rules (`content/<module>/<slug>.md`)
 
 - Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
+- `content/<module>/` folders match `modules` in `src/lib/site.ts`, in learning-path order. When a page moves, add its old path to `src/lib/legacy-urls.ts`.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
 - Snippets must type-check: `bun run check:snippets` compiles every `ts`/`tsx` fence. Import placeholders from `@/lib/...` instead of using undeclared helpers.
@@ -43,7 +44,8 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 
 After `bun run build && PORT=3000 bun run start`, check:
 
-- `/<pillar>/<slug>.md` and `curl -H 'Accept: text/markdown' /<pillar>/<slug>` return `text/markdown`
-- `/nope`, `/<pillar>/nope` and `/<pillar>/<slug>/extra` return HTTP 404
+- `/<module>/<slug>.md` and `curl -H 'Accept: text/markdown' /<module>/<slug>` return `text/markdown`
+- `/nope`, `/<module>/nope` and `/<module>/<slug>/extra` return HTTP 404
+- `/<old-pillar>/<slug>` and its `.md` return a 308 to the module URL (`src/lib/legacy-urls.ts`)
 - HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`; page HTML also carries `Link: <…md>; rel="alternate"`
-- `/<pillar>/opengraph-image` and `/<pillar>/<slug>/opengraph-image` return `image/png`, and pages reference them in `og:image`
+- `/<module>/opengraph-image` and `/<module>/<slug>/opengraph-image` return `image/png`, and pages reference them in `og:image`

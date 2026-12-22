@@ -2,8 +2,8 @@
 
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
-order: 3
-updated: 2026-12-21
+order: 4
+updated: 2026-12-22
 ---
 
 Run this list against a real production build before every launch.
@@ -14,9 +14,17 @@ Run this list against a real production build before every launch.
 - Wrap request-time reads in `<Suspense>` and keep `'use client'` boundaries low; pass Client Components only the props they use.
 - Inspect bundles with `next analyze` (Turbopack, 16.1+).
 - Measure with **Lighthouse** in incognito against `next build && next start`, never `next dev`.
-- Report field data with `useReportWebVitals` from a small `'use client'` component in the root layout.
+- Report field data with `useReportWebVitals` from a small client component in the root layout.
 - Add `error.tsx`, `app/global-error.tsx` and `not-found.tsx`, plus metadata, sitemap, robots and security headers or a CSP.
-- Export `register` and `onRequestError` from `instrumentation.ts` to ship server errors to your observability tool.
+- Export `register` and `onRequestError` from `instrumentation.ts` to report server errors.
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| Fix the cause of an unexpected `ƒ` | Ship it because the page works |
+| Fix type errors | Set `typescript.ignoreBuildErrors` |
+| Verify auth inside each action | Rely on layout or Proxy checks |
 
 ## Snippet
 
@@ -42,7 +50,6 @@ export function WebVitals() {
 
 - `next build` no longer prints JS bundle sizes (removed in 16.0); use the analyzer.
 - Keep the vitals callback a stable reference, or metrics are reported twice.
-- Layout or Proxy checks do not protect Server Actions; verify auth inside each action.
 - Lighthouse is a lab test; trust field Core Web Vitals when they disagree.
 
 ## Sources
@@ -52,4 +59,3 @@ export function WebVitals() {
 - [next CLI](https://nextjs.org/docs/app/api-reference/cli/next)
 - [useReportWebVitals](https://nextjs.org/docs/app/api-reference/functions/use-report-web-vitals)
 - [instrumentation.js](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation)
-- [headers](https://nextjs.org/docs/app/api-reference/config/next-config-js/headers)

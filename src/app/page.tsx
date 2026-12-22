@@ -1,8 +1,8 @@
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/json-ld'
-import { getDocs, getPillarDocs } from '@/lib/content'
-import { absoluteUrl, pillars, site } from '@/lib/site'
+import { getDocs, getModuleDocs } from '@/lib/content'
+import { absoluteUrl, modules, site } from '@/lib/site'
 
 import type { Route } from 'next'
 import type { ReactNode } from 'react'
@@ -31,17 +31,17 @@ export default function HomePage(): ReactNode {
 					{docs.length} pages · ~{total} tokens in total · start an agent at <a href="/llms.txt">/llms.txt</a>
 				</p>
 			</section>
-			<div className="pillars">
-				{pillars.map((pillar) => (
+			<div className="modules">
+				{modules.map((module) => (
 					<section
 						className="card"
-						key={pillar.slug}>
+						key={module.slug}>
 						<h2>
-							<Link href={`/${pillar.slug}` as Route}>{pillar.title}</Link>
+							<Link href={`/${module.slug}` as Route}>{module.title}</Link>
 						</h2>
-						<p>{pillar.summary}</p>
+						<p>{module.summary}</p>
 						<ul>
-							{getPillarDocs(pillar.slug).map((doc) => (
+							{getModuleDocs(module.slug).map((doc) => (
 								<li key={doc.slug}>
 									<Link href={doc.path as Route}>{doc.title}</Link>
 								</li>

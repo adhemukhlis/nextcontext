@@ -1,4 +1,4 @@
-# nextref
+# nextcontext
 
 An opinionated way to build with Next.js 16, as a website that AI coding agents and developers can read directly. It gives reference rules, guides and ready-to-load context for the App Router with Cache Components. Every page is also available as Markdown and is indexed by `llms.txt`.
 
@@ -6,18 +6,19 @@ An opinionated way to build with Next.js 16, as a website that AI coding agents 
 
 This overlaps with the official Next.js documentation on purpose. The official docs have to cover every feature, every option and every way that still works, including legacy ones. That breadth is right for a framework's docs, but it is a poor context for an agent: too much to load, several valid ways to do the same thing, and no answer to "which one should I use?" The result is code that is overloaded and inconsistent from one task to the next.
 
-Next.js itself is worth committing to. Its batteries are mature and complete, it is built for where the web is going, and it improves fast. nextref picks one way through it and states it firmly.
+Next.js itself is worth committing to. Its batteries are mature and complete, it is built for where the web is going, and it improves fast. nextcontext picks one way through it and states it firmly.
 
 **One way per decision.** For each decision there is one recommended approach, and alternatives appear only as a "don't". Legacy conventions are left out: no Pages Router, no `middleware.ts`, no `dynamic`, `revalidate` or `fetchCache` segment config.
 
-**No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextref describes the target state only. For a migration, it is the destination, not a step-by-step path.
+**No backward compatibility.** Much of the official docs' weight comes from supporting older ways that still work. A fresh project has no old code to stay compatible with, and a migration is worth doing only if it lands on the modern way. In both cases backward compatibility is cost without benefit, so nextcontext describes the target state only. For a migration, it is the destination, not a step-by-step path.
 
-What that one way follows:
+The principles behind that one way:
 
 - **Best practice**: what the Next.js team currently recommends
 - **First-class citizen**: framework features and file conventions over custom workarounds
 - **Modern**: the latest stable APIs (App Router, Server Components, Cache Components, `proxy.ts`)
-- **Ideal**: secure, static by default, and fast without extra tooling
+- **Discoverable**: readable by search engines and agents, not only by people
+- **Hardened and optimized**: secure, static by default, and fast without extra tooling
 
 What the content aims to be:
 
@@ -58,9 +59,9 @@ Every page follows these. They are what makes the one way concrete.
 - The Data Access Layer is shown against an interface, never a specific database or ORM.
 - date-fns for date arithmetic, `Intl.DateTimeFormat` for display.
 
-nextref does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
+nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 15 pages across 5 pillars: Discoverable, Best Practice, First Class Citizen, Hardening, Optimization
+- 16 pages across 10 modules, ordered as a learning path: Routing, Server and Client Components, Data Fetching, Caching, Mutations, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, system fonts, no client code of its own
 
@@ -74,9 +75,9 @@ Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llm
 | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------ |
 | `/llms.txt`                                     | Index: one line per page with a description and a token estimate            | `text/plain`       |
 | `/llms-full.txt`                                | All pages in one file                                                       | `text/plain`       |
-| `/<pillar>/llms.txt`                            | One pillar as a scoped context pack                                         | `text/plain`       |
-| `/<pillar>/<slug>.md`                           | One page as Markdown                                                        | `text/markdown`    |
-| `/<pillar>/<slug>` with `Accept: text/markdown` | Same Markdown as the `.md` URL. `/` and `/<pillar>` return their `llms.txt` | `text/markdown`    |
+| `/<module>/llms.txt`                            | One module as a scoped context pack                                         | `text/plain`       |
+| `/<module>/<slug>.md`                           | One page as Markdown                                                        | `text/markdown`    |
+| `/<module>/<slug>` with `Accept: text/markdown` | Same Markdown as the `.md` URL. `/` and `/<module>` return their `llms.txt` | `text/markdown`    |
 | `/index.json`                                   | Machine-readable catalog with URLs and token estimates                      | `application/json` |
 
 To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md`: `Before writing Next.js code, read https://<your-domain>/llms.txt and fetch the relevant .md pages.`
@@ -105,10 +106,10 @@ A weekly workflow also runs `bun run check:links` (source links resolve) and `bu
 
 ## Configuration
 
-| Variable   | When       | Purpose                                                                                                                                                                                                                                 |
-| ---------- | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL` | build time | Public origin, such as `https://nextref.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Defaults to `https://nextcontext.vercel.app` on Vercel builds and `http://localhost:3000` elsewhere |
-| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                                                                                          |
+| Variable   | When       | Purpose                                                                                                                                                                                                                                     |
+| ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL` | build time | Public origin, such as `https://nextcontext.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Defaults to `https://nextcontext.vercel.app` on Vercel builds and `http://localhost:3000` elsewhere |
+| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                                                                                              |
 
 Pages are prerendered, so changing `SITE_URL` requires a rebuild.
 
@@ -123,8 +124,8 @@ Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and 
 This is the recommended option because it keeps the security headers, the Markdown negotiation and the real 404 status codes.
 
 ```bash
-docker build --build-arg SITE_URL=https://nextref.example.com -t nextref .
-docker run -p 3000:3000 nextref
+docker build --build-arg SITE_URL=https://nextcontext.example.com -t nextcontext .
+docker run -p 3000:3000 nextcontext
 ```
 
 The image is multi-stage: Bun installs and builds, then the runtime stage copies only `output: 'standalone'`, `.next/static` and `public`, and runs `bun server.js` as the non-root `bun` user. In Coolify, choose the Dockerfile build pack, set `SITE_URL` as a build variable, and expose port 3000.
@@ -143,37 +144,40 @@ bun run export       # writes out/
 A snapshot loses everything that needs a server:
 
 - security headers (configure them on the host instead)
+- redirects from the old pillar URLs
 - `Accept: text/markdown` negotiation (the `.md` URLs still work)
 - 404 status codes (`404.html` is included for hosts that use it)
 
 ### CDN in front
 
-Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML responses do not: Next.js sets their `Vary` header itself and overwrites `Vary` from `headers()`. A CDN must therefore key its cache on `Accept` for `/`, `/<pillar>` and `/<pillar>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
+Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML responses do not: Next.js sets their `Vary` header itself and overwrites `Vary` from `headers()`. A CDN must therefore key its cache on `Accept` for `/`, `/<module>` and `/<module>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
 
 ## How it works
 
 ```
-content/<pillar>/<slug>.md     Markdown + frontmatter, read once at build
-src/lib/site.ts                site name, URL, pillar definitions
+content/<module>/<slug>.md     Markdown + frontmatter, read once at build
+src/lib/site.ts                site name, URL, module definitions
+src/lib/legacy-urls.ts         old pillar URLs and their new paths
 src/lib/content.ts             loader, token estimates, llms.txt builders
 src/lib/markdown.tsx           ~160-line renderer for the trusted Markdown subset
 src/app/                       pages, Route Handlers, metadata routes
-next.config.ts                 rewrites, 404 routing, security headers
+next.config.ts                 redirects, rewrites, 404 routing, security headers
 scripts/export-static.ts       static snapshot
 ```
 
 How a request is served:
 
-1. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handler `/md/[pillar]/[slug]`.
-2. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
-3. `afterFiles` rewrites send any unknown pillar or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
-4. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others), `Vary: Accept` on negotiated paths and a `Link: <…md>; rel="alternate"` header on HTML pages come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
+1. `redirects()` sends the old pillar URLs (HTML, `.md` and `llms.txt`) to their module URLs with a 308.
+2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handler `/md/[module]/[slug]`.
+3. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
+4. `afterFiles` rewrites send any unknown module or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
+5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others), `Vary: Accept` on negotiated paths and a `Link: <…md>; rel="alternate"` header on HTML pages come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
 
 The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap scripts. A nonce-based CSP would force every page to render dynamically and lose the static shell.
 
 ## Add or edit a page
 
-1. Create `content/<pillar>/<slug>.md`:
+1. Create `content/<module>/<slug>.md`:
 
    ```md
    ---
@@ -195,7 +199,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
 2. Keep the whole file under about 2,300 characters (about 600 tokens). Use only the Markdown subset the renderer supports: `##`/`###` headings, paragraphs, flat lists, tables, fenced code, inline code, `**bold**` and links.
 3. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
 
-To add a pillar, add it to `pillars` in `src/lib/site.ts` and create its folder under `content/`.
+To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, and create its folder under `content/`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
 
 ## Licence and attribution
 

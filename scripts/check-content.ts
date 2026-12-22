@@ -16,7 +16,7 @@ const requiredKeys = [
 	'order',
 	'updated',
 ] as const
-/** Section order. `Do / Don't` and `Decision` are alternatives for the optional second slot. */
+/** Section order. `Do / Don't` and `Decision` are alternatives for the second slot. */
 const sectionOrder = [
 	[
 		'Rules',
@@ -260,10 +260,8 @@ function checkFile(path: string): void {
 	if (!leadSeen) {
 		report(file, bodyStart + 1, 'a lead paragraph must come before the first section')
 	}
-	// The second slot is optional until phase 2 of BRIEF.md gives every page its "Don't" lines.
 	const expected = sectionOrder.map((slot) => slot.join(' or ')).join(', ')
-	const slots = sections.length === sectionOrder.length - 1 ? sectionOrder.filter((_, index) => index !== 1) : sectionOrder
-	const matches = sections.length === slots.length && sections.every((name, index) => (slots[index] as readonly string[]).includes(name))
+	const matches = sections.length === sectionOrder.length && sections.every((name, index) => (sectionOrder[index] as readonly string[]).includes(name))
 	if (!matches) {
 		report(file, bodyStart + 1, `sections are [${sections.join(', ')}]; expected ${expected}`)
 	}

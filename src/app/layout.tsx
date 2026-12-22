@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import { pillars, site } from '@/lib/site'
+import { modules, site } from '@/lib/site'
 import '@/styles/global.css'
 
 import type { Metadata, Route, Viewport } from 'next'
@@ -66,12 +66,12 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 						href="/">
 						{site.name}
 					</Link>
-					<nav aria-label="Pillars">
-						{pillars.map((pillar) => (
+					<nav aria-label="Modules">
+						{modules.map((module) => (
 							<Link
-								href={`/${pillar.slug}` as Route}
-								key={pillar.slug}>
-								{pillar.title}
+								href={`/${module.slug}` as Route}
+								key={module.slug}>
+								{module.title}
 							</Link>
 						))}
 					</nav>

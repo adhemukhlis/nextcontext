@@ -1,15 +1,13 @@
-import { getDocs, getPillarDocs } from '@/lib/content'
+import { getDocs, getModuleDocs } from '@/lib/content'
 import { textResponse } from '@/lib/responses'
-import { absoluteUrl, pillars, site } from '@/lib/site'
+import { absoluteUrl, modules, site } from '@/lib/site'
 
 export function GET(): Response {
 	const catalog = {
 		description: site.description,
-		name: site.name,
-		nextVersion: site.nextVersion,
-		pillars: pillars.map((pillar) => ({
-			llms: absoluteUrl(`/${pillar.slug}/llms.txt`),
-			pages: getPillarDocs(pillar.slug).map((doc) => ({
+		modules: modules.map((module) => ({
+			llms: absoluteUrl(`/${module.slug}/llms.txt`),
+			pages: getModuleDocs(module.slug).map((doc) => ({
 				description: doc.description,
 				markdown: absoluteUrl(doc.markdownPath),
 				slug: doc.slug,
@@ -18,11 +16,13 @@ export function GET(): Response {
 				updated: doc.updated,
 				url: absoluteUrl(doc.path),
 			})),
-			slug: pillar.slug,
-			summary: pillar.summary,
-			title: pillar.title,
-			url: absoluteUrl(`/${pillar.slug}`),
+			slug: module.slug,
+			summary: module.summary,
+			title: module.title,
+			url: absoluteUrl(`/${module.slug}`),
 		})),
+		name: site.name,
+		nextVersion: site.nextVersion,
 		tokenEstimate: 'characters / 4',
 		totalTokens: getDocs().reduce((sum, doc) => sum + doc.tokens, 0),
 		updated: site.contentUpdated,

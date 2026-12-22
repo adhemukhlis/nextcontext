@@ -2,26 +2,26 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/json-ld'
-import { getPillar, getPillarDocs } from '@/lib/content'
-import { absoluteUrl, pillars, site } from '@/lib/site'
+import { getModule, getModuleDocs } from '@/lib/content'
+import { absoluteUrl, modules, site } from '@/lib/site'
 
 import type { Metadata, Route } from 'next'
 import type { ReactNode } from 'react'
 
 export function generateStaticParams(): {
-	pillar: string
+	module: string
 }[] {
-	return pillars.map((pillar) => ({
-		pillar: pillar.slug,
+	return modules.map((module) => ({
+		module: module.slug,
 	}))
 }
 
-export async function generateMetadata({ params }: PageProps<'/[pillar]'>): Promise<Metadata> {
-	const pillar = getPillar((await params).pillar)
-	if (!pillar) {
+export async function generateMetadata({ params }: PageProps<'/[module]'>): Promise<Metadata> {
+	const module = getModule((await params).module)
+	if (!module) {
 		return {}
 	}
-	const path = `/${pillar.slug}`
+	const path = `/${module.slug}`
 	return {
 		alternates: {
 			canonical: path,
@@ -29,23 +29,23 @@ export async function generateMetadata({ params }: PageProps<'/[pillar]'>): Prom
 				'text/plain': `${path}/llms.txt`,
 			},
 		},
-		description: pillar.summary,
+		description: module.summary,
 		openGraph: {
-			description: pillar.summary,
-			title: pillar.title,
+			description: module.summary,
+			title: module.title,
 			type: 'website',
 			url: path,
 		},
-		title: pillar.title,
+		title: module.title,
 	}
 }
 
-export default async function PillarPage({ params }: PageProps<'/[pillar]'>): Promise<ReactNode> {
-	const pillar = getPillar((await params).pillar)
-	if (!pillar) {
+export default async function ModulePage({ params }: PageProps<'/[module]'>): Promise<ReactNode> {
+	const module = getModule((await params).module)
+	if (!module) {
 		notFound()
 	}
-	const docs = getPillarDocs(pillar.slug)
+	const docs = getModuleDocs(module.slug)
 	return (
 		<article className="doc">
 			<JsonLd
@@ -61,8 +61,8 @@ export default async function PillarPage({ params }: PageProps<'/[pillar]'>): Pr
 						},
 						{
 							'@type': 'ListItem',
-							item: absoluteUrl(`/${pillar.slug}`),
-							name: pillar.title,
+							item: absoluteUrl(`/${module.slug}`),
+							name: module.title,
 							position: 2,
 						},
 					],
@@ -71,12 +71,12 @@ export default async function PillarPage({ params }: PageProps<'/[pillar]'>): Pr
 			<nav
 				aria-label="Breadcrumb"
 				className="crumbs">
-				<Link href="/">{site.name}</Link> / <span>{pillar.title}</span>
+				<Link href="/">{site.name}</Link> / <span>{module.title}</span>
 			</nav>
-			<h1>{pillar.title}</h1>
-			<p className="lead">{pillar.summary}</p>
+			<h1>{module.title}</h1>
+			<p className="lead">{module.summary}</p>
 			<p className="meta">
-				Context pack for agents: <a href={`/${pillar.slug}/llms.txt`}>/{pillar.slug}/llms.txt</a> (~
+				Context pack for agents: <a href={`/${module.slug}/llms.txt`}>/{module.slug}/llms.txt</a> (~
 				{docs.reduce((sum, doc) => sum + doc.tokens, 0)} tokens)
 			</p>
 			<h2>Pages</h2>
@@ -93,7 +93,7 @@ export default async function PillarPage({ params }: PageProps<'/[pillar]'>): Pr
 			</ul>
 			<h2>Applied to this site</h2>
 			<ul>
-				{pillar.appliedHere.map((item) => (
+				{module.appliedHere.map((item) => (
 					<li key={item}>{item}</li>
 				))}
 			</ul>
