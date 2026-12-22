@@ -30,7 +30,7 @@ All reads and writes go through one server-only layer. This page decides where a
 ## Snippet
 
 ```ts
-// data/posts.ts
+// lib/posts.ts
 import 'server-only'
 import * as v from 'valibot'
 import { verifySession } from '@/lib/session'

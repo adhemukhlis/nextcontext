@@ -23,6 +23,15 @@ export const site = {
 export const modules: readonly Module[] = [
 	{
 		appliedHere: [
+			'Bun, strict TypeScript, Biome and typedRoutes',
+			'Three runtime dependencies: next, react and react-dom',
+		],
+		slug: 'foundations',
+		summary: 'Project setup and structure, the rendering model, environment variables and dependencies.',
+		title: 'Foundations',
+	},
+	{
+		appliedHere: [
 			'Framework file conventions, no custom server',
 			'Unknown URLs return a real 404 through rewrites in next.config.ts',
 		],
