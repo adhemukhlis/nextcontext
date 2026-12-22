@@ -1,18 +1,20 @@
 ---
 title: Project Structure
-description: Keep app/ for routes, colocate route-only code in private folders, and share the rest from components/ and lib/
+description: Keep app/ for routes, colocate route-only code, share the rest from components/ and lib/, and name files in kebab-case
 order: 2
 updated: 2026-12-22
 ---
 
-Next.js does not prescribe a layout. Use this one, so every file has one obvious place.
+Next.js prescribes no layout. Use this one.
 
 ## Rules
 
-- Put all application code in `src/`. Keep `public/`, `.env*` and config files in the project root.
-- Use `src/app/` for routes only: special files, plus code that a single route uses.
+- Put all application code in `src/`. Keep `public/` (static files), `.env*` and config files in the root.
+- Use `src/app/` only for routes: special files and code that one route uses.
 - Put code used by one route in `_components/` or `_lib/` beside its `page.tsx`.
-- Move code to `src/components/` or `src/lib/` when a second route needs it.
+- Move it to `src/components/` or `src/lib/` when a second route needs it.
+- Name folders and files in lower-kebab-case: `product-card.tsx` exports `ProductCard`.
+- Use camelCase only where the name becomes code: `[productId]`, `@slotName`.
 - Keep `proxy.ts` and `instrumentation.ts` in `src/`, next to `app/`.
 - Import across folders with `@/`; use relative paths only inside one route folder.
 - Use a `(group)` to share a layout without changing the URL.
@@ -26,7 +28,6 @@ Next.js does not prescribe a layout. Use this one, so every file has one obvious
 | Shared UI | `components/` |
 | Data access, auth, `env.ts` | `lib/`, marked `server-only` |
 | Icons, Open Graph images, `robots`, `sitemap` | Metadata files in `app/` |
-| Other static files | `public/` |
 
 ## Snippet
 
@@ -38,7 +39,7 @@ src/
     (shop)/
       layout.tsx
       products/
-        _components/filters.tsx
+        _components/product-filters.tsx
         actions.ts
         page.tsx
   components/button.tsx
@@ -51,11 +52,12 @@ next.config.ts
 
 ## Gotchas
 
+- macOS ignores case in file names, Linux does not: mixed-case names can fail only in CI.
 - `src/app` is ignored when a root `app/` or `pages/` folder exists.
-- Files in `public/` are served with `max-age=0`; import images instead, so they get hashed names.
-- For a URL segment that starts with an underscore, name the folder `%5Fname`.
-- Two root layouts need one `layout.tsx` with `<html>` per group and none at the top of `app/`.
-- Paths on the other pages start at `app/` or `lib/`; prefix them with `src/`.
+- Files in `public/` get `max-age=0`; import images to get hashed names.
+- For a URL segment `_name`, name the folder `%5Fname`.
+- For several root layouts, put a `layout.tsx` with `<html>` in each group and none in `app/`.
+- Other pages omit `src/` from paths.
 
 ## Sources
 

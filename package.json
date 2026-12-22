@@ -8,6 +8,7 @@
 		"check:content": "bun scripts/check-content.ts",
 		"check:links": "bun scripts/check-links.ts",
 		"check:snippets": "bun scripts/check-snippets.ts",
+		"compile": "bun scripts/compile.ts",
 		"deps:reset": "rm -rf node_modules .next bun.lock && bun install",
 		"deps:show": "bun pm ls --all",
 		"deps:upgrade": "bun update --latest",

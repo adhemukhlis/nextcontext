@@ -36,8 +36,13 @@ type Block =
 			code: string
 	  }
 
-const isTableRow = (line: string): boolean => line.trim().startsWith('|')
-const isBlockStart = (line: string): boolean => /^(#{2,3} |```|\s*[-*] |\s*\d+\. |\|)/.test(line)
+function isTableRow(line: string): boolean {
+	return line.trim().startsWith('|')
+}
+
+function isBlockStart(line: string): boolean {
+	return /^(#{2,3} |```|\s*[-*] |\s*\d+\. |\|)/.test(line)
+}
 
 function splitRow(line: string): string[] {
 	return line

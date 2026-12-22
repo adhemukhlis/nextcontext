@@ -12,7 +12,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 
 | Kind          | Answers                    | Shape                                                                                                              | Today                    |
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 49 pages                 |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 50 pages                 |
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | 9 guides                 |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | task index, packs, skill |
 
@@ -20,7 +20,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 
 ## Where we are
 
-- 49 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
+- 50 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt` with a task index and page revisions, per-module packs, an installable skill, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
 - Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages

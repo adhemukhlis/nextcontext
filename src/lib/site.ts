@@ -122,7 +122,7 @@ export const modules: readonly Module[] = [
 	},
 	{
 		appliedHere: [
-			'DM Mono self-hosted with next/font, two weights',
+			'DM Mono for text and Cascadia Code for code, self-hosted with next/font',
 			'Plain CSS, no third-party scripts',
 		],
 		slug: 'assets',
@@ -131,7 +131,7 @@ export const modules: readonly Module[] = [
 	},
 	{
 		appliedHere: [
-			'Standalone output and a non-root Docker image',
+			'One Bun executable in a non-root Docker image without a shell',
 			'Lint, content checks, typecheck and build run on every pull request',
 		],
 		slug: 'operate',

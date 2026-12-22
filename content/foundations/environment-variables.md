@@ -1,7 +1,7 @@
 ---
 title: Environment Variables
 description: Validate variables once with Valibot, keep them server-only, and know which are fixed at build time
-order: 4
+order: 5
 updated: 2026-12-22
 ---
 

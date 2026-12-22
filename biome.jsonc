@@ -82,6 +82,11 @@
 			"!**/.next",
 			"!**/public",
 			"!**/content",
+			// Starter apps for the evals: agents get them as they are.
+			"!evals/base",
+			"!evals/open",
+			"!evals/tasks/*/files",
+			"!evals/tasks/*/solution",
 			"!**/*.d.ts",
 			"!**/package-lock.json",
 			"!**/pnpm-lock.yaml",
@@ -385,7 +390,26 @@
 				// "noIdenticalTestTitle": "off", // test runner: belum ada test runner di project
 				"noImpliedEval": "off",
 				"noInvalidPropertyInitValue": "off",
-				"noJsRestrictedProperties": "off",
+				"noJsRestrictedProperties": {
+					"level": "error",
+					"options": {
+						"entries": [
+							{
+								"message": "Use Bun.randomUUIDv7().",
+								"object": "crypto",
+								"property": "randomUUID"
+							},
+							{
+								"message": "Use Intl.DateTimeFormat.",
+								"property": "toLocaleDateString"
+							},
+							{
+								"message": "Use Intl.DateTimeFormat.",
+								"property": "toLocaleTimeString"
+							}
+						]
+					}
+				},
 				"noMisleadingReturnType": "off",
 				"noMisusedPromises": "off",
 				"noNegationInEqualityCheck": "off",
@@ -398,12 +422,28 @@
 				"noUselessTypeConversion": "off",
 				// "useAstroClientOnlyDirectiveValue": "off", // Astro: tidak memakai Astro
 				"useAwaitThenable": "off",
+				"useConsistentFunctionStyle": {
+					"level": "error",
+					"options": {
+						"style": "declaration"
+					}
+				},
 				// "useConsistentTestIt": "off", // test runner: belum ada test runner di project
 				"useControlLabel": "off",
 				"useDisposables": "off",
 				"useExhaustiveSwitchCases": "off",
 				// "useExpect": "off", // test runner: belum ada test runner di project
-				"useExplicitReturnType": "off",
+				"useExplicitReturnType": {
+					"level": "error",
+					"options": {
+						"allowExpressions": true,
+						"allowedNames": [
+							"headers",
+							"redirects",
+							"rewrites"
+						]
+					}
+				},
 				"useExplicitType": "off",
 				"useIncludes": "off",
 				"useNamedLayer": "off",
@@ -473,7 +513,19 @@
 				"noParameterProperties": "off",
 				"noProcessEnv": "off",
 				"noRestrictedGlobals": "off",
-				"noRestrictedImports": "off",
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"node:crypto": {
+								"importNames": [
+									"randomUUID"
+								],
+								"message": "Use Bun.randomUUIDv7()."
+							}
+						}
+					}
+				},
 				"noRestrictedTypes": "off",
 				"noRootType": "off",
 				"noShoutyConstants": "off",
@@ -509,7 +561,12 @@
 				"useConsistentMemberAccessibility": "off",
 				"useConsistentMethodSignatures": "off",
 				"useConsistentObjectDefinitions": "off",
-				"useConsistentTypeDefinitions": "off",
+				"useConsistentTypeDefinitions": {
+					"level": "error",
+					"options": {
+						"style": "type"
+					}
+				},
 				"useConst": "error",
 				"useDefaultParameterLast": "off",
 				"useDefaultSwitchClause": "off",
@@ -522,7 +579,14 @@
 				"useExponentiationOperator": "off",
 				"useExportsLast": "off",
 				"useExportType": "off",
-				"useFilenamingConvention": "off",
+				"useFilenamingConvention": {
+					"level": "error",
+					"options": {
+						"filenameCases": [
+							"kebab-case"
+						]
+					}
+				},
 				"useForOf": "off",
 				"useFragmentSyntax": "off",
 				"useGlobalThis": "off",
@@ -536,7 +600,7 @@
 				// "useLoneExecutableDefinition": "off", // GraphQL: tidak memakai GraphQL
 				"useNamingConvention": "off",
 				"useNodeAssertStrict": "off",
-				"useNodejsImportProtocol": "off",
+				"useNodejsImportProtocol": "error",
 				"useNumberNamespace": "off",
 				"useNumericSeparators": "off",
 				"useObjectSpread": "off",
@@ -728,6 +792,43 @@
 	},
 	"overrides": [
 		{
+			"includes": [
+				"src/**"
+			],
+			"linter": {
+				"rules": {
+					"style": {
+						"noRestrictedImports": {
+							"level": "error",
+							"options": {
+								"paths": {
+									"next/headers": "Reading the request makes a route dynamic; every route here is prerendered.",
+									"node:crypto": {
+										"importNames": [
+											"randomUUID"
+										],
+										"message": "Use Bun.randomUUIDv7()."
+									}
+								},
+								"patterns": [
+									{
+										"group": [
+											"../**",
+											"!../../evals/**"
+										],
+										"message": "Import across folders with @/."
+									}
+								]
+							}
+						}
+					}
+				}
+			},
+			"plugins": [
+				"./biome/no-client-code.grit"
+			]
+		},
+		{
 			"assist": {
 				"actions": {
 					"source": {
@@ -739,6 +840,9 @@
 				"package.json"
 			]
 		}
+	],
+	"plugins": [
+		"./biome/kebab-case-folders.grit"
 	],
 	"vcs": {
 		"clientKind": "git",

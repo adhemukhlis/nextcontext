@@ -63,10 +63,10 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 49 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
+- 50 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
 - Each reference page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
 - 9 guides under `/guides`, up to about 1,750 tokens each: complete code for one feature, with links to the reference pages it applies
-- Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono through `next/font`, no client code of its own
+- Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono for text and Cascadia Code for code through `next/font`, no client code of its own
 
 Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llms.txt)
 
@@ -92,7 +92,7 @@ A page's `rev` is a hash of its source file. It appears in `llms.txt`, `index.js
 
 ## Run locally
 
-Requires [Bun](https://bun.sh) 1.5+. The build downloads DM Mono from Google Fonts, so it needs network access; browsers load the font from this site.
+Requires [Bun](https://bun.sh) 1.5+. The build downloads DM Mono and Cascadia Code from Google Fonts, so it needs network access; browsers load the fonts from this site.
 
 ```bash
 bun install
@@ -136,7 +136,13 @@ docker build --build-arg SITE_URL=https://nextcontext.example.com -t nextcontext
 docker run -p 3000:3000 nextcontext
 ```
 
-The image is multi-stage: Bun installs and builds, then the runtime stage copies only `output: 'standalone'`, `.next/static` and `public`, and runs `bun server.js` as the non-root `bun` user. In Coolify, choose the Dockerfile build pack, set `SITE_URL` as a build variable, and expose port 3000.
+The image is multi-stage: Bun installs, builds and compiles, and the runtime stage holds one executable on a distroless base, run as a non-root user. `scripts/compile.ts` (`bun run compile`, after a build) packs the Bun runtime, `output: 'standalone'`, `.next/static` and `public` into that executable.
+
+- It unpacks itself into the temporary directory when it starts, because the build output loads `next` from disk at runtime. With a read-only root filesystem, add `--tmpfs /tmp`.
+- The image has no shell and no `curl`, so check the health of the container from outside it.
+- An executable runs only on the operating system and architecture that built it.
+
+In Coolify, choose the Dockerfile build pack, set `SITE_URL` as a build variable, expose port 3000, and turn off the health check that runs `curl` inside the container.
 
 ### Static snapshot
 

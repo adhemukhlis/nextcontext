@@ -1,0 +1,63 @@
+---
+title: Code Style
+description: How every file writes functions, types, names, imports, IDs and dates, and the Biome rules that enforce it
+order: 3
+updated: 2026-12-22
+---
+
+Where several spellings work, use this one, and let Biome enforce it.
+
+## Rules
+
+- Declare functions with `function`, so they stand out from variables.
+- Use an arrow only where needed: a callback, a variable with a function type, or a lexical `this`.
+- Name files and folders in lower-kebab-case.
+- When you agree on a convention, turn on its Biome rule.
+
+## Do / Don't
+
+| Do | Don't |
+| --- | --- |
+| `function total() {}` | `const total = () => {}` |
+| `type Item = { … }` | `interface Item { … }` |
+| `product-card.tsx` | `ProductCard.tsx` |
+| `@/lib/dal` | `../../lib/dal` |
+| `node:crypto` | `crypto` |
+| `Bun.randomUUIDv7()`, sortable by time | `crypto.randomUUID()` |
+| `Intl.DateTimeFormat` | `toLocaleDateString()` |
+
+## Snippet
+
+Merge into `linter.rules` in `biome.json`:
+
+```json
+{
+	"nursery": {
+		"useConsistentFunctionStyle": { "level": "error", "options": { "style": "declaration" } },
+		"noJsRestrictedProperties": { "level": "error", "options": { "entries": [
+			{ "object": "crypto", "property": "randomUUID" },
+			{ "property": "toLocaleDateString" }
+		] } }
+	},
+	"style": {
+		"useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } },
+		"useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } },
+		"noRestrictedImports": { "level": "error", "options": { "patterns": [{ "group": ["../**"] }] } },
+		"useNodejsImportProtocol": "error"
+	}
+}
+```
+
+## Gotchas
+
+- The scaffold installs an older Biome. First run `bun add -dE @biomejs/biome@latest && bunx biome migrate --write` and add `"!public"` to `files.includes`; newer releases lint SVG.
+- `nursery` rules may change between releases.
+- Biome checks file names, not folder names.
+- Extending a global type such as `Window` needs `interface`; add a `biome-ignore` there.
+
+## Sources
+
+- [Installation](https://nextjs.org/docs/app/getting-started/installation)
+- [Biome function style](https://biomejs.dev/linter/rules/use-consistent-function-style/)
+- [Biome file names](https://biomejs.dev/linter/rules/use-filenaming-convention/)
+- [Bun.randomUUIDv7](https://bun.com/docs/runtime/utils)

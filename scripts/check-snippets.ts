@@ -1,4 +1,5 @@
-// Type-checks every ts/tsx snippet in content/ against the installed next, react, valibot and date-fns.
+// Type-checks every ts/tsx snippet in content/ against the installed next, react, valibot and date-fns,
+// and lints it with Biome (biome/snippets.jsonc).
 // Run: bun scripts/check-snippets.ts
 //
 // Each fence becomes a module in a scratch fixture under node_modules/.cache, so it never mixes with
@@ -9,8 +10,9 @@
 // `@/` resolves to the guide's own `src/`, and a missing file or export is an error. A guide with
 // `builds-on: <slug>` in its frontmatter is compiled on top of that guide and may replace its files.
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join, relative } from 'node:path'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { basename, dirname, join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -47,7 +49,7 @@ function extract(path: string): Snippet[] {
 	let language: 'ts' | 'tsx' | null = null
 	let start = 0
 	let buffer: string[] = []
-	const flush = (): void => {
+	function flush(): void {
 		if (language && buffer.some((line) => line.trim())) {
 			snippets.push({
 				code: buffer.join('\n'),
@@ -95,10 +97,11 @@ declare const Bun: {
 		verify(password: string, hash: string): Promise<boolean>
 	}
 	randomUUIDv7(): string
+	embeddedFiles: readonly Blob[]
+	Archive: new (data: Uint8Array) => { extract(dir: string): Promise<number> }
 }
 
 // Loose stand-ins for the route helper types that \`next typegen\` generates per app.
-// biome-ignore lint/suspicious/noExplicitAny: generated types are exact per route; any avoids false positives here
 type RouteParams = Record<string, any>
 type PageProps<_Route extends string> = {
 	params: Promise<RouteParams>
@@ -151,6 +154,55 @@ const tsconfig = {
 	],
 }
 
+/** Lints every checked project with Biome, in a copy because Biome skips `node_modules`. */
+function lint(projects: Map<string, Map<string, Snippet>>): string[] {
+	const dir = mkdtempSync(join(tmpdir(), 'nextcontext-lint-'))
+	cpSync(join(root, 'biome', 'snippets.jsonc'), join(dir, 'biome.jsonc'))
+	cpSync(join(root, 'biome', 'kebab-case-folders.grit'), join(dir, 'kebab-case-folders.grit'))
+	for (const name of projects.keys()) {
+		cpSync(join(fixture, name), join(dir, name), {
+			recursive: true,
+		})
+	}
+	const biome = spawnSync(
+		join(root, 'node_modules', '.bin', 'biome'),
+		[
+			'lint',
+			'--reporter=github',
+			'--max-diagnostics=none',
+			'.',
+		],
+		{
+			cwd: dir,
+			encoding: 'utf8',
+		},
+	)
+	rmSync(dir, {
+		recursive: true,
+	})
+	if (biome.status === 0) {
+		return []
+	}
+	const found = biome.stdout.split('\n').flatMap((line) => {
+		const hit = /^::error title=([^,]*),file=([^,]+),line=(\d+),.*?::(.*)$/.exec(line)
+		const path = hit?.[2].split(`${basename(dir)}/`).at(-1) ?? ''
+		const project = [
+			...projects.keys(),
+		].find((name) => path.startsWith(`${name}/`))
+		const snippet = project && projects.get(project)?.get(path.slice(project.length + 1))
+		return hit && snippet
+			? [
+					`${snippet.source}:${snippet.line + Number(hit[3]) - 1}  ${hit[4]} (${hit[1]})`,
+				]
+			: []
+	})
+	return found.length > 0
+		? found
+		: [
+				`biome failed: ${biome.stdout}${biome.stderr}`,
+			]
+}
+
 /** Runs tsc on one project and returns its errors with fixture positions mapped back to the Markdown. */
 function typecheck(dir: string, config: object, globals: string, files: Map<string, Snippet>): string[] {
 	mkdirSync(dir, {
@@ -198,17 +250,23 @@ rmSync(fixture, {
 const files = markdownFiles(contentDir).sort()
 const guides = files.filter((path) => path.startsWith(guidesDir))
 const snippets = files.filter((path) => !path.startsWith(guidesDir)).flatMap(extract)
-const errors = typecheck(
-	join(fixture, 'reference'),
-	tsconfig,
-	`${declarations}${placeholders}`,
-	new Map(
-		snippets.map((snippet, index) => [
-			`${String(index).padStart(3, '0')}.${snippet.language}`,
+/** Each reference snippet gets a folder of its own, and keeps the path in its first comment. */
+const reference = new Map(
+	snippets.map((snippet, index) => {
+		const path = fileComment.exec(snippet.code)?.[0].slice(3) ?? `snippet.${snippet.language}`
+		return [
+			`${String(index).padStart(3, '0')}/src/${path.replace(/^src\//, '')}`,
 			snippet,
-		]),
-	),
+		]
+	}),
 )
+const errors = typecheck(join(fixture, 'reference'), tsconfig, `${declarations}${placeholders}`, reference)
+const checked = new Map([
+	[
+		'reference',
+		reference,
+	],
+])
 
 /** The files of one guide, by path. */
 function guideProject(guide: string): Map<string, Snippet> {
@@ -255,10 +313,12 @@ function withBase(guide: string, seen: string[] = []): Map<string, Snippet> {
 let guideFiles = 0
 for (const guide of guides) {
 	const project = withBase(guide)
+	const name = relative(contentDir, guide).replace(/\.md$/, '')
+	checked.set(name, projects.get(guide) ?? new Map())
 	guideFiles += projects.get(guide)?.size ?? 0
 	errors.push(
 		...typecheck(
-			join(fixture, relative(contentDir, guide).replace(/\.md$/, '')),
+			join(fixture, name),
 			{
 				...tsconfig,
 				compilerOptions: {
@@ -277,6 +337,7 @@ for (const guide of guides) {
 	)
 }
 
+errors.push(...lint(checked))
 if (errors.length > 0) {
 	console.error(errors.join('\n'))
 	console.error(`\nsnippets: errors in ${snippets.length} reference snippet(s) and ${guides.length} guide(s)`)

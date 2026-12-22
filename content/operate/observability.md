@@ -30,7 +30,7 @@ Two files report errors; no tracing package needed.
 import type { Instrumentation } from 'next'
 
 export async function register() {
-	await import('@/lib/env') // throws when a variable is missing
+	await import('@/lib/env') // throws if one is missing
 }
 
 export const onRequestError: Instrumentation.onRequestError = async (error, request, context) => {
@@ -52,7 +52,9 @@ export const onRequestError: Instrumentation.onRequestError = async (error, requ
 
 ```ts
 // instrumentation-client.ts
-const send = (message: string) => navigator.sendBeacon('/api/errors', JSON.stringify({ message }))
+function send(message: string) {
+	return navigator.sendBeacon('/api/errors', JSON.stringify({ message }))
+}
 
 window.addEventListener('error', (event) => send(event.message))
 window.addEventListener('unhandledrejection', (event) => send(String(event.reason)))

@@ -21,15 +21,16 @@ An events page in English and Indonesian. Each language has its own URLs and sta
 
 ```ts
 // src/lib/locales.ts
-export const locales = ['en', 'id'] as const // the default first
+export const locales = ['en', 'id'] as const // default first
 export type Locale = (typeof locales)[number]
-export const isLocale = (value = ''): value is Locale => locales.some((locale) => locale === value)
+export function isLocale(value = ''): value is Locale {
+	return locales.some((locale) => locale === value)
+}
 
-/** One page in every language, for `hreflang`. */
-export const languages = (path: string) => ({
-	...Object.fromEntries(locales.map((locale) => [locale, `/${locale}${path}`])),
-	'x-default': `/${locales[0]}${path}`,
-})
+/** Every language, for `hreflang`. */
+export function languages(path: string) {
+	return { ...Object.fromEntries(locales.map((locale) => [locale, `/${locale}${path}`])), 'x-default': `/${locales[0]}${path}` }
+}
 ```
 
 ```ts

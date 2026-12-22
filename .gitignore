@@ -37,6 +37,9 @@ node_modules/
 .next/
 next-env.d.ts
 
+# Executable of `bun run compile`
+/nextcontext
+
 # output files
 /*.txt
 /*.md

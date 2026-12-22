@@ -22,7 +22,9 @@ Hash what you only compare; encrypt what you need again, with AES-GCM. Set `ENCR
 // src/lib/encryption.ts
 import 'server-only'
 
-const importKey = () => crypto.subtle.importKey('raw', Buffer.from(process.env.ENCRYPTION_KEY ?? '', 'base64'), 'AES-GCM', false, ['encrypt', 'decrypt'])
+function importKey() {
+	return crypto.subtle.importKey('raw', Buffer.from(process.env.ENCRYPTION_KEY ?? '', 'base64'), 'AES-GCM', false, ['encrypt', 'decrypt'])
+}
 
 /** `context` ties the value to its row: it does not decrypt anywhere else. */
 export async function encrypt(text: string, context: string) {
@@ -40,7 +42,7 @@ export async function decrypt(value: string, context: string) {
 
 ### 2. Store tokens
 
-The browser gets a random token and the store keeps only its hash, because a lookup needs the same output each time. The value next to it is encrypted. The stores in this guide are in memory; replace them with tables.
+The browser gets a random token and the store keeps only its hash, because a lookup needs a stable output. The value next to it is encrypted. The stores in this guide are in memory; replace them with tables.
 
 ```ts
 // src/lib/tokens.ts
@@ -54,8 +56,12 @@ type Row = { value: string; expires: number }
 const store = globalThis as typeof globalThis & { tokens?: Map<string, Row> }
 store.tokens ??= new Map()
 const rows = store.tokens
-const hash = (name: string, token = '') => createHash('sha256').update(`${name}:${token}`).digest('hex')
-const open = async (id: string, row?: Row) => (row && row.expires > Date.now() ? decrypt(row.value, id) : null)
+function hash(name: string, token = '') {
+	return createHash('sha256').update(`${name}:${token}`).digest('hex')
+}
+async function open(id: string, row?: Row) {
+	return row && row.expires > Date.now() ? decrypt(row.value, id) : null
+}
 
 export async function issueToken(name: string, value: string, ttl: number) {
 	const token = randomBytes(32).toString('base64url')
@@ -91,8 +97,12 @@ import { redirect } from 'next/navigation'
 import { cache } from 'react'
 import { issueToken, readToken, takeToken } from '@/lib/tokens'
 
-export const startSession = (userId: string) => issueToken('session', userId, 7 * 24 * 60 * 60 * 1000)
-export const endSession = () => takeToken('session')
+export function startSession(userId: string) {
+	return issueToken('session', userId, 7 * 24 * 60 * 60 * 1000)
+}
+export function endSession() {
+	return takeToken('session')
+}
 
 export const verifySession = cache(async () => {
 	const userId = await readToken('session')
@@ -101,7 +111,7 @@ export const verifySession = cache(async () => {
 })
 ```
 
-Every sign-in method ends in `completeSignIn`, so a second factor has one place to go.
+Every sign-in method ends in `completeSignIn`, so a second factor has one place.
 
 ```ts
 // src/lib/sign-in.ts

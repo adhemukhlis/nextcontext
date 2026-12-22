@@ -1,0 +1,89 @@
+// Lints the snippets in content/ after scripts/check-snippets.ts has written them to files.
+// Only the disciplines that readers should copy; snippets keep their own compact formatting.
+{
+	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"assist": {
+		"enabled": false
+	},
+	"formatter": {
+		"enabled": false
+	},
+	"linter": {
+		"rules": {
+			"nursery": {
+				"noJsRestrictedProperties": {
+					"level": "error",
+					"options": {
+						"entries": [
+							{
+								"message": "Use Bun.randomUUIDv7().",
+								"object": "crypto",
+								"property": "randomUUID"
+							},
+							{
+								"message": "Use Intl.DateTimeFormat.",
+								"property": "toLocaleDateString"
+							},
+							{
+								"message": "Use Intl.DateTimeFormat.",
+								"property": "toLocaleTimeString"
+							}
+						]
+					}
+				},
+				"useConsistentFunctionStyle": {
+					"level": "error",
+					"options": {
+						"style": "declaration"
+					}
+				}
+			},
+			"preset": "none",
+			"style": {
+				"noRestrictedImports": {
+					"level": "error",
+					"options": {
+						"paths": {
+							"node:crypto": {
+								"importNames": [
+									"randomUUID"
+								],
+								"message": "Use Bun.randomUUIDv7()."
+							}
+						},
+						"patterns": [
+							{
+								"group": [
+									"../**"
+								],
+								"message": "Import across folders with @/."
+							}
+						]
+					}
+				},
+				"useConsistentTypeDefinitions": {
+					"level": "error",
+					"options": {
+						"style": "type"
+					}
+				},
+				"useConst": "error",
+				"useFilenamingConvention": {
+					"level": "error",
+					"options": {
+						"filenameCases": [
+							"kebab-case"
+						]
+					}
+				},
+				"useNodejsImportProtocol": "error"
+			},
+			"suspicious": {
+				"noVar": "error"
+			}
+		}
+	},
+	"plugins": [
+		"./kebab-case-folders.grit"
+	]
+}

@@ -1,4 +1,4 @@
-import { DM_Mono } from 'next/font/google'
+import { Cascadia_Code, DM_Mono } from 'next/font/google'
 import Link from 'next/link'
 
 import { modules, site } from '@/lib/site'
@@ -21,6 +21,18 @@ const dmMono = DM_Mono({
 		'400',
 		'500',
 	],
+})
+
+// Code only. A variable font, so one file covers every weight; it brings the code ligatures DM Mono lacks.
+const cascadiaCode = Cascadia_Code({
+	fallback: [
+		'ui-monospace',
+		'monospace',
+	],
+	subsets: [
+		'latin',
+	],
+	variable: '--font-cascadia-code',
 })
 
 export const metadata: Metadata = {
@@ -71,7 +83,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }): ReactNode {
 	return (
 		<html
-			className={dmMono.variable}
+			className={`${dmMono.variable} ${cascadiaCode.variable}`}
 			lang="en">
 			<body>
 				<a

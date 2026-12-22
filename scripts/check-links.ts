@@ -33,7 +33,7 @@ for (const path of markdownFiles(contentDir)) {
 }
 
 async function status(url: string): Promise<number> {
-	const request = async (method: 'HEAD' | 'GET'): Promise<number> => {
+	async function request(method: 'HEAD' | 'GET'): Promise<number> {
 		const response = await fetch(url, {
 			headers: {
 				'User-Agent': 'nextcontext-link-check',
