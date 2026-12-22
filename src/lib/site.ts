@@ -62,7 +62,7 @@ export const modules: readonly Module[] = [
 			'Partial Prefetching on: links to the same route share one App Shell',
 		],
 		slug: 'caching',
-		summary: "'use cache', lifetimes and tags; the static shell and Partial Prerendering.",
+		summary: "'use cache', lifetimes and tags; the static shell, static pages and a CDN in front.",
 		title: 'Caching',
 	},
 	{

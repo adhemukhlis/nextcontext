@@ -31,13 +31,13 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 1. Foundations
 
-| Page                                 | Decides                                                                                                                                                                    | Main sources                                                                                                  |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `project-setup` **(exists)**         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime and its caveat | installation, next.config.js, typedRoutes, TypeScript, next CLI, Turbopack, supported browsers, accessibility |
-| `project-structure` **(exists)**     | Folder layout, colocation, private folders, where shared code lives                                                                                                        | project-structure, src folder, public folder                                                                  |
-| `mental-model` **(exists)**          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                        | rendering-philosophy, glossary                                                                                |
-| `environment-variables` **(exists)** | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                    | environment-variables, env                                                                                    |
-| `dependencies` **(exists)**          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                       | package-bundling                                                                                              |
+| Page                                 | Decides                                                                                                                                                                   | Main sources                                                                                                  |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `project-setup` **(exists)**         | create-next-app with Bun, TypeScript strict, `src/`, Biome, the baseline `next.config.ts` (`cacheComponents`, `typedRoutes`); Bun as the production runtime, tested there | installation, next.config.js, typedRoutes, TypeScript, next CLI, Turbopack, supported browsers, accessibility |
+| `project-structure` **(exists)**     | Folder layout, colocation, private folders, where shared code lives                                                                                                       | project-structure, src folder, public folder                                                                  |
+| `mental-model` **(exists)**          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                       | rendering-philosophy, glossary                                                                                |
+| `environment-variables` **(exists)** | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                   | environment-variables, env                                                                                    |
+| `dependencies` **(exists)**          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                      | package-bundling                                                                                              |
 
 ### 2. Routing
 
@@ -78,11 +78,11 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | Page                                    | Decides                                                             | Main sources                                                                       |
 | --------------------------------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | `caching-cache-components` **(exists)** | `use cache` and where it goes                                       | caching, use cache, cacheComponents                                                |
-| `cache-life-tags`                       | `cacheLife` profiles, `cacheTag` naming                             | cacheLife (function and config), cacheTag                                          |
-| `private-remote-caches`                 | `use cache: private` and `use cache: remote`, custom cache handlers | use cache: private, use cache: remote, cacheHandlers                               |
+| `cache-life-tags` **(exists)**          | `cacheLife` profiles, `cacheTag` naming                             | cacheLife (function and config), cacheTag                                          |
+| `private-remote-caches` **(exists)**    | `use cache: private` and `use cache: remote`, custom cache handlers | use cache: private, use cache: remote, cacheHandlers                               |
 | `static-shell-ppr` **(exists)**         | Optimizing the static shell; when to turn on Partial Prefetching    | optimizing-the-static-shell                                                        |
-| `keeping-pages-static`                  | `ensureStatic`, public pages, ISR with Cache Components             | keeping-pages-static, ensureStatic, public-static-pages, ISR with Cache Components |
-| `cdn-caching`                           | Cache headers, varying, a CDN in front                              | cdn-caching, expireTime                                                            |
+| `keeping-pages-static` **(exists)**     | `ensureStatic`, public pages, ISR with Cache Components             | keeping-pages-static, ensureStatic, public-static-pages, ISR with Cache Components |
+| `cdn-caching` **(exists)**              | Cache headers, varying, a CDN in front                              | cdn-caching, expireTime                                                            |
 
 ### 7. Mutations
 
@@ -199,7 +199,7 @@ Settled with the maintainer on 2026-12-21:
 | Structure                           | Learning path by topic, no quota of modules or pages                                         |
 | Testing                             | `bun test` for units, Playwright for end-to-end                                              |
 | Partial Prefetching                 | No blanket rule: the page states when to turn it on and when not                             |
-| Bun                                 | Bun everywhere, including production; say it is not an officially supported runtime          |
+| Bun                                 | Bun everywhere, including production; the docs list it as a verified adapter, so say to test |
 | Next.js MCP server                  | Allowed as agent tooling, the path for optimizing and improving                              |
 | Linting, validation, dates, styling | Biome, Valibot, date-fns with `Intl`, built-in CSS                                           |
 | Runtime and platform                | Stable APIs only, Cache Components on, Node.js runtime, vendor-neutral                       |
