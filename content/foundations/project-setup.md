@@ -13,7 +13,7 @@ One command and one config file start a project.
 - Set `cacheComponents`, `partialPrefetching` and `typedRoutes` in `next.config.ts`; the scaffold omits `typedRoutes`.
 - Run scripts as `bun --bun next …`; without `--bun`, the `next` binary starts on Node.js.
 - Run Biome and `next typegen && tsc --noEmit` in CI. `next build` checks types but does not lint.
-- Declare functions with `function`, so they stand out from variables. Use arrows only for callbacks and typed variables.
+- Turn on the Biome rules in [Code Style](/foundations/code-style).
 - Commit `bun.lock`; ignore `.next`, `.env*` and `next-env.d.ts`.
 - Set `lang` on `<html>` in the root layout, for screen readers.
 
@@ -22,7 +22,6 @@ One command and one config file start a project.
 | Do | Don't |
 | --- | --- |
 | Configure in `next.config.ts` | Add a custom server, webpack or Babel config |
-| `function total() {}` | `const total = () => {}` |
 | Fix type errors | Set `typescript.ignoreBuildErrors` |
 | Upgrade with `bunx next upgrade` | Stay behind on security patches |
 

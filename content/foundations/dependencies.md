@@ -1,7 +1,7 @@
 ---
 title: Dependencies
 description: Which packages to allow, how server and client bundling treats them, and when to change the default
-order: 5
+order: 6
 updated: 2026-12-22
 ---
 

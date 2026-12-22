@@ -1,7 +1,7 @@
 ---
 title: Mental Model
 description: Static and dynamic are decided per component, not per route; know when each part of a page runs
-order: 3
+order: 4
 updated: 2026-12-22
 ---
 

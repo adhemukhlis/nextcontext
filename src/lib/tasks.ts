@@ -13,6 +13,7 @@ export const tasks: readonly Task[] = [
 		pages: [
 			'foundations/project-setup',
 			'foundations/project-structure',
+			'foundations/code-style',
 			'foundations/environment-variables',
 		],
 		task: 'Start a project or decide where files go',
