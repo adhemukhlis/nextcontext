@@ -15,6 +15,7 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
 - `bun run build`: production build. Every route must stay prerendered (○, ● or ◐ in the route table, never ƒ)
 - `bun run export`: static snapshot to `out/`, after a build
+- `bun scripts/eval.ts`: agent evaluation; see README.md. It spends the maintainer's usage, so ask before running `run` or `all`
 
 Before finishing a change, run lint, `bun run check`, typecheck and build. CI runs the same four.
 
@@ -58,6 +59,14 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Keep storage in memory behind a small `src/lib/` module and say so, so that the guide runs as is and works with any database.
 - Before publishing, build the guide in a scratch app and confirm each `## Check` line in a browser.
 - Link other pages as `/<module>/<slug>`; the served Markdown turns these into absolute `.md` URLs, and the content lint rejects dead ones.
+
+## Evaluation (`evals/`)
+
+- Settle prompts, checks and `evals/preferences.ts` before the runs, and never adjust them to the results. If one turns out wrong, fix it, say so on `/evals`, and apply it to both arms alike.
+- Run `bun scripts/eval.ts validate <task>` after changing a fixed task.
+- Publish every run, including failed ones and timeouts. Never edit a result file by hand; `record` scores a run again from its directory.
+- After a new batch, rewrite the findings, limits and corrections in `src/app/evals/page.tsx`.
+- Preferences are not correctness. Do not present a followed preference as better code.
 
 ## Verifying behaviour
 

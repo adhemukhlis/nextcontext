@@ -1,0 +1,30 @@
+{
+	"agent": {
+		"costUsd": 0.2824342,
+		"denied": 3,
+		"durationMs": 77550,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 380722,
+			"cacheWrite": 35243,
+			"input": 30,
+			"output": 10333
+		},
+		"turns": 20
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"a repeated visit does not query the database": true,
+		"broken values fall back instead of failing": true,
+		"Next and Previous exist only where such a page does, and keep the category": true,
+		"pages and categories combine": true,
+		"the heading and category links are prerendered": true,
+		"the heading arrives before the results": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "product-filter"
+}

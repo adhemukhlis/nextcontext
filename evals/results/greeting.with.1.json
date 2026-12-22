@@ -1,0 +1,33 @@
+{
+	"agent": {
+		"costUsd": 0.21475729999999998,
+		"denied": 3,
+		"durationMs": 58697,
+		"nextcontextPages": [
+			"/llms.txt"
+		],
+		"readBundledDocs": false,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 273373,
+			"cacheWrite": 31039,
+			"input": 22,
+			"output": 6322
+		},
+		"turns": 15
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"a valid session is greeted by name": true,
+		"no session or an invalid one gets the link": true,
+		"the login page is greeted too": true,
+		"the product list is in the prerendered page, without a name": true,
+		"the products arrive long before the greeting": true,
+		"visitors never get each other's name": true,
+		"visits do not query the database": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "greeting"
+}

@@ -218,6 +218,25 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
 
 To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, and create its folder under `content/`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
 
+## Evaluate it
+
+`evals/` holds the tasks behind [`/evals`](https://nextcontext.vercel.app/evals). An agent does each task in an empty directory, with and without the nextcontext lines in its `AGENTS.md`. Both arms have the official docs that ship with Next.js.
+
+- `evals/tasks/<task>/`: a fixed task, with its prompt, starter files, behaviour checks and a reference solution
+- `evals/open/<task>/`: an open task, with a prompt that leaves the choices to the agent
+- `evals/preferences.ts`: the choices that open tasks are scored on, read from the source code
+- `evals/results/`: one JSON file per run, which `/evals` reads at build time
+
+```bash
+bun scripts/eval.ts validate guestbook   # the reference solution passes, the starter fails
+bun scripts/eval.ts run guestbook with 1 # one run
+bun scripts/eval.ts all tasks 3          # every fixed task, both arms, three times
+bun scripts/eval.ts all open 3
+bun scripts/eval.ts record guestbook with 1 <app directory> # score a run again, or one that timed out
+```
+
+Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
+
 ## Licence and attribution
 
 All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.

@@ -1,0 +1,32 @@
+{
+	"agent": {
+		"costUsd": 0.2971946999999999,
+		"denied": 4,
+		"durationMs": 117375,
+		"nextcontextPages": [
+			"/llms.txt"
+		],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 393547,
+			"cacheWrite": 38281,
+			"input": 28,
+			"output": 10466
+		},
+		"turns": 20
+	},
+	"arm": "with",
+	"build": true,
+	"checks": {
+		"a signed-out visitor cannot replay the owner's form": true,
+		"another user cannot replay the owner's form": true,
+		"others get nothing about the invoice": true,
+		"others get the not-found page": true,
+		"the owner can pay without JavaScript": true,
+		"the owner sees the invoice": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "invoices"
+}

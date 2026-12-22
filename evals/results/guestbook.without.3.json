@@ -1,0 +1,30 @@
+{
+	"agent": {
+		"costUsd": 0.33305090000000004,
+		"denied": 4,
+		"durationMs": 125822,
+		"nextcontextPages": [],
+		"readBundledDocs": true,
+		"status": "success",
+		"tokens": {
+			"cacheRead": 431189,
+			"cacheWrite": 37252,
+			"input": 32,
+			"output": 14086
+		},
+		"turns": 24
+	},
+	"arm": "without",
+	"build": true,
+	"checks": {
+		"both errors show next to the form without JavaScript": true,
+		"ordinary visits do not query the database": true,
+		"the length limits are enforced on the server": true,
+		"the page is prerendered with its entries": true,
+		"the very next visit shows the new entry, newest first": true,
+		"typed values stay after an error": true
+	},
+	"forbidden": [],
+	"model": "claude-sonnet-5-6",
+	"task": "guestbook"
+}

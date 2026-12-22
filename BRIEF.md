@@ -2,11 +2,13 @@
 
 Where this repository is going. README.md says what nextcontext is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
 
-Status: phases 1 to 5 done, 2026-12-22. Next: phase 6.
+Status: all six phases done, 2026-12-22.
 
 ## Goal
 
-nextcontext is an agent-friendly website: a source AI agents can fetch directly for how to apply Next.js. It should be what an agent reads before it writes Next.js 16 code, and it should measurably reduce the mistakes agents make.
+nextcontext is an agent-friendly website: a source AI agents can fetch directly for how to apply Next.js. It should be what an agent reads before it writes Next.js 16 code, so that agents build the same way from one task to the next.
+
+What it carries is taste, not only correctness. Current agents already write working Next.js 16 code from the bundled official docs. Where several ways work, nextcontext picks one, and success means that agents follow it consistently. It must never make their code less correct.
 
 It serves three kinds of content, all readable by people and fetchable as Markdown by agents:
 
@@ -16,7 +18,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | 9 guides                 |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | task index, packs, skill |
 
-Every direction below serves one of three things: **cover** what agents get wrong, **prove** the content is correct, and **show** that it helps.
+Every direction below serves one of three things: **cover** the decisions agents have to make, **prove** the content is correct, and **show** that agents follow it.
 
 ## Where we are
 
@@ -116,11 +118,13 @@ Status: done, 2026-12-22. A Sonnet agent given only `llms.txt` picked the expect
 
 Done when an agent given only `/llms.txt` can pick the right pages for a task without loading `llms-full.txt`.
 
-### Phase 6. Show that it helps
+### Phase 6. Show what it changes
 
-1. About 10 Next.js 16 tasks that touch the modules agents get wrong most.
-2. Run each with and without nextcontext; score: builds, no forbidden APIs, routes stay static, relevant rules followed.
-3. Publish the method and results on the site; rerun when content changes.
+1. Ten fixed tasks with automated behaviour checks, run with and without nextcontext, three times each. They guard correctness: following nextcontext must not break anything.
+2. Two open tasks that leave the choices to the agent, run the same way and scored on 24 preferences and on how alike the runs are. The focus moved here on 2026-12-22, because both arms passed the fixed tasks: what nextcontext adds is taste, not correctness.
+3. Publish the method and results at `/evals`; rerun when content changes.
+
+Status: done, 2026-12-22, with 72 Sonnet runs. Agents follow the preferences 69% of the time with nextcontext and 29% without. Correctness is a tie. Consistency did not improve: two runs of one task agree on 83% of the choices with nextcontext and 90% without, so the goal above is only half met.
 
 Done when the results page exists and the run is repeatable.
 

@@ -113,7 +113,8 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 						{site.disclaimer} Targets Next.js {site.nextVersion}. Content updated <time dateTime={site.contentUpdated}>{site.contentUpdated}</time>.
 					</p>
 					<p>
-						For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/index.json">index.json</a> · any page as <code>.md</code>
+						For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/index.json">index.json</a> · any page as <code>.md</code> ·{' '}
+						<Link href="/evals">Does it help?</Link>
 					</p>
 				</footer>
 			</body>

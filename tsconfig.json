@@ -37,7 +37,11 @@
 		]
 	},
 	"exclude": [
-		"node_modules"
+		"node_modules",
+		"evals/base",
+		"evals/open",
+		"evals/tasks/*/files",
+		"evals/tasks/*/solution"
 	],
 	"include": [
 		"next-env.d.ts",

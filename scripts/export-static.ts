@@ -87,6 +87,10 @@ async function main(): Promise<void> {
 				'index.html',
 			],
 			[
+				'/evals',
+				'evals.html',
+			],
+			[
 				'/llms.txt',
 				'llms.txt',
 			],
