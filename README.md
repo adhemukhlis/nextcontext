@@ -76,14 +76,19 @@ Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llm
 
 | URL                                             | Content                                                                     | Type               |
 | ----------------------------------------------- | --------------------------------------------------------------------------- | ------------------ |
-| `/llms.txt`                                     | Index: one line per page with a description and a token estimate            | `text/plain`       |
+| `/llms.txt`                                     | Index: pages by task, then one line per page with tokens and a revision     | `text/plain`       |
 | `/llms-full.txt`                                | All pages in one file                                                       | `text/plain`       |
 | `/<module>/llms.txt`                            | One module as a scoped context pack                                         | `text/plain`       |
 | `/<module>/<slug>.md`                           | One page as Markdown                                                        | `text/markdown`    |
 | `/<module>/<slug>` with `Accept: text/markdown` | Same Markdown as the `.md` URL. `/` and `/<module>` return their `llms.txt` | `text/markdown`    |
-| `/index.json`                                   | Machine-readable catalog with URLs and token estimates                      | `application/json` |
+| `/index.json`                                   | Machine-readable catalog: URLs, tasks, revisions and token estimates        | `application/json` |
+| `/.well-known/agent-skills/index.json`          | Skill discovery index; the skill is a `.tar.gz` with every page             | `application/json` |
 
-To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md`: `Before writing Next.js code, read https://<your-domain>/llms.txt and fetch the relevant .md pages.`
+To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md`: `Before writing Next.js code, read https://<your-domain>/llms.txt, find the task under "By task" and fetch the .md pages it lists.`
+
+To install the same pages as a skill, for agents without network access: `bunx skills add https://nextcontext.vercel.app`. An installed skill is a copy; add it again to update. Prefer the `AGENTS.md` line where the network allows it.
+
+A page's `rev` is a hash of its source file. It appears in `llms.txt`, `index.json` and the page's Markdown, so an agent can tell whether a saved copy is outdated. `robots.txt` allows AI crawlers by name.
 
 ## Run locally
 
@@ -161,6 +166,8 @@ Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML respons
 content/<module>/<slug>.md     Markdown + frontmatter, read once at build; `guides/` holds the guides
 src/lib/site.ts                site name, URL, module definitions
 src/lib/legacy-urls.ts         old pillar URLs and their new paths
+src/lib/tasks.ts               tasks and the pages to read for each
+src/lib/skill.ts               the agent skill, packed from content/ at build
 src/lib/content.ts             loader, token estimates, llms.txt builders
 src/lib/markdown.tsx           ~160-line renderer for the trusted Markdown subset
 src/app/                       pages, Route Handlers, metadata routes
@@ -200,7 +207,8 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
    ```
 
 2. Keep the whole file under about 2,300 characters (about 600 tokens). Use only the Markdown subset the renderer supports: `##`/`###` headings, paragraphs, flat lists, tables, fenced code, inline code, `**bold**` and links.
-3. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
+3. Add the page to at least one task in `src/lib/tasks.ts`; `bun run check:content` fails otherwise.
+4. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
 
 To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, and create its folder under `content/`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
 

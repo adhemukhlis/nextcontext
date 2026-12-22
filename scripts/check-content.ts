@@ -4,6 +4,8 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { tasks } from '../src/lib/tasks'
+
 const root = fileURLToPath(new URL('..', import.meta.url))
 const contentDir = join(root, 'content')
 
@@ -323,11 +325,31 @@ for (const path of markdownFiles(contentDir).sort()) {
 	checkFile(path)
 }
 
+// The task index must reach every page, and only pages that exist.
+const tasksFile = join('src', 'lib', 'tasks.ts')
+const taskPages = new Set(tasks.flatMap(({ pages }) => pages))
+const contentPages = new Set(markdownFiles(contentDir).map((path) => relative(contentDir, path).slice(0, -3)))
+for (const page of taskPages) {
+	if (!contentPages.has(page)) {
+		report(tasksFile, 1, `\`${page}\` is not a page`)
+	}
+}
+for (const page of contentPages) {
+	if (!taskPages.has(page)) {
+		report(tasksFile, 1, `\`${page}\` is in no task; add it to one`)
+	}
+}
+for (const { pages, task } of tasks) {
+	if (pages.length > 4) {
+		report(tasksFile, 1, `"${task}" lists ${pages.length} pages; the limit is 4`)
+	}
+}
+
 if (problems.length > 0) {
 	for (const { file, line, message } of problems) {
 		console.error(`${file}:${line}  ${message}`)
 	}
-	console.error(`\n${problems.length} problem(s) in content/`)
+	console.error(`\n${problems.length} problem(s)`)
 	process.exit(1)
 }
 console.info('content: ok')

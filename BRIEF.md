@@ -2,7 +2,7 @@
 
 Where this repository is going. README.md says what nextcontext is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
 
-Status: phases 1 to 4 done, 2026-12-22. Next: phase 5.
+Status: phases 1 to 5 done, 2026-12-22. Next: phase 6.
 
 ## Goal
 
@@ -14,14 +14,14 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
 | **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 49 pages                 |
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | 9 guides                 |
-| **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and module packs |
+| **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | task index, packs, skill |
 
 Every direction below serves one of three things: **cover** what agents get wrong, **prove** the content is correct, and **show** that it helps.
 
 ## Where we are
 
 - 49 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
-- `llms.txt`, per-module packs, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
+- `llms.txt` with a task index and page revisions, per-module packs, an installable skill, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
 - Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
 - Deployed on Vercel at nextcontext.vercel.app; Docker and static snapshot supported
@@ -106,6 +106,8 @@ Status: done, 2026-12-22. Written: the content type, `form-server-action`, `cach
 Done when each guide's code builds in a scratch app with no ƒ routes it did not ask for.
 
 ### Phase 5. Context for agents
+
+Status: done, 2026-12-22. A Sonnet agent given only `llms.txt` picked the expected pages for 12 of 12 requests worded differently from the index, with one or two pages each. The official `skills` CLI installs the package from a local build. Next.js reports better eval results for `AGENTS.md` than for skills, so the `AGENTS.md` line stays the recommended way and the skill is for agents without network access.
 
 1. **By-task index** in `/llms.txt`: "build a form" → `server-actions`, `forms`, `data-access-layer`, so an agent fetches two or three pages.
 2. **Change signals**: a content hash per page in `index.json` and `llms.txt`, next to `updated`.
