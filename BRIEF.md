@@ -2,7 +2,7 @@
 
 Where this repository is going. README.md says what nextcontext is and why; AGENTS.md says how agents work on it. This file says what to work on next and what not to.
 
-Status: phases 1 and 2 done, 2026-12-22. Phase 3 in progress: Foundations, Caching, Data, Mutations and Errors written.
+Status: phases 1 and 2 done, 2026-12-22. Phase 3 in progress: Foundations, Caching, Data, Mutations, Errors, Routing and Navigation written.
 
 ## Goal
 
@@ -12,7 +12,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 
 | Kind          | Answers                    | Shape                                                                                                              | Today                    |
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 31 pages                 |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 39 pages                 |
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | none                     |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | indexes and module packs |
 
@@ -20,7 +20,7 @@ Every direction below serves one of three things: **cover** what agents get wron
 
 ## Where we are
 
-- 31 reference pages across 12 modules, each about 540–600 tokens, with sources and a per-page `updated` date
+- 39 reference pages across 13 modules, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt`, per-module packs, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
 - Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
@@ -76,7 +76,7 @@ Done when every old URL redirects or 404s as decided, every page passes phase 1,
 
 ### Phase 3. Reference pages, module by module
 
-Status: in progress. Foundations, Caching, Data, Mutations and Errors written 2026-12-22 (15 of 33 pages); `dependencies` and `after` stay their own pages.
+Status: in progress. Foundations, Caching, Data, Mutations, Errors, Routing and Navigation written 2026-12-22 (23 of 33 pages); `dependencies` and `after` stay their own pages.
 
 Write the 33 new pages from the syllabus, one pull request per module. Each page: verify against the current docs, write in our own words, apply the constraints, pass phase 1, set `updated`.
 

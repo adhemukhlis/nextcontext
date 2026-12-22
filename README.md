@@ -61,7 +61,7 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 31 pages across 12 modules, ordered as a learning path: Foundations, Routing, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
+- 39 pages across 13 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate
 - Each page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, system fonts, no client code of its own
 

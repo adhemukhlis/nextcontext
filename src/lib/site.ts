@@ -36,8 +36,17 @@ export const modules: readonly Module[] = [
 			'Unknown URLs return a real 404 through rewrites in next.config.ts',
 		],
 		slug: 'routing',
-		summary: 'File conventions: which file does what in a route segment.',
+		summary: 'File conventions, dynamic and parallel routes, and internationalization.',
 		title: 'Routing',
+	},
+	{
+		appliedHere: [
+			'Plain next/link navigation, no client-side router code',
+			'Moved URLs answer with a 308 from redirects in next.config.ts',
+		],
+		slug: 'navigation',
+		summary: 'Links and prefetching, instant navigation, hooks, redirects and view transitions.',
+		title: 'Navigation',
 	},
 	{
 		appliedHere: [
