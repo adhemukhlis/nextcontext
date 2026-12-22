@@ -47,7 +47,7 @@ Every page follows these. They are what makes the one way concrete.
 **Runtime and platform**
 
 - Bun everywhere: package manager, script runner, test runner (`bun test`) and production runtime. The Next.js docs require Node.js 20.9+ and list Bun as a verified adapter, so pages say to test the production build on Bun.
-- Bun's built-ins where they fit: `Bun.password` with Argon2id for passwords and `Bun.randomUUIDv7()` for record IDs.
+- Bun's built-ins where they fit: `Bun.password` with Argon2id for passwords, `Bun.randomUUIDv7()` for record IDs, and `Bun.sql`, `bun:sqlite` and `Bun.Image` instead of `pg`, `better-sqlite3` and `sharp`.
 - AES-GCM from Web Crypto for stored values that must be read back; SHA-256 for tokens that are only looked up.
 - The Node.js runtime only, never Edge.
 - Cache Components is always on (`cacheComponents: true`).
