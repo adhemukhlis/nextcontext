@@ -237,6 +237,6 @@ bun scripts/eval.ts record guestbook with 1 <app directory> # score a run again,
 
 Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
 
-## Licence and attribution
+## License and attribution
 
 All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.

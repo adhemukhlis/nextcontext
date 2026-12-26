@@ -17,6 +17,7 @@ function skillMarkdown(): string {
 	return `---
 name: ${skill.name}
 description: "${skill.description}"
+license: MIT
 metadata:
   version: "${site.contentUpdated}"
   source: ${absoluteUrl('/')}
