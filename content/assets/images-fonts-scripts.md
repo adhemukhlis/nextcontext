@@ -2,7 +2,7 @@
 
 title: Images, Fonts and Scripts
 description: Size images with next/image, self-host fonts with next/font, and defer third parties with next/script
-order: 2
+order: 3
 updated: 2026-12-22
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: Web Vitals and Analytics
 description: Collect Core Web Vitals and page views from real visitors with built-in hooks and your own endpoint
-order: 3
+order: 4
 updated: 2026-12-22
 ---
 

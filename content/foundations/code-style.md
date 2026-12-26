@@ -1,8 +1,8 @@
 ---
 title: Code Style
-description: How every file writes functions, types, names, imports, IDs and dates, and the Biome rules that enforce it
+description: How every file is formatted and writes functions, types, names, imports, IDs and dates, and the Biome setup that enforces it
 order: 3
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Where several spellings work, use this one, and let Biome enforce it.
@@ -12,6 +12,8 @@ Where several spellings work, use this one, and let Biome enforce it.
 - Declare functions with `function`, so they stand out from variables.
 - Use an arrow only where needed: a callback, a variable with a function type, or a lexical `this`.
 - Name files and folders in lower-kebab-case.
+- Format with tabs, single quotes and no semicolons.
+- Order imports: Node.js and packages, then `@/` and relative paths, then types, with a blank line between groups.
 - When you agree on a convention, turn on its Biome rule.
 
 ## Do / Don't
@@ -48,8 +50,27 @@ Merge into `linter.rules` in `biome.json`:
 }
 ```
 
+Merge into the top level of `biome.json`, then run `bunx biome check --write`:
+
+```json
+{
+	"formatter": { "indentStyle": "tab" },
+	"javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+	"assist": { "actions": { "source": { "organizeImports": { "level": "on", "options": { "groups": [
+		{ "type": false, "source": [":NODE:", ":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:"] },
+		":BLANK_LINE:",
+		{ "type": false, "source": [":ALIAS:", ":PATH:"] },
+		":BLANK_LINE:",
+		{ "type": true }
+	] } } } } }
+}
+```
+
 ## Gotchas
 
+- Snippets on this site keep imports in one block to stay short; Biome regroups them.
+- Sorting moves CSS Module imports, and CSS order follows import order. Do not let two modules depend on it.
+- A bare import such as `import './global.css'` stays in place, and Biome sorts the imports above and below it separately.
 - The scaffold installs an older Biome. First run `bun add -dE @biomejs/biome@latest && bunx biome migrate --write` and add `"!public"` to `files.includes`; newer releases lint SVG.
 - `nursery` rules may change between releases.
 - Biome checks file names, not folder names.
@@ -59,5 +80,6 @@ Merge into `linter.rules` in `biome.json`:
 
 - [Installation](https://nextjs.org/docs/app/getting-started/installation)
 - [Biome function style](https://biomejs.dev/linter/rules/use-consistent-function-style/)
+- [Biome import order](https://biomejs.dev/assist/actions/organize-imports/)
 - [Biome file names](https://biomejs.dev/linter/rules/use-filenaming-convention/)
 - [Bun.randomUUIDv7](https://bun.com/docs/runtime/utils)

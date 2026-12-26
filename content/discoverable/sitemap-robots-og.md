@@ -1,9 +1,9 @@
 ---
 
 title: Sitemap, Robots and OG Images
-description: File-based metadata routes (sitemap.ts, robots.ts, opengraph-image.tsx, icon, generateSitemaps)
+description: File-based metadata routes (sitemap.ts, robots.ts, manifest.ts, opengraph-image.tsx, icon, generateSitemaps)
 order: 2
-updated: 2026-12-21
+updated: 2026-12-26
 ---
 
 Decides which metadata files to generate in code and how to keep them prerendered.
@@ -12,6 +12,7 @@ Decides which metadata files to generate in code and how to keep them prerendere
 
 - Put `robots.ts` and `favicon.ico` in the root of `app/`; `icon` and `opengraph-image` work in any segment.
 - Return `MetadataRoute.Sitemap` from `app/sitemap.ts` and `MetadataRoute.Robots` from `app/robots.ts`.
+- Add `app/manifest.ts`, returning `MetadataRoute.Manifest`, to set the name, icons and colors of the installed app.
 - Mark a sitemap that uses `new Date()` or fetched data with **'use cache'** and `cacheLife`, or it renders per request.
 - Generate OG images with `ImageResponse` from `next/og` and export `alt`, `size`, and `contentType`.
 - Split sitemaps beyond 50,000 URLs with `generateSitemaps`; each `id` is served at `/<segment>/sitemap/<id>.xml`.
@@ -55,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 - [sitemap.xml](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap)
 - [robots.txt](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots)
+- [manifest.json](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/manifest)
 - [opengraph-image](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image)
 - [App icons](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons)
 - [ImageResponse](https://nextjs.org/docs/app/api-reference/functions/image-response)

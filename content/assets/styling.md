@@ -2,14 +2,14 @@
 title: Styling
 description: Style with global CSS for tokens and base rules and CSS Modules for components, with no CSS framework
 order: 1
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Plain CSS covers it: custom properties for the design, CSS Modules for scope.
 
 ## Rules
 
-- Import one `global.css` in the root layout, for tokens, resets and element styles only. A class selector does not belong there.
+- Import one `global.css` in the root layout, for tokens, the [reset](/assets/css-reset) and element styles only. A class selector does not belong there.
 - Style each component in a `<name>.module.css` file beside it, also in a small app.
 - Declare colors, spacing and type as custom properties on `:root`; redefine them for dark mode.
 - Put global rules in `@layer base`, so any module rule wins regardless of load order.
