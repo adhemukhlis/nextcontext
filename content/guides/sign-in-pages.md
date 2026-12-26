@@ -2,7 +2,7 @@
 title: Sign-In Pages
 description: Build sign-up, sign-in, sign-out and a protected account page on top of the session and password layer
 order: 4
-updated: 2026-12-22
+updated: 2026-12-26
 builds-on: sessions-passwords
 ---
 
@@ -78,7 +78,7 @@ export function AuthForm({ action, label, isNew }: Props) {
 			<input name="email" type="email" aria-label="Email" autoComplete="username" required defaultValue={state.email} />
 			<input name="password" type="password" aria-label="Password" autoComplete={isNew ? 'new-password' : 'current-password'} required />
 			<p role="alert">{state.error}</p>
-			<button disabled={pending}>{label}</button>
+			<button type="submit" disabled={pending}>{label}</button>
 		</form>
 	)
 }
@@ -138,7 +138,7 @@ export default function Page() {
 			<Suspense fallback={<p>Loading…</p>}>
 				<Account />
 			</Suspense>
-			<form action={signOut}><button>Sign out</button></form>
+			<form action={signOut}><button type="submit">Sign out</button></form>
 		</main>
 	)
 }

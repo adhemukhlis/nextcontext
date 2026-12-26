@@ -57,7 +57,7 @@ export function SignupForm() {
 		<form action={action}>
 			<input name="email" type="email" aria-label="Email" aria-describedby="error" defaultValue={state.email} />
 			<p id="error" aria-live="polite">{state.error}</p>
-			<button disabled={pending}>Sign up</button>
+			<button type="submit" disabled={pending}>Sign up</button>
 		</form>
 	)
 }

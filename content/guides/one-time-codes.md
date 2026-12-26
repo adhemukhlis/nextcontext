@@ -2,7 +2,7 @@
 title: One-Time Codes (TOTP)
 description: Add a second factor that works with any authenticator app, with replay protection and recovery codes
 order: 6
-updated: 2026-12-22
+updated: 2026-12-26
 builds-on: sign-in-pages
 ---
 
@@ -40,7 +40,7 @@ export function createSecret() {
 }
 
 function codeAt(secret: string, step: number) {
-	const bits = [...secret].map((char) => base32.indexOf(char).toString(2).padStart(5, '0')).join('')
+	const bits = Array.from(secret, (char) => base32.indexOf(char).toString(2).padStart(5, '0')).join('')
 	const key = Buffer.from((bits.match(/.{8}/g) ?? []).map((byte) => Number.parseInt(byte, 2)))
 	const counter = Buffer.alloc(8)
 	counter.writeBigUInt64BE(BigInt(step))
@@ -152,7 +152,7 @@ function Code() {
 
 export function CodeForm() {
 	const [{ error }, action, pending] = useActionState(enterCode, {})
-	return <form action={action}><Code /><p role="alert">{error}</p><button disabled={pending}>Continue</button></form>
+	return <form action={action}><Code /><p role="alert">{error}</p><button type="submit" disabled={pending}>Continue</button></form>
 }
 
 export function SetUpForm() {
@@ -160,15 +160,15 @@ export function SetUpForm() {
 	if (recovery) return <><p>Save these recovery codes:</p><pre>{recovery.join('\n')}</pre></>
 	return (
 		<form action={action}>
-			{secret && (
+			{secret ? (
 				<>
 					<p>Add this key to your app: <code>{secret}</code></p>
 					<a href={`otpauth://totp/Example?secret=${secret}`}>Open in an app</a>
 					<Code />
 				</>
-			)}
+			) : null}
 			<p role="alert">{error}</p>
-			<button disabled={pending}>{secret ? 'Turn on' : 'Set up'}</button>
+			<button type="submit" disabled={pending}>{secret ? 'Turn on' : 'Set up'}</button>
 		</form>
 	)
 }

@@ -15,6 +15,7 @@ Where several spellings work, use this one, and let Biome enforce it.
 - Format with tabs, single quotes and no semicolons.
 - Order imports: Node.js and packages, then `@/` and relative paths, then types, with a blank line between groups.
 - When you agree on a convention, turn on its Biome rule.
+- Also turn on the rules that catch lost promises, missed `switch` cases and errors that are never thrown.
 
 ## Do / Don't
 
@@ -27,6 +28,8 @@ Where several spellings work, use this one, and let Biome enforce it.
 | `node:crypto` | `crypto` |
 | `Bun.randomUUIDv7()`, sortable by time | `crypto.randomUUID()` |
 | `Intl.DateTimeFormat` | `toLocaleDateString()` |
+| `count ?? 10` | `count \|\| 10`, which also replaces `0` |
+| `margin-block-start` | `margin-top` |
 
 ## Snippet
 
@@ -39,9 +42,19 @@ Merge into `linter.rules` in `biome.json`:
 		"noJsRestrictedProperties": { "level": "error", "options": { "entries": [
 			{ "object": "crypto", "property": "randomUUID" },
 			{ "property": "toLocaleDateString" }
-		] } }
+		] } },
+		"noFloatingPromises": "error",
+		"noMisusedPromises": "error",
+		"useAwaitThenable": "error",
+		"useExhaustiveSwitchCases": "error",
+		"noMissingThrow": "error",
+		"noInvalidFetchOptions": "error",
+		"useNullishCoalescing": "error",
+		"useLogicalProperties": "error"
 	},
+	"suspicious": { "noShadow": "error" },
 	"style": {
+		"noNestedTernary": "error",
 		"useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } },
 		"useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } },
 		"noRestrictedImports": { "level": "error", "options": { "patterns": [{ "group": ["../**"] }] } },
@@ -73,6 +86,7 @@ Merge into the top level of `biome.json`, then run `bunx biome check --write`:
 - A bare import such as `import './global.css'` stays in place, and Biome sorts the imports above and below it separately.
 - The scaffold installs an older Biome. First run `bun add -dE @biomejs/biome@latest && bunx biome migrate --write` and add `"!public"` to `files.includes`; newer releases lint SVG.
 - `nursery` rules may change between releases.
+- The scaffold's CSS breaks `useLogicalProperties`; run `bunx biome lint --write --unsafe --only=nursery/useLogicalProperties`.
 - Biome checks file names, not folder names.
 - Extending a global type such as `Window` needs `interface`; add a `biome-ignore` there.
 

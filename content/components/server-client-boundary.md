@@ -3,20 +3,20 @@
 title: Server/Client Boundary
 description: Keep components on the server by default and add 'use client' only at the interactive leaves
 order: 1
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Pages and layouts are Server Components. This page decides where `'use client'` goes and what crosses it.
 
 ## Rules
 
-- Keep Server Components unless you need state, effects, event handlers, or browser APIs.
+- Keep Server Components unless you need state, effects, event handlers or browser APIs.
 - Put **'use client'** on the smallest interactive file; everything it imports joins the client bundle.
 - Nest server UI in client UI via `children` or JSX props, never by importing it.
-- Pass only serializable props with just the fields needed; Server Functions are the only functions allowed.
+- Pass only serializable props with the fields needed; Server Functions are the only functions allowed.
 - Add `import 'server-only'` to modules holding secrets or DB access; use `client-only` for `window` code.
 - Wrap context providers in a client file and render them as deep as possible, around `{children}` only.
-- Only `NEXT_PUBLIC_` env vars reach the browser; keep every other secret in server modules.
+- Only `NEXT_PUBLIC_` env vars reach the browser; keep other secrets in server modules.
 
 ## Do / Don't
 
@@ -39,7 +39,7 @@ export function Modal({ children }: { children: ReactNode }) {
 	if (!open) return null
 	return (
 		<div role="dialog">
-			<button onClick={() => setOpen(false)}>Close</button>
+			<button type="button" onClick={() => setOpen(false)}>Close</button>
 			{children}
 		</div>
 	)
