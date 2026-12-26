@@ -239,8 +239,9 @@ export const tasks: readonly Task[] = [
 	{
 		pages: [
 			'assets/styling',
+			'assets/css-reset',
 		],
-		task: 'Style components',
+		task: 'Style components or set up the global CSS',
 	},
 	{
 		pages: [

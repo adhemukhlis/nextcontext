@@ -63,8 +63,8 @@ Every page follows these. They are what makes the one way concrete.
 
 nextcontext does not replace the official docs. Each page cites the nextjs.org pages it is based on, for anyone who needs the full picture.
 
-- 50 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
-- Each reference page is about 540–600 tokens (characters ÷ 4) and cites its official nextjs.org sources
+- 51 reference pages across 14 modules, ordered as a learning path: Foundations, Routing, Navigation, Server and Client Components, Data Fetching, Caching, Mutations, Errors, Security, Server Endpoints, Discoverable, Assets and UI, Build, Deploy and Operate, Quality and Agents
+- Most reference pages are about 540–600 tokens (characters ÷ 4), the longest about 850, and each cites its official nextjs.org sources
 - 9 guides under `/guides`, up to about 1,750 tokens each: complete code for one feature, with links to the reference pages it applies
 - Runtime dependencies: `next`, `react`, `react-dom`. Plain CSS, DM Mono for text and Cascadia Code for code through `next/font`, no client code of its own
 
@@ -235,8 +235,8 @@ bun scripts/eval.ts all open 3
 bun scripts/eval.ts record guestbook with 1 <app directory> # score a run again, or one that timed out
 ```
 
-Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
+Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace, or set `EVAL_ROUND=round-2` to keep the new results in a folder of their own. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
 
-## Licence and attribution
+## License and attribution
 
-All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.
+Code and content are under the [MIT License](LICENSE); the fonts in `src/fonts/` keep their own [OFL](src/fonts/OFL.txt). All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.

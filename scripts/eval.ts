@@ -28,6 +28,8 @@ const root = fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '')
 /** Agents and builds that run at the same time. */
 const concurrency = 4
 const workRoot = process.env.EVAL_DIR ?? join(tmpdir(), 'app-evals')
+/** A later round goes to its own folder, such as `round-2`, so that the earlier results stay published. */
+const resultsDir = join(root, 'evals', 'results', process.env.EVAL_ROUND ?? '')
 
 /** The lines the coding-agents page recommends. */
 const nextcontextLines = `
@@ -581,7 +583,6 @@ async function record(task: string, arm: string, number: string, dir: string, ti
 		task,
 		...(await score(task, dir)),
 	}
-	const resultsDir = join(root, 'evals', 'results')
 	mkdirSync(resultsDir, {
 		recursive: true,
 	})
@@ -609,7 +610,7 @@ async function runAll(kind: string, repeats: number): Promise<void> {
 			),
 	)
 		.flat()
-		.filter((args) => !existsSync(join(root, 'evals', 'results', `${args.join('.')}.json`)))
+		.filter((args) => !existsSync(join(resultsDir, `${args.join('.')}.json`)))
 	mkdirSync(join(workRoot, 'logs'), {
 		recursive: true,
 	})

@@ -8,6 +8,11 @@ const root = fileURLToPath(new URL('..', import.meta.url))
 const contentDir = join(root, 'content')
 const concurrency = 4
 const timeoutMs = 15_000
+/** Waits before each new attempt. A busy host or a dropped connection is not a dead link. */
+const retryDelaysMs = [
+	2_000,
+	8_000,
+]
 
 function markdownFiles(dir: string): string[] {
 	return readdirSync(dir).flatMap((name) => {
@@ -32,7 +37,7 @@ for (const path of markdownFiles(contentDir)) {
 	}
 }
 
-async function status(url: string): Promise<number> {
+async function attempt(url: string): Promise<number> {
 	async function request(method: 'HEAD' | 'GET'): Promise<number> {
 		const response = await fetch(url, {
 			headers: {
@@ -51,6 +56,18 @@ async function status(url: string): Promise<number> {
 	} catch {
 		return 0
 	}
+}
+
+async function status(url: string): Promise<number> {
+	let code = await attempt(url)
+	for (const delay of retryDelaysMs) {
+		if (code !== 0 && code !== 429 && code < 500) {
+			break
+		}
+		await new Promise((done) => setTimeout(done, delay))
+		code = await attempt(url)
+	}
+	return code
 }
 
 const urls = [

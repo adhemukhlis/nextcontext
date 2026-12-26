@@ -2,6 +2,7 @@
 	"name": "nextcontext",
 	"version": "0.1.0",
 	"private": true,
+	"license": "MIT",
 	"scripts": {
 		"build": "bun --bun next build",
 		"check": "bun run check:content && bun run check:snippets",

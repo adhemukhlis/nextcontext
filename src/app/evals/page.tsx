@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/json-ld'
-import { type Arm, type Share, type Summary, evalModels, evalTasks, evalTotals, openTasks, openTotals, preferenceResults } from '@/lib/evals'
+import { type Arm, type OpenArm, type Share, type Summary, evalModels, evalTasks, evalTotals, openTasks, openTotals, preferenceResults } from '@/lib/evals'
 import { absoluteUrl, site } from '@/lib/site'
 
 import type { Metadata, Route } from 'next'
@@ -9,8 +9,18 @@ import type { ReactNode } from 'react'
 
 const title = 'Does it help?'
 const description = `What changes when a coding agent reads ${site.name} before it writes Next.js ${site.nextVersion} code, measured with and without it.`
+const columns: Record<OpenArm, string> = {
+	clarified: 'With, clarified',
+	with: 'With',
+	without: 'Without',
+}
 const arms: readonly Arm[] = [
 	'with',
+	'without',
+]
+const openArms: readonly OpenArm[] = [
+	'with',
+	'clarified',
 	'without',
 ]
 
@@ -87,15 +97,16 @@ function share({ of, yes }: Share): string {
 	return of === 0 ? '–' : `${yes} of ${of}`
 }
 
-function ResultTable<T>({ head, rows, totals }: { head: string; rows: Row<T>[]; totals: Record<Arm, T> }): ReactNode {
+function ResultTable<T, A extends OpenArm>({ arms, head, rows, totals }: { arms: readonly A[]; head: string; rows: Row<T>[]; totals: Record<A, T> }): ReactNode {
 	return (
 		<div className="table-wrap">
 			<table>
 				<thead>
 					<tr>
 						<th>{head}</th>
-						<th>With</th>
-						<th>Without</th>
+						{arms.map((arm) => (
+							<th key={arm}>{columns[arm]}</th>
+						))}
 					</tr>
 				</thead>
 				<tbody>
@@ -129,7 +140,7 @@ export default function EvalsPage(): ReactNode {
 			<h1>{title}</h1>
 			<p className="lead">{description}</p>
 			<p className="meta">
-				{evalModels.join(', ')} · {evalTotals.with.runs + evalTotals.without.runs + openTotals.with.runs + openTotals.without.runs} runs · 2026-12-22
+				{evalModels.join(', ')} · {evalTotals.with.runs + evalTotals.without.runs + openTotals.with.runs + openTotals.clarified.runs + openTotals.without.runs} runs · 2026-12-26
 			</p>
 			<h2 id="findings">Findings</h2>
 			<ul>
@@ -143,8 +154,16 @@ export default function EvalsPage(): ReactNode {
 					<strong>Their code did not become more correct.</strong> On tasks with one right behaviour, both arms pass almost everything.
 				</li>
 				<li>
-					<strong>One result went against us</strong>: every recipe app built with {site.name} turned on an experimental option, <code>isrFlushToDisk</code>, which our pages do not
-					mention and our rules forbid. They cached their in-memory data, as we advise, and used the option to keep it off the disk. The apps built without it cached nothing.
+					<strong>Clarifying our pages changed little</strong>: agents then followed {openTotals.clarified.followed}% of the preferences. More apps sent security headers, used CSS
+					Modules and turned on <code>typedRoutes</code>; fewer marked data modules with <code>server-only</code> or read <code>process.env</code> in one module.
+				</li>
+				<li>
+					<strong>The second round found a gap in our pages.</strong> They did not say how to pass a record's ID to a form. <Link href="/mutations/forms">Forms</Link> now does.
+				</li>
+				<li>
+					<strong>One result went against us</strong>: in the first round, every recipe app built with {site.name} turned on an experimental option, <code>isrFlushToDisk</code>, which
+					our pages do not mention and our rules forbid. They cached their in-memory data, as we advise, and used the option to keep it off the disk. The apps built without it cached
+					nothing. In the second round, two of three did it again.
 				</li>
 			</ul>
 			<p>A preference is taste, not correctness: Next.js allows several ways, and we picked one. Following it does not make an app better.</p>
@@ -154,10 +173,14 @@ export default function EvalsPage(): ReactNode {
 				{openTasks.length} prompts describe a site ({openTasks.join(', ')}) and leave the technical choices to the agent. We read those choices from the source code.
 			</p>
 			<ResultTable
+				arms={openArms}
 				head="Open tasks"
 				rows={openRows}
 				totals={openTotals}
 			/>
+			<p>
+				“With, clarified” is a second round on 2026-12-26, after we rewrote pages that agents had skipped. We did not repeat the other arm, because its agents never read this site.
+			</p>
 			<h3 id="preferences">Each preference</h3>
 			<p>Apps that made our choice, out of the apps where it applies.</p>
 			<div className="table-wrap">
@@ -165,8 +188,9 @@ export default function EvalsPage(): ReactNode {
 					<thead>
 						<tr>
 							<th>Preference</th>
-							<th>With</th>
-							<th>Without</th>
+							{openArms.map((arm) => (
+								<th key={arm}>{columns[arm]}</th>
+							))}
 						</tr>
 					</thead>
 					<tbody>
@@ -175,7 +199,7 @@ export default function EvalsPage(): ReactNode {
 								<td>
 									<Link href={`/${preference.page}` as Route}>{preference.name}</Link>
 								</td>
-								{arms.map((arm) => (
+								{openArms.map((arm) => (
 									<td key={arm}>{share(preference[arm])}</td>
 								))}
 							</tr>
@@ -187,6 +211,7 @@ export default function EvalsPage(): ReactNode {
 			<h2 id="fixed-tasks">Fixed tasks</h2>
 			<p>{evalTasks.length} tasks ask for one behaviour, such as a webhook or a language switch. Automated checks send requests to the production build.</p>
 			<ResultTable
+				arms={arms}
 				head="Fixed tasks"
 				rows={fixedRows}
 				totals={evalTotals}
@@ -214,7 +239,9 @@ export default function EvalsPage(): ReactNode {
 			<ul>
 				<li>One model, and {openTotals.with.runs} open apps per arm: read the percentages as a direction.</li>
 				<li>We wrote the preferences, the tasks and the checks.</li>
-				<li>The runs read the site as it was that day. We have since clarified pages that agents skipped, and have not measured the effect.</li>
+				<li>Each round read the site as it was that day. The second round is six runs, so a difference of one or two apps means little.</li>
+				<li>In the second round, some agents also lost time to a test server that stopped responding. We will describe the cause here later.</li>
+				<li>One app of the second round does not build: the agent ran out of time and left a test script that fails the type check.</li>
 				<li>Four agents ran at once, and some waited for a test server that the sandbox kept them from stopping. Do not read much into the times or the runs that hit the limit.</li>
 				<li>Checks read source code, not intent. Both open tasks have one shared password in an environment variable, so no app had a stored password to hash.</li>
 			</ul>
@@ -236,7 +263,7 @@ export default function EvalsPage(): ReactNode {
 				own account.
 			</p>
 			<pre>
-				<code>{'bun scripts/eval.ts all tasks 3\nbun scripts/eval.ts all open 3'}</code>
+				<code>{'bun scripts/eval.ts all tasks 3\nbun scripts/eval.ts all open 3\nEVAL_ROUND=round-2 bun scripts/eval.ts run events with 1'}</code>
 			</pre>
 		</article>
 	)

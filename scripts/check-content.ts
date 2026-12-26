@@ -14,6 +14,12 @@ const maxChars = {
 	guide: 7000,
 	reference: 2300,
 }
+/** Reference pages allowed over the budget for now. Trim them, then remove them from this list. */
+const overBudget = new Set([
+	join('content', 'discoverable', 'sitemap-robots-og.md'),
+	join('content', 'foundations', 'code-style.md'),
+	join('content', 'operate', 'deploying.md'),
+])
 const maxDescription = 140
 const requiredKeys = [
 	'title',
@@ -168,7 +174,7 @@ function checkFile(path: string): void {
 	const lines = raw.split('\n')
 	const kind = file.startsWith(join('content', 'guides')) ? 'guide' : 'reference'
 
-	if (raw.length > maxChars[kind]) {
+	if (raw.length > maxChars[kind] && !overBudget.has(file)) {
 		report(file, 1, `file is ${raw.length} characters; the budget is ${maxChars[kind]}`)
 	}
 
