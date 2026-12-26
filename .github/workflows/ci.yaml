@@ -44,6 +44,9 @@ jobs:
    - name: Lint (Biome)
      run: bunx biome ci .
 
+   - name: Biome rules are complete
+     run: bun run check:rules
+
    - name: Content lint
      run: bun run check:content
 

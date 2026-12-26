@@ -14,7 +14,7 @@ const columns: Record<OpenArm, string> = {
 	with: 'With',
 	without: 'Without',
 }
-const arms: readonly Arm[] = [
+const fixedArms: readonly Arm[] = [
 	'with',
 	'without',
 ]
@@ -211,7 +211,7 @@ export default function EvalsPage(): ReactNode {
 			<h2 id="fixed-tasks">Fixed tasks</h2>
 			<p>{evalTasks.length} tasks ask for one behaviour, such as a webhook or a language switch. Automated checks send requests to the production build.</p>
 			<ResultTable
-				arms={arms}
+				arms={fixedArms}
 				head="Fixed tasks"
 				rows={fixedRows}
 				totals={evalTotals}

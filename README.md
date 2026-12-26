@@ -105,7 +105,7 @@ Checks (CI runs the same ones on pushes and pull requests to `main`):
 
 ```bash
 bunx biome ci .      # lint and format (Biome)
-bun run check        # content lint + snippet typecheck
+bun run check        # Biome rule list + content lint + snippet typecheck and lint
 bun run typecheck    # route types + TypeScript 7
 bun run build
 ```

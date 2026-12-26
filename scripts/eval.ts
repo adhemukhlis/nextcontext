@@ -145,13 +145,14 @@ function sourceFiles(dir: string): string[] {
 		if (name === 'node_modules' || name === '.next') {
 			return []
 		}
-		return statSync(path).isDirectory()
-			? sourceFiles(path)
-			: /\.(ts|tsx|js|jsx|mjs)$/.test(name)
-				? [
-						path,
-					]
-				: []
+		if (statSync(path).isDirectory()) {
+			return sourceFiles(path)
+		}
+		return /\.(ts|tsx|js|jsx|mjs)$/.test(name)
+			? [
+					path,
+				]
+			: []
 	})
 }
 
@@ -248,6 +249,7 @@ function createContext(dir: string, origin: string, logFile: string, found: stri
 			for (const [name, value] of Object.entries(fields)) {
 				data.set(name, value)
 			}
+			// biome-ignore lint/nursery/useNullishCoalescing: an empty action submits to the current path.
 			const response = await fetch(new URL(attribute(form.slice(0, form.indexOf('>') + 1), 'action') || path, origin), {
 				...as,
 				body: data,
@@ -647,28 +649,28 @@ async function runAll(kind: string, repeats: number): Promise<void> {
 	)
 }
 
-const [command, task, target, number = '1', appDir] = process.argv.slice(2)
+const [command, taskName, target, runNumber = '1', appDir] = process.argv.slice(2)
 if (
-	!task ||
+	!taskName ||
 	(command === 'all'
 		? ![
 				'tasks',
 				'open',
-			].includes(task)
-		: !existsSync(taskDir(task)))
+			].includes(taskName)
+		: !existsSync(taskDir(taskName)))
 ) {
-	throw new Error(`Unknown task: ${task}`)
+	throw new Error(`Unknown task: ${taskName}`)
 }
 if (command === 'all') {
-	await runAll(task, Number(target ?? 3))
+	await runAll(taskName, Number(target ?? 3))
 } else if (command === 'run' && (target === 'with' || target === 'without')) {
-	await run(task, target, number)
+	await run(taskName, target, runNumber)
 } else if (command === 'record' && (target === 'with' || target === 'without') && appDir) {
-	await record(task, target, number, appDir, true)
+	await record(taskName, target, runNumber, appDir, true)
 } else if (command === 'validate') {
-	await validate(task)
+	await validate(taskName)
 } else if (command === 'score' && target) {
-	console.info(JSON.stringify(await score(task, target), null, 2))
+	console.info(JSON.stringify(await score(taskName, target), null, 2))
 } else {
 	throw new Error(
 		'Usage: bun scripts/eval.ts all <tasks|open> [repeats] | run <task> <with|without> <number> | record <task> <with|without> <number> <app directory> | score <task> <app directory> | validate <task>',

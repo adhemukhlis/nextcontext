@@ -98,7 +98,7 @@ export function GuestbookForm() {
 			<textarea id="text" name="text" required maxLength={500} defaultValue={values.text} aria-invalid={!!errors.text} aria-describedby="text-error" />
 			<p id="text-error" aria-live="polite">{errors.text}</p>
 
-			<button disabled={pending}>{pending ? 'Sending…' : 'Send'}</button>
+			<button type="submit" disabled={pending}>{pending ? 'Sending…' : 'Send'}</button>
 			<p role="status">{sent && !pending ? 'Message sent' : ''}</p>
 		</form>
 	)

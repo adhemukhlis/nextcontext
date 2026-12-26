@@ -5,7 +5,7 @@
 	--border: #e2e2e2;
 	--surface: #ffffff;
 	--code-bg: #f0f0f0;
-	--accent: #0a58ca;
+	--accent: #154fc3;
 	--measure: 46rem;
 	color-scheme: light dark;
 }
@@ -18,7 +18,7 @@
 		--border: #2c2c2c;
 		--surface: #191919;
 		--code-bg: #1f1f1f;
-		--accent: #6ea8fe;
+		--accent: #84aefa;
 	}
 }
 
@@ -67,17 +67,20 @@ strong {
 }
 
 h1 {
-	margin: 0.5rem 0;
+	margin-block: 0.5rem;
+	margin-inline: 0;
 	font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 h2 {
-	margin: 2rem 0 0.75rem;
+	margin-block: 2rem 0.75rem;
+	margin-inline: 0;
 	font-size: 1.35rem;
 }
 
 h3 {
-	margin: 1.5rem 0 0.5rem;
+	margin-block: 1.5rem 0.5rem;
+	margin-inline: 0;
 	font-size: 1.1rem;
 }
 
@@ -88,7 +91,8 @@ pre {
 }
 
 code {
-	padding: 0.1em 0.3em;
+	padding-block: 0.1em;
+	padding-inline: 0.3em;
 	background: var(--code-bg);
 	border-radius: 4px;
 }
@@ -110,33 +114,36 @@ pre code {
 
 ul,
 ol {
-	padding-left: 1.25rem;
+	padding-inline-start: 1.25rem;
 }
 
 li + li {
-	margin-top: 0.25rem;
+	margin-block-start: 0.25rem;
 }
 
 .skip {
 	position: absolute;
-	left: -999px;
+	inset-inline-start: -999px;
 }
 
 .skip:focus {
-	top: 0.5rem;
-	left: 0.5rem;
+	inset-block-start: 0.5rem;
+	inset-inline-start: 0.5rem;
 	z-index: 1;
-	padding: 0.5rem 0.75rem;
+	padding-block: 0.5rem;
+	padding-inline: 0.75rem;
 	background: var(--surface);
 }
 
 .site-header,
 .site-footer,
 main {
-	width: 100%;
-	max-width: 64rem;
-	padding: 0 1.25rem;
-	margin: 0 auto;
+	inline-size: 100%;
+	max-inline-size: 64rem;
+	padding-block: 0;
+	padding-inline: 1.25rem;
+	margin-block: 0;
+	margin-inline: auto;
 }
 
 .site-header {
@@ -145,9 +152,8 @@ main {
 	gap: 0.5rem 1.5rem;
 	align-items: baseline;
 	justify-content: space-between;
-	padding-top: 1rem;
-	padding-bottom: 1rem;
-	border-bottom: 1px solid var(--border);
+	padding-block: 1rem;
+	border-block-end: 1px solid var(--border);
 }
 
 .site-header nav {
@@ -163,19 +169,19 @@ main {
 	text-decoration: none;
 }
 
-.site-header nav a:hover {
-	text-decoration: underline;
-}
-
 .site-header nav a {
 	position: relative;
+}
+
+.site-header nav a:hover {
+	text-decoration: underline;
 }
 
 /* Sits in the gap, so it is neither underlined nor clickable. The empty text hides it from screen readers. */
 .site-header nav a:not(:last-child)::after {
 	position: absolute;
-	left: 100%;
-	width: 1.25rem;
+	inset-inline-start: 100%;
+	inline-size: 1.25rem;
 	color: var(--muted);
 	text-align: center;
 	pointer-events: none;
@@ -188,29 +194,29 @@ main {
 }
 
 main {
-	padding-top: 1.5rem;
-	padding-bottom: 3rem;
+	padding-block: 1.5rem 3rem;
 }
 
 .site-footer {
-	padding-top: 1rem;
-	padding-bottom: 2rem;
+	padding-block: 1rem 2rem;
 	font-size: 0.85rem;
 	color: var(--muted);
-	border-top: 1px solid var(--border);
+	border-block-start: 1px solid var(--border);
 }
 
 .site-footer p {
-	margin: 0.25rem 0;
+	margin-block: 0.25rem;
+	margin-inline: 0;
 }
 
 .hero {
-	max-width: var(--measure);
-	margin-bottom: 2rem;
+	max-inline-size: var(--measure);
+	margin-block-end: 2rem;
 }
 
 .lead {
-	margin: 0.5rem 0;
+	margin-block: 0.5rem;
+	margin-inline: 0;
 	font-size: 1.15rem;
 	color: var(--muted);
 }
@@ -227,23 +233,25 @@ main {
 }
 
 .card {
-	padding: 1rem 1.25rem;
+	padding-block: 1rem;
+	padding-inline: 1.25rem;
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: 10px;
 }
 
 .card h2 {
-	margin-top: 0;
+	margin-block-start: 0;
 }
 
 .card p {
-	margin: 0 0 0.5rem;
+	margin-block: 0 0.5rem;
+	margin-inline: 0;
 	color: var(--muted);
 }
 
 .doc {
-	max-width: var(--measure);
+	max-inline-size: var(--measure);
 }
 
 .crumbs {
@@ -259,8 +267,9 @@ main {
 .doc-list li {
 	display: flex;
 	flex-direction: column;
-	padding: 0.75rem 0;
-	border-bottom: 1px solid var(--border);
+	padding-block: 0.75rem;
+	padding-inline: 0;
+	border-block-end: 1px solid var(--border);
 }
 
 .doc-list span,
@@ -273,16 +282,17 @@ main {
 }
 
 table {
-	width: 100%;
+	inline-size: 100%;
 	font-size: 0.925rem;
 	border-collapse: collapse;
 }
 
 th,
 td {
-	padding: 0.5rem 0.75rem;
+	padding-block: 0.5rem;
+	padding-inline: 0.75rem;
 	vertical-align: top;
-	text-align: left;
+	text-align: start;
 	border: 1px solid var(--border);
 }
 
@@ -294,9 +304,9 @@ th {
 	display: flex;
 	gap: 1rem;
 	justify-content: space-between;
-	padding-top: 1rem;
-	margin-top: 3rem;
-	border-top: 1px solid var(--border);
+	padding-block-start: 1rem;
+	margin-block-start: 3rem;
+	border-block-start: 1px solid var(--border);
 }
 
 @media print {
