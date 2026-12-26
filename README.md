@@ -235,8 +235,8 @@ bun scripts/eval.ts all open 3
 bun scripts/eval.ts record guestbook with 1 <app directory> # score a run again, or one that timed out
 ```
 
-Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
+Runs need the `claude` CLI and use your own account. `all` skips results that exist, so delete the files you want to replace, or set `EVAL_ROUND=round-2` to keep the new results in a folder of their own. `EVAL_DIR` sets the working directory, which keeps each agent's code and transcript.
 
 ## License and attribution
 
-All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.
+Code and content are under the [MIT License](LICENSE); the fonts in `src/fonts/` keep their own [OFL](src/fonts/OFL.txt). All wording is original. Each page links to the official Next.js documentation it is based on. Next.js is a trademark of Vercel, Inc.

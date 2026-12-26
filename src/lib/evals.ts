@@ -6,6 +6,8 @@ import { preferences } from '../../evals/preferences'
 const dir = join(process.cwd(), 'evals')
 
 export type Arm = 'with' | 'without'
+/** `clarified` repeats the open tasks with nextcontext, after we clarified the pages that agents skipped. */
+export type OpenArm = Arm | 'clarified'
 
 type Run = {
 	agent: {
@@ -38,10 +40,11 @@ export type Summary = {
 	turns: number
 }
 
-function readRuns(): Run[] {
-	return readdirSync(join(dir, 'results'))
+function readRuns(round = ''): Run[] {
+	const results = join(dir, 'results', round)
+	return readdirSync(results)
 		.filter((name) => name.endsWith('.json'))
-		.map((name) => JSON.parse(readFileSync(join(dir, 'results', name), 'utf8')) as Run)
+		.map((name) => JSON.parse(readFileSync(join(results, name), 'utf8')) as Run)
 }
 
 function median(values: (number | undefined)[]): number {
@@ -68,6 +71,11 @@ function summarize(runs: Run[]): Summary {
 const everyRun = readRuns()
 const allRuns = everyRun.filter((run) => !run.preferences)
 const openRuns = everyRun.filter((run) => run.preferences)
+const openArms: Record<OpenArm, Run[]> = {
+	clarified: readRuns('round-2'),
+	with: openRuns.filter((run) => run.arm === 'with'),
+	without: openRuns.filter((run) => run.arm === 'without'),
+}
 
 export const evalModels = [
 	...new Set(everyRun.map((run) => run.model)),
@@ -113,11 +121,8 @@ function percent({ of, yes }: Share): number {
 }
 
 /** How often the open apps made the choice that nextcontext makes, where it applies. */
-function followed(arm: Arm, name?: string): Share {
-	const answers = openRuns
-		.filter((run) => run.arm === arm)
-		.flatMap((run) => Object.entries(run.preferences ?? {}))
-		.filter(([key, answer]) => answer !== null && (!name || key === name))
+function followed(arm: OpenArm, name?: string): Share {
+	const answers = openArms[arm].flatMap((run) => Object.entries(run.preferences ?? {})).filter(([key, answer]) => answer !== null && (!name || key === name))
 	return {
 		of: answers.length,
 		yes: answers.filter(([, answer]) => answer).length,
@@ -125,11 +130,11 @@ function followed(arm: Arm, name?: string): Share {
 }
 
 /** Every pair of runs of one task in one arm. */
-function pairs(arm: Arm): [
+function pairs(arm: OpenArm): [
 	Run,
 	Run,
 ][] {
-	const runs = openRuns.filter((run) => run.arm === arm)
+	const runs = openArms[arm]
 	return runs.flatMap((first, index) =>
 		runs.slice(index + 1).flatMap(
 			(
@@ -151,7 +156,7 @@ function pairs(arm: Arm): [
 }
 
 /** How often two runs of the same task made the same choice, whichever it was. */
-function sameChoices(arm: Arm): number {
+function sameChoices(arm: OpenArm): number {
 	const answers = pairs(arm).flatMap(([first, second]) =>
 		Object.entries(first.preferences ?? {})
 			.map(([name, answer]) => [
@@ -167,7 +172,7 @@ function sameChoices(arm: Arm): number {
 }
 
 /** The share of file paths that two runs of the same task have in common. */
-function sameFiles(arm: Arm): number {
+function sameFiles(arm: OpenArm): number {
 	const shares = pairs(arm).map(([{ files: a = [] }, { files: b = [] }]) => new Set(a).intersection(new Set(b)).size / new Set(a).union(new Set(b)).size)
 	return Math.round((shares.reduce((sum, share) => sum + share, 0) / shares.length) * 100)
 }
@@ -179,13 +184,13 @@ type OpenSummary = Summary & {
 	sameFiles: number
 }
 
-function openArm(arm: Arm): OpenSummary {
+function openArm(arm: OpenArm): OpenSummary {
 	return {
-		built: openRuns.filter((run) => run.arm === arm && run.build).length,
+		built: openArms[arm].filter((run) => run.build).length,
 		followed: percent(followed(arm)),
 		sameChoices: sameChoices(arm),
 		sameFiles: sameFiles(arm),
-		...summarize(openRuns.filter((run) => run.arm === arm)),
+		...summarize(openArms[arm]),
 	}
 }
 
@@ -194,11 +199,13 @@ export const openTasks = [
 ].toSorted()
 
 export const openTotals = {
+	clarified: openArm('clarified'),
 	with: openArm('with'),
 	without: openArm('without'),
 }
 
 export const preferenceResults = Object.entries(preferences).map(([name, { page }]) => ({
+	clarified: followed('clarified', name),
 	name,
 	page,
 	with: followed('with', name),
