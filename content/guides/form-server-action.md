@@ -2,7 +2,7 @@
 title: Form With a Server Action
 description: Build a public guestbook with a validated form, inline errors, and a cached list that updates after each write
 order: 1
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 A guestbook at `/guestbook`: anyone can post, errors appear next to the field, and the new message shows at once. The page stays prerendered.
@@ -76,7 +76,7 @@ export async function sendMessage(_previous: State, data: FormData): Promise<Sta
 
 ### 3. Build the form
 
-This is the only Client Component. It holds no copy of the data, only the state the action returns.
+This is the only Client Component. It holds no copy of the data, only the state the action returns. For a form about one record, add `<input type="hidden" name="id" value={id} />`. Do not `bind` the ID in this component; bind it in the page if you need to.
 
 ```tsx
 // src/app/guestbook/_components/form.tsx

@@ -1,28 +1,28 @@
 ---
 title: Forms
-description: Build forms with Server Actions, useActionState and Valibot, and search forms with next/form
+description: Build and validate forms with Server Actions and next/form
 order: 2
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
-Validate on the server; keep what the user typed.
+Validate on the server; keep user input.
 
 ## Rules
 
-- Validate with Valibot in the action; `required` and `type="email"` are only hints.
-- Return field errors and submitted values as state.
-- Pass returned values to `defaultValue`; React clears fields after each action. Never return passwords.
-- Disable the submit button with `pending`.
-- Link errors to inputs with `aria-describedby`, in an `aria-live` node.
+- Validate with Valibot in the action; `required` is a hint.
+- Return errors and submitted values, never passwords. Pass values to `defaultValue`; React clears the form after an action.
+- Send a record's ID in a hidden input, or `bind` it in a Server Component, not in the Client Component.
+- Disable the button with `pending`.
+- Link errors with `aria-describedby`, in an `aria-live` node.
 
 ## Decision
 
 | Need | Use |
 | --- | --- |
 | Change data | `<form action={serverAction}>` |
-| Errors or a result in the form | `useActionState` in a Client Component |
-| Pending state in a shared button | `useFormStatus` in a form child |
-| Search or filters in the URL | `<Form action="/search">` from `next/form` |
+| Errors or a result | `useActionState` in a Client Component |
+| Shared button | `useFormStatus` in a form child |
+| Search in the URL | `<Form action="/search">` from `next/form` |
 
 ## Snippet
 
@@ -33,10 +33,9 @@ import { redirect } from 'next/navigation'
 import * as v from 'valibot'
 import { createUser } from '@/lib/users'
 
-const Signup = v.object({ email: v.pipe(v.string(), v.email('Enter a valid email')) })
+const Signup = v.object({ email: v.pipe(v.string(), v.email('Invalid email')) })
 
 type State = { email?: string; error?: string }
-
 export async function signup(_prev: State, data: FormData): Promise<State> {
 	const email = String(data.get('email') ?? '')
 	const result = v.safeParse(Signup, { email })
@@ -66,8 +65,7 @@ export function SignupForm() {
 
 ## Gotchas
 
-- Clients can change `bind` arguments; check ownership.
-- `next/form` with a URL sends file names, not files.
+- Clients can change these IDs; check ownership.
 
 ## Sources
 
