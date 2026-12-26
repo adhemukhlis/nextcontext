@@ -247,9 +247,9 @@ rmSync(fixture, {
 	recursive: true,
 })
 
-const files = markdownFiles(contentDir).sort()
-const guides = files.filter((path) => path.startsWith(guidesDir))
-const snippets = files.filter((path) => !path.startsWith(guidesDir)).flatMap(extract)
+const paths = markdownFiles(contentDir).sort()
+const guides = paths.filter((path) => path.startsWith(guidesDir))
+const snippets = paths.filter((path) => !path.startsWith(guidesDir)).flatMap(extract)
 /** Each reference snippet gets a folder of its own, and keeps the path in its first comment. */
 const reference = new Map(
 	snippets.map((snippet, index) => {
@@ -282,7 +282,7 @@ function guideProject(guide: string): Map<string, Snippet> {
 	return project
 }
 
-const projects = new Map(
+const guideProjects = new Map(
 	guides.map((guide) => [
 		guide,
 		guideProject(guide),
@@ -291,13 +291,13 @@ const projects = new Map(
 
 /** The guide's files on top of those of the guides it builds on. */
 function withBase(guide: string, seen: string[] = []): Map<string, Snippet> {
-	const own = projects.get(guide) ?? new Map<string, Snippet>()
+	const own = guideProjects.get(guide) ?? new Map<string, Snippet>()
 	const base = /^builds-on: (.+)$/m.exec(readFileSync(guide, 'utf8'))?.[1].trim()
 	if (!base) {
 		return own
 	}
 	const basePath = join(guidesDir, `${base}.md`)
-	if (!projects.has(basePath) || seen.includes(basePath)) {
+	if (!guideProjects.has(basePath) || seen.includes(basePath)) {
 		errors.push(`${relative(root, guide)}:1  \`builds-on: ${base}\` is not another guide`)
 		return own
 	}
@@ -314,8 +314,8 @@ let guideFiles = 0
 for (const guide of guides) {
 	const project = withBase(guide)
 	const name = relative(contentDir, guide).replace(/\.md$/, '')
-	checked.set(name, projects.get(guide) ?? new Map())
-	guideFiles += projects.get(guide)?.size ?? 0
+	checked.set(name, guideProjects.get(guide) ?? new Map())
+	guideFiles += guideProjects.get(guide)?.size ?? 0
 	errors.push(
 		...typecheck(
 			join(fixture, name),

@@ -5,9 +5,10 @@
 	"license": "MIT",
 	"scripts": {
 		"build": "bun --bun next build",
-		"check": "bun run check:content && bun run check:snippets",
+		"check": "bun run check:rules && bun run check:content && bun run check:snippets",
 		"check:content": "bun scripts/check-content.ts",
 		"check:links": "bun scripts/check-links.ts",
+		"check:rules": "bun scripts/check-biome-rules.ts",
 		"check:snippets": "bun scripts/check-snippets.ts",
 		"compile": "bun scripts/compile.ts",
 		"deps:reset": "rm -rf node_modules .next bun.lock && bun install",
@@ -37,7 +38,7 @@
 		"react-dom": "^19.3.1"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.3",
+		"@biomejs/biome": "^2.6.12",
 		"@types/node": "^26.6.5",
 		"@types/react": "^19.3.0",
 		"@types/react-dom": "^19.3.0",

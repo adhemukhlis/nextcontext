@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
 	"assist": {
 		"actions": {
 			"source": {
@@ -144,15 +144,16 @@
 		}
 	},
 	"linter": {
+		// No presets or domains: every rule has its own line. `bun run check:rules` fails when one is missing.
 		"domains": {
-			"next": "all",
-			"project": "all",
-			"react": "all",
-			"types": "all"
+			"next": "none",
+			"project": "none",
+			"react": "none",
+			"types": "none"
 		},
 		"enabled": true,
 		"includes": [
-			"**/*.{ts,tsx}"
+			"**/*.{ts,tsx,js,css,json,jsonc,yaml}"
 		],
 		"rules": {
 			// ═════════════════════════════════════════════════════════════════════
@@ -172,103 +173,103 @@
 			// Kalau suatu saat dipakai, uncomment dan sesuaikan levelnya.
 			// ═════════════════════════════════════════════════════════════════════
 			"a11y": {
-				"noAccessKey": "off",
-				"noAmbiguousAnchorText": "off",
-				"noAriaHiddenOnFocusable": "off",
-				"noAriaUnsupportedElements": "off",
-				"noAutofocus": "off",
-				"noDistractingElements": "off",
-				"noHeaderScope": "off",
-				"noInteractiveElementToNoninteractiveRole": "off",
-				"noLabelWithoutControl": "off",
+				"noAccessKey": "error",
+				"noAmbiguousAnchorText": "error",
+				"noAriaHiddenOnFocusable": "error",
+				"noAriaUnsupportedElements": "error",
+				"noAutofocus": "error",
+				"noDistractingElements": "error",
+				"noHeaderScope": "error",
+				"noInteractiveElementToNoninteractiveRole": "error",
+				"noLabelWithoutControl": "error",
 				"noNoninteractiveElementInteractions": "off",
-				"noNoninteractiveElementToInteractiveRole": "off",
-				"noNoninteractiveTabindex": "off",
-				"noPositiveTabindex": "off",
-				"noRedundantAlt": "off",
-				"noRedundantRoles": "off",
-				"noStaticElementInteractions": "off",
-				"noSvgWithoutTitle": "off",
-				"useAltText": "off",
-				"useAnchorContent": "off",
-				"useAriaActivedescendantWithTabindex": "off",
-				"useAriaPropsForRole": "off",
-				"useAriaPropsSupportedByRole": "off",
-				"useButtonType": "off",
-				"useFocusableInteractive": "off",
-				"useGenericFontNames": "off",
-				"useHeadingContent": "off",
-				"useHtmlLang": "off",
-				"useIframeTitle": "off",
-				"useKeyWithClickEvents": "off",
-				"useKeyWithMouseEvents": "off",
-				"useMediaCaption": "off",
-				"useSemanticElements": "off",
-				"useValidAnchor": "off",
-				"useValidAriaProps": "off",
-				"useValidAriaRole": "off",
-				"useValidAriaValues": "off",
-				"useValidAutocomplete": "off",
-				"useValidLang": "off"
+				"noNoninteractiveElementToInteractiveRole": "error",
+				"noNoninteractiveTabindex": "error",
+				"noPositiveTabindex": "error",
+				"noRedundantAlt": "error",
+				"noRedundantRoles": "error",
+				"noStaticElementInteractions": "error",
+				"noSvgWithoutTitle": "error",
+				"useAltText": "error",
+				"useAnchorContent": "error",
+				"useAriaActivedescendantWithTabindex": "error",
+				"useAriaPropsForRole": "error",
+				"useAriaPropsSupportedByRole": "error",
+				"useButtonType": "error",
+				"useFocusableInteractive": "error",
+				"useGenericFontNames": "error",
+				"useHeadingContent": "error",
+				"useHtmlLang": "error",
+				"useIframeTitle": "error",
+				"useKeyWithClickEvents": "error",
+				"useKeyWithMouseEvents": "error",
+				"useMediaCaption": "error",
+				"useSemanticElements": "error",
+				"useValidAnchor": "error",
+				"useValidAriaProps": "error",
+				"useValidAriaRole": "error",
+				"useValidAriaValues": "error",
+				"useValidAutocomplete": "error",
+				"useValidLang": "error"
 			},
 			"complexity": {
-				"noAdjacentSpacesInRegex": "off",
-				"noArguments": "off",
-				"noBannedTypes": "off",
-				"noCommaOperator": "off",
+				"noAdjacentSpacesInRegex": "error",
+				"noArguments": "error",
+				"noBannedTypes": "error",
+				"noCommaOperator": "error",
 				"noDivRegex": "off",
-				"noEmptyTypeParameters": "off",
+				"noEmptyTypeParameters": "error",
 				"noExcessiveCognitiveComplexity": "off",
 				"noExcessiveLinesPerFunction": "off",
 				"noExcessiveNestedCallbacks": "off",
 				"noExcessiveSelectorClasses": "off",
 				// "noExcessiveNestedTestSuites": "off", // test runner: belum ada test runner di project
 				"noExtraBooleanCast": "warn",
-				"noFlatMapIdentity": "off",
+				"noFlatMapIdentity": "error",
 				"noForEach": "off",
 				"noImplicitCoercions": "off",
-				"noImportantStyles": "off",
+				"noImportantStyles": "error",
 				"noRedundantDefaultExport": "off",
-				"noStaticOnlyClass": "off",
-				"noThisInStatic": "off",
+				"noStaticOnlyClass": "error",
+				"noThisInStatic": "error",
 				"noUnnecessaryTemplateExpression": "off",
-				"noUselessCatch": "off",
-				"noUselessCatchBinding": "off",
-				"noUselessConstructor": "off",
-				"noUselessContinue": "off",
-				"noUselessEmptyExport": "off",
-				"noUselessEscapeInRegex": "off",
-				"noUselessFragments": "off",
-				"noUselessLabel": "off",
-				"noUselessLoneBlockStatements": "off",
+				"noUselessCatch": "error",
+				"noUselessCatchBinding": "error",
+				"noUselessConstructor": "error",
+				"noUselessContinue": "error",
+				"noUselessEmptyExport": "error",
+				"noUselessEscapeInRegex": "error",
+				"noUselessFragments": "error",
+				"noUselessLabel": "error",
+				"noUselessLoneBlockStatements": "error",
 				"noUselessRename": "warn",
 				"noUselessReturn": "off",
 				"noUselessStringConcat": "off",
-				"noUselessStringRaw": "off",
-				"noUselessSwitchCase": "off",
-				"noUselessTernary": "off",
-				"noUselessThisAlias": "off",
-				"noUselessTypeConstraint": "off",
+				"noUselessStringRaw": "error",
+				"noUselessSwitchCase": "error",
+				"noUselessTernary": "error",
+				"noUselessThisAlias": "error",
+				"noUselessTypeConstraint": "error",
 				"noUselessUndefined": "off",
-				"noUselessUndefinedInitialization": "off",
+				"noUselessUndefinedInitialization": "error",
 				"noVoid": "off",
 				"useArrayFind": "off",
 				// "noVueImportCompilerMacros": "off", // Vue: tidak ada kode Vue di project ini
 				// "noVueRefAsOperand": "off", // Vue: tidak ada kode Vue di project ini
 				// "noVueVOnNumberValues": "off", // Vue: tidak ada kode Vue di project ini
 				"useArraySome": "off",
-				"useArrowFunction": "off",
-				"useDateNow": "off",
-				"useFlatMap": "off",
-				"useIndexOf": "off",
-				"useLiteralKeys": "off",
-				"useMathMinMax": "off",
+				"useArrowFunction": "error",
+				"useDateNow": "error",
+				"useFlatMap": "error",
+				"useIndexOf": "error",
+				"useLiteralKeys": "error",
+				"useMathMinMax": "error",
 				"useMaxParams": "off",
-				"useNumericLiterals": "off",
+				"useNumericLiterals": "error",
 				"useOptionalChain": "warn",
-				"useRegexLiterals": "off",
+				"useRegexLiterals": "error",
 				"useRegexpTest": "off",
-				"useSimpleNumberKeys": "off",
+				"useSimpleNumberKeys": "error",
 				"useSimplifiedLogicExpression": "off",
 				"useWhile": "off"
 			},
@@ -276,72 +277,72 @@
 				"noBeforeInteractiveScriptOutsideDocument": "off",
 				"noChildrenProp": "off",
 				"noComponentHookFactories": "off",
-				"noConstAssign": "off",
-				"noConstantCondition": "off",
-				"noConstantMathMinMaxClamp": "off",
-				"noConstructorReturn": "off",
-				"noDuplicateArgumentNames": "off",
-				"noDuplicateAttributes": "off",
-				"noDuplicateEnumValueNames": "off",
+				"noConstAssign": "error",
+				"noConstantCondition": "error",
+				"noConstantMathMinMaxClamp": "error",
+				"noConstructorReturn": "error",
+				"noDuplicateArgumentNames": "error",
+				"noDuplicateAttributes": "error",
+				"noDuplicateEnumValueNames": "error",
 				// "noDuplicateInputFieldNames": "off", // GraphQL: tidak memakai GraphQL
-				"noDuplicateVariableNames": "off",
-				"noEmptyCharacterClassInRegex": "off",
-				"noEmptyPattern": "off",
+				"noDuplicateVariableNames": "error",
+				"noEmptyCharacterClassInRegex": "error",
+				"noEmptyPattern": "error",
 				"noGlobalDirnameFilename": "off",
-				"noGlobalObjectCalls": "off",
-				"noInnerDeclarations": "off",
-				"noInvalidBuiltinInstantiation": "off",
-				"noInvalidConstructorSuper": "off",
-				"noInvalidDirectionInLinearGradient": "off",
-				"noInvalidGridAreas": "off",
-				"noInvalidPositionAtImportRule": "off",
-				"noInvalidUseBeforeDeclaration": "off",
+				"noGlobalObjectCalls": "error",
+				"noInnerDeclarations": "error",
+				"noInvalidBuiltinInstantiation": "error",
+				"noInvalidConstructorSuper": "error",
+				"noInvalidDirectionInLinearGradient": "error",
+				"noInvalidGridAreas": "error",
+				"noInvalidPositionAtImportRule": "error",
+				"noInvalidUseBeforeDeclaration": "error",
 				"noJsxNamespace": "off",
-				"noMissingVarFunction": "off",
+				"noMissingVarFunction": "error",
 				"noNestedComponentDefinitions": "off",
 				"noNextAsyncClientComponent": "off",
 				"noNodejsModules": "off",
-				"noNonoctalDecimalEscape": "off",
-				"noPrecisionLoss": "off",
+				"noNonoctalDecimalEscape": "error",
+				"noPrecisionLoss": "error",
 				"noPrivateImports": "off",
 				"noProcessGlobal": "off",
 				// "noQwikUseVisibleTask": "off", // Qwik: tidak memakai Qwik
 				"noReactPropAssignments": "off",
 				"noRenderReturnValue": "off",
 				"noRestrictedElements": "off",
-				"noSelfAssign": "off",
-				"noSetterReturn": "off",
+				"noSelfAssign": "error",
+				"noSetterReturn": "error",
 				// "noSolidDestructuredProps": "off", // Solid: tidak memakai SolidJS
-				"noStringCaseMismatch": "off",
-				"noSwitchDeclarations": "off",
-				"noUndeclaredDependencies": "off",
+				"noStringCaseMismatch": "error",
+				"noSwitchDeclarations": "error",
+				"noUndeclaredDependencies": "error",
 				"noUndeclaredVariables": "off",
-				"noUnknownFunction": "off",
-				"noUnknownMediaFeatureName": "off",
-				"noUnknownProperty": "off",
-				"noUnknownPseudoClass": "off",
-				"noUnknownPseudoElement": "off",
-				"noUnknownTypeSelector": "off",
-				"noUnknownUnit": "off",
-				"noUnmatchableAnbSelector": "off",
-				"noUnreachable": "off",
-				"noUnreachableSuper": "off",
+				"noUnknownFunction": "error",
+				"noUnknownMediaFeatureName": "error",
+				"noUnknownProperty": "error",
+				"noUnknownPseudoClass": "error",
+				"noUnknownPseudoElement": "error",
+				"noUnknownTypeSelector": "error",
+				"noUnknownUnit": "error",
+				"noUnmatchableAnbSelector": "error",
+				"noUnreachable": "error",
+				"noUnreachableSuper": "error",
 				"noUnresolvedImports": "off",
-				"noUnsafeFinally": "off",
-				"noUnsafeOptionalChaining": "off",
-				"noUnusedFunctionParameters": "off",
+				"noUnsafeFinally": "error",
+				"noUnsafeOptionalChaining": "error",
+				"noUnusedFunctionParameters": "error",
 				"noUnusedImports": "error",
 				"noUnusedInstantiation": "off",
-				"noUnusedLabels": "off",
-				"noUnusedPrivateClassMembers": "off",
+				"noUnusedLabels": "error",
+				"noUnusedPrivateClassMembers": "error",
 				"noUnusedVariables": {
 					"level": "error",
 					"options": {
 						"ignoreRestSiblings": true
 					}
 				},
-				"noVoidElementsWithChildren": "off",
-				"noVoidTypeReturn": "off",
+				"noVoidElementsWithChildren": "error",
+				"noVoidTypeReturn": "error",
 				// "noVueDataObjectDeclaration": "off", // Vue: tidak ada kode Vue di project ini
 				// "noVueDuplicateKeys": "off", // Vue: tidak ada kode Vue di project ini
 				// "noVueReservedKeys": "off", // Vue: tidak ada kode Vue di project ini
@@ -354,11 +355,11 @@
 				"useImageSize": "off",
 				"useImportExtensions": "off",
 				"useInlineScriptId": "off",
-				"useIsNan": "off",
+				"useIsNan": "error",
 				"useJsonImportAttributes": "off",
 				"useJsxKeyInIterable": "error",
 				// "useLoneAnonymousOperation": "off", // GraphQL: tidak memakai GraphQL
-				"useParseIntRadix": "off",
+				"useParseIntRadix": "error",
 				// "usePlaywrightValidDescribeCallback": "off", // Playwright: tidak ada setup E2E (Playwright)
 				// "useQwikLoaderLocation": "off", // Qwik: tidak memakai Qwik
 				"useReactAsyncServerFunction": "off",
@@ -367,8 +368,8 @@
 				// "useQwikValidLexicalScope": "off", // Qwik: tidak memakai Qwik
 				"useSingleJsDocAsterisk": "off",
 				"useUniqueElementIds": "off",
-				"useValidForDirection": "off",
-				"useValidTypeof": "off",
+				"useValidForDirection": "error",
+				"useValidTypeof": "error",
 				// "useVueValidTemplateRoot": "off", // Vue: tidak ada kode Vue di project ini
 				// "useVueValidVBind": "off", // Vue: tidak ada kode Vue di project ini
 				// "useVueValidVCloak": "off", // Vue: tidak ada kode Vue di project ini
@@ -381,15 +382,72 @@
 				// "useVueValidVPre": "off", // Vue: tidak ada kode Vue di project ini
 				// "useVueValidVText": "off", // Vue: tidak ada kode Vue di project ini
 				// "useVueVForKey": "off", // Vue: tidak ada kode Vue di project ini
-				"useYield": "off"
+				"useYield": "error"
 			},
 			"nursery": {
-				"noBaseToString": "off",
+				"noAccidentalBitwiseOperators": "off",
+				"noAmd": "off",
+				"noArgumentsCallerOrCallee": "off",
+				"noArrayDelete": "error",
+				"noArrayMethodsOnArguments": "off",
+				"noArrayReduce": "off",
+				"noArrayReverse": "off",
+				"noArraySortForMinMax": "off",
+				// "noAstroComponentDefaultExport": "off", // Astro
+				// "noAstroConflictingSetDirectives": "off", // Astro
+				// "noAstroSetHtmlDirective": "off", // Astro
+				"noAsyncPromiseFinally": "error",
+				"noAwaitInPromiseMethods": "error",
+				"noBaseToString": "error",
+				"noBooleanSortComparator": "error",
+				"noBreakInNestedLoop": "off",
+				"noBufferConstructor": "off",
+				"noBunModules": "off",
+				"noCanvasToImage": "off",
+				"noChainedComparison": "off",
+				"noCollectionBracketAccess": "error",
+				"noConfusingArraySplice": "off",
+				"noConsoleSpaces": "off",
+				"noConstantComparisons": "error",
+				// "noConvexCollectInQuery": "off", // Convex
+				// "noConvexDuplicateIndexes": "off", // Convex
+				// "noConvexOldRegisteredFunctionSyntax": "off", // Convex
+				// "noConvexProcessEnv": "off", // Convex
+				// "noConvexQueryFilter": "off", // Convex
+				// "noConvexTimeOrRandomInQueries": "off", // Convex
+				// "noConvexTopOfHourCrons": "off", // Convex
+				// "noConvexWrongRuntimeImports": "off", // Convex
+				"noDanglingUnderscore": "off",
+				"noDeclarationsBeforeEarlyExit": "off",
+				"noDisabledAttribute": "off",
+				"noDoubleComparison": "off",
+				// "noDrizzleDbObjectInsideTransaction": "off", // Drizzle ORM
+				"noDuplicateExports": "error",
+				"noDuplicateIfBranches": "error",
+				"noDuplicateLogicalOperands": "error",
+				"noDuplicateMapKeys": "error",
+				"noDuplicateTypeConstituents": "error",
+				"noDynamicDelete": "off",
+				"noDynamicRequire": "off",
+				"noEagerArrayMethodsInLoops": "off",
+				"noErasingOperation": "off",
+				"noExcessiveNestedBlocks": "off",
+				"noExcessiveNestedCalls": "off",
+				"noExcessiveSelectorComplexity": "off",
+				"noExcessiveStatementsPerFunction": "off",
+				"noExpectToHaveBeenCalledOnce": "off",
 				"noExtendNative": "off",
-				"noFloatingPromises": "off",
+				"noFloatingPromises": "error",
 				// "noIdenticalTestTitle": "off", // test runner: belum ada test runner di project
-				"noImpliedEval": "off",
+				"noImmediateMutation": "off",
+				"noImpliedEval": "error",
+				"noInvalidFetchOptions": "error",
+				"noInvalidFileInputAccept": "off",
 				"noInvalidPropertyInitValue": "off",
+				"noInvalidRemoveEventListener": "error",
+				"noInvalidThis": "off",
+				// "noJasmineGlobals": "off", // test runner
+				"noJsonUnsafeValues": "off",
 				"noJsRestrictedProperties": {
 					"level": "error",
 					"options": {
@@ -410,29 +468,244 @@
 						]
 					}
 				},
+				"noLateCurrentTargetAccess": "error",
+				"noLateEventControl": "error",
+				"noMagicArrayFlatDepth": "off",
+				"noMapSpread": "off",
+				"noMeaninglessVoidOperator": "off",
+				"noMisleadingLineBreaks": "off",
 				"noMisleadingReturnType": "off",
-				"noMisusedPromises": "off",
-				"noNegationInEqualityCheck": "off",
-				"noNonScalableViewport": "off",
+				"noMismatchedAccessorTypes": "off",
+				"noMismatchedArraySpreadFallback": "off",
+				"noMismatchedMapKey": "off",
+				"noMisplacedListElements": "error",
+				"noMissingScssInterpolation": "off",
+				"noMissingThrow": "error",
+				"noMisusedPromises": "error",
+				"noMisusedSpread": "error",
+				"noMixedReturns": "off",
+				"noMutableExports": "error",
+				"noNegatedArrayPredicate": "off",
+				"noNegatedComparison": "off",
+				"noNegationInEqualityCheck": "error",
+				"noNestedSwitch": "off",
+				"noNestedTemplateLiterals": "off",
+				"noNewArray": "off",
+				"noNewRequire": "off",
+				"noNonScalableViewport": "error",
+				"noNull": "off",
+				"noNumberArgumentOutOfRange": "off",
+				"noObjectConstructor": "off",
+				"noObjectLiteralComparison": "off",
+				"noObsoleteAttributes": "error",
+				"noObsoleteTags": "error",
+				"noOctal": "off",
+				"noOuterScopeInIsolatedFunctions": "off",
+				"noPathConcat": "off",
+				// "noPlaywrightNthMethods": "off", // Playwright
+				// "noPlaywrightUnsafeReferences": "off", // Playwright
+				"noProcessExit": "off",
+				"noPromiseExecutorReturn": "off",
+				"noPseudoElementInFunctionalPseudoClass": "off",
+				"noReactDirectStateMutation": "off",
+				"noReactObjectTypeAsDefaultProp": "error",
+				"noRedundantTypeConstituents": "error",
 				"noRestrictedDependencies": "off",
+				"noReturnArrayPush": "off",
+				"noReturnInFinally": "error",
+				"noReturnInTest": "off",
+				// "noScssDeprecatedColorFunctions": "off", // SCSS
+				// "noScssNullComparison": "off", // SCSS
+				"noSelfImport": "error",
+				"noSelfNestedLayer": "error",
+				"noSharedBranchCode": "off",
+				"noShortTimeValues": "off",
+				"noSinglePromiseInPromiseMethods": "off",
+				// "noSolidEarlyReturn": "off", // SolidJS
+				"noSubtractionComparison": "off",
+				// "noSvelteAddEventListener": "off", // Svelte
+				// "noSvelteAsyncStore": "off", // Svelte
+				// "noSvelteAtDebugTags": "off", // Svelte
+				// "noSvelteAtHtmlTags": "off", // Svelte
+				// "noSvelteBindValueOnCheckableInputs": "off", // Svelte
+				// "noSvelteClassDirective": "off", // Svelte
+				// "noSvelteExportLet": "off", // Svelte
+				// "noSvelteIgnoredUnsubscribe": "off", // Svelte
+				// "noSvelteInspect": "off", // Svelte
+				// "noSvelteInternal": "off", // Svelte
+				// "noSvelteObjectInTextMustaches": "off", // Svelte
+				// "noSvelteUselessDerivedBy": "off", // Svelte
+				"noSyncMethods": "off",
+				// "noTailwindConflictingClasses": "off", // Tailwind CSS
+				// "noTailwindLegacyImportant": "off", // Tailwind CSS
+				// "noTailwindLegacyUtilities": "off", // Tailwind CSS
+				// "noTailwindRawColors": "off", // Tailwind CSS
+				// "noTailwindRestrictedClasses": "off", // Tailwind CSS
+				// "noTailwindRestyledComponents": "off", // Tailwind CSS
+				// "noTanstackQueryRestDestructuring": "off", // TanStack
+				// "noTanstackQueryUnstableDeps": "off", // TanStack
+				// "noTanstackQueryVoidQueryFn": "off", // TanStack
+				"noTestGlobals": "off",
+				"noTestHooks": "off",
+				"noThisOutsideOfClass": "off",
+				"noTripleSlashReference": "off",
 				"noUndeclaredClasses": "off",
-				"noUnsafePlusOperands": "off",
+				"noUndeclaredCustomProperties": "off",
+				"noUninvokedArrayCallback": "off",
+				"noUnknownAtRuleDescriptor": "error",
+				"noUnmodifiedLoopCondition": "error",
+				"noUnnecessaryStringTrim": "off",
+				"noUnreadableForOfExpression": "off",
+				"noUnreadableIife": "off",
+				"noUnresolvedDefaultImport": "off",
+				"noUnsafeIframeSandbox": "error",
+				"noUnsafeMemberAccess": "error",
+				"noUnsafePlusOperands": "error",
+				"noUnsafeReturn": "error",
+				"noUnsafeSqliteInterpolation": "off",
 				"noUnsafeTypeAssertion": "off",
+				"noUnsafeUnaryMinus": "off",
 				"noUnusedClasses": "off",
+				"noUselessAssignment": "error",
+				"noUselessAwait": "off",
+				"noUselessBind": "off",
+				"noUselessCall": "off",
+				"noUselessDateGetTime": "off",
+				"noUselessDefaultAssignment": "off",
+				"noUselessFallbackInSpread": "off",
+				"noUselessLengthCheck": "off",
+				"noUselessNestedTernary": "off",
+				"noUselessParameterPropertyAssignment": "off",
+				"noUselessQualifier": "off",
+				"noUselessRecursion": "off",
+				"noUselessReExportAll": "off",
+				"noUselessSetConstruction": "off",
+				"noUselessSplice": "off",
+				"noUselessSpread": "off",
+				"noUselessTypeAssertion": "error",
 				"noUselessTypeConversion": "off",
+				// "noVueAsyncComputed": "off", // Vue
+				// "noVueBooleanDefault": "off", // Vue
+				// "noVueChildContent": "off", // Vue
+				// "noVueComputedPropertiesInData": "off", // Vue
+				// "noVueComputedPropertyCall": "off", // Vue
+				// "noVueContentOutsideBlock": "off", // Vue
+				// "noVueDefineModelDefault": "off", // Vue
+				// "noVueDeprecatedConfigKeyCodes": "off", // Vue
+				// "noVueDeprecatedDeleteSet": "off", // Vue
+				// "noVueDeprecatedDestroyedLifecycle": "off", // Vue
+				// "noVueDeprecatedEventsApi": "off", // Vue
+				// "noVueDeprecatedFilter": "off", // Vue
+				// "noVueDeprecatedFunctionalTemplate": "off", // Vue
+				// "noVueDeprecatedHtmlElementIs": "off", // Vue
+				// "noVueDeprecatedInlineTemplate": "off", // Vue
+				// "noVueDeprecatedListeners": "off", // Vue
+				// "noVueDeprecatedModelDefinition": "off", // Vue
+				// "noVueDeprecatedPropsDefaultThis": "off", // Vue
+				// "noVueDeprecatedRouterLinkTagProp": "off", // Vue
+				// "noVueDeprecatedScopeAttribute": "off", // Vue
+				// "noVueDeprecatedScopedSlots": "off", // Vue
+				// "noVueDeprecatedSlotAttribute": "off", // Vue
+				// "noVueDeprecatedSlotScope": "off", // Vue
+				// "noVueDeprecatedVBindSync": "off", // Vue
+				// "noVueDeprecatedVIs": "off", // Vue
+				// "noVueDeprecatedVOnNativeModifier": "off", // Vue
+				// "noVueDuplicateVElseIf": "off", // Vue
+				// "noVueExcessiveProps": "off", // Vue
+				// "noVueExportInScriptSetup": "off", // Vue
+				// "noVueExposeAfterAwait": "off", // Vue
+				// "noVueLifecycleAfterAwait": "off", // Vue
+				// "noVueLoneTemplate": "off", // Vue
+				// "noVueMixin": "off", // Vue
+				// "noVueMultipleObjectsInClass": "off", // Vue
+				// "noVueMultipleSlotArgs": "off", // Vue
+				// "noVueMutatingProps": "off", // Vue
+				// "noVueNegationElse": "off", // Vue
+				// "noVueRefObjectReactivityLoss": "off", // Vue
+				// "noVueRequiredPropWithDefault": "off", // Vue
+				// "noVueRestrictedCallAfterAwait": "off", // Vue
+				// "noVueRestrictedComponentOptions": "off", // Vue
+				// "noVueRestrictedVOn": "off", // Vue
+				// "noVueRootVIf": "off", // Vue
+				// "noVueShadowNativeEvents": "off", // Vue
+				// "noVueSideEffectsInComputed": "off", // Vue
+				// "noVueTemplateKey": "off", // Vue
+				// "noVueTemplateShadow": "off", // Vue
+				// "noVueTextareaMustache": "off", // Vue
+				// "noVueThisInBeforeRouteEnter": "off", // Vue
+				// "noVueThisInTemplate": "off", // Vue
+				// "noVueUndeclaredDirectives": "off", // Vue
+				// "noVueUndeclaredEmits": "off", // Vue
+				// "noVueUndeclaredProperties": "off", // Vue
+				// "noVueUndeclaredSlots": "off", // Vue
+				// "noVueUnusedEmitDeclarations": "off", // Vue
+				// "noVueUnusedRefs": "off", // Vue
+				// "noVueUselessTemplateAttributes": "off", // Vue
+				// "noVueUselessVBind": "off", // Vue
+				// "noVueVForTemplateKeyOnChild": "off", // Vue
+				// "noVueVHtml": "off", // Vue
+				// "noVueVText": "off", // Vue
+				// "noVueVTextVHtmlOnComponent": "off", // Vue
+				// "noVueWatchAfterAwait": "off", // Vue
+				"noXorAsExponentiation": "off",
+				"noYamlBooleanKeys": "off",
+				"noYamlEmptyMapKeys": "off",
+				"noYamlEmptyMapValues": "off",
+				"noYamlEmptySequenceEntries": "off",
+				"noZeroFractions": "off",
+				"noZeroLengthUnit": "error",
+				"useAccessorPairs": "off",
 				// "useAstroClientOnlyDirectiveValue": "off", // Astro: tidak memakai Astro
-				"useAwaitThenable": "off",
+				"useAsyncPromiseFunction": "off",
+				"useAtomicUpdates": "error",
+				"useAwaitInsteadOfThen": "off",
+				"useAwaitThenable": "error",
+				"useBetterDomTraversing": "off",
+				"useBigintLiterals": "off",
+				"useBiomeKindSets": "off",
+				"useBiomeTopLevelTypes": "off",
+				"useBlockStatementOverIife": "off",
+				"useCalledWith": "off",
+				"useCapitalizedConstructors": "off",
+				"useCatchErrorName": "off",
+				"useConsistentBlockLang": "off",
+				"useConsistentBooleanName": "off",
+				"useConsistentBooleanProps": "off",
+				"useConsistentDefaultExportStyle": "off",
+				"useConsistentExistenceIndexCheck": "off",
+				"useConsistentFontWeightNotation": "off",
 				"useConsistentFunctionStyle": {
 					"level": "error",
 					"options": {
 						"style": "declaration"
 					}
 				},
+				"useConsistentGenericConstructors": "off",
+				"useConsistentHeadingLevel": "off",
+				"useConsistentIndexedObjectStyle": "off",
+				"useConsistentJsonFileRead": "off",
+				"useConsistentLightnessNotation": "off",
+				"useConsistentObjectKeys": "off",
 				// "useConsistentTestIt": "off", // test runner: belum ada test runner di project
+				"useConsistentTupleLabels": "off",
+				"useConsistentUnicodeBom": "off",
 				"useControlLabel": "off",
+				// "useConvexAccessControl": "off", // Convex
+				// "useConvexArgsValidator": "off", // Convex
+				// "useConvexExplicitTableIds": "off", // Convex
+				"useCustomErrorDefinition": "off",
+				"useDescribeFunctionTitle": "off",
 				"useDisposables": "off",
-				"useExhaustiveSwitchCases": "off",
+				"useEarlyContinue": "off",
+				"useElseIf": "off",
+				"useExhaustiveSwitchCases": "error",
 				// "useExpect": "off", // test runner: belum ada test runner di project
+				"useExpectEqualityMatcher": "off",
+				"useExpectToContain": "off",
+				"useExpectToHaveBeenCalled": "off",
+				"useExpectToHaveBeenCalledTimes": "off",
+				"useExpectToHaveLength": "off",
+				"useExpectToStrictEqual": "off",
 				"useExplicitReturnType": {
 					"level": "error",
 					"options": {
@@ -445,43 +718,152 @@
 					}
 				},
 				"useExplicitType": "off",
+				"useFencedCodeLanguage": "off",
+				"useFlatMathMinMax": "off",
+				"useFormMethod": "off",
+				"useGithubActionsWorkflowJobName": "off",
+				"useGithubActionsWorkflowName": "off",
+				"useGithubActionsWorkflowStepName": "off",
+				"useGlobalRegexInMatchAll": "error",
+				"useGlobalRegexInReplaceAll": "error",
 				"useIncludes": "off",
+				"useIteratorZip": "off",
+				"useLayeredStyles": "off",
+				"useLogicalProperties": "error",
+				"useLowercaseTestTitle": "off",
+				"useMatchingFunctionName": "off",
+				"useMathAbs": "off",
+				"useMathTrunc": "off",
+				"useModernMathApis": "off",
+				"useNamedFunction": "off",
 				"useNamedLayer": "off",
-				"useNullishCoalescing": "off",
+				"useNegativeIndex": "off",
+				"useNextScriptForGoogleAnalytics": "off",
+				"useNullishCoalescing": "error",
+				"useObjectFromEntries": "off",
+				"usePackageJsonCpu": "off",
+				"usePackageJsonEngines": "off",
+				"usePackageJsonValidCpu": "off",
+				"usePackageJsonValidEngines": "off",
+				"usePackageJsonValidLicense": "error",
+				"usePackageJsonValidOs": "off",
+				// "usePlaywrightWebFirstAssertions": "off", // Playwright
+				"usePromiseParamNames": "off",
+				"usePromiseRejectErrors": "error",
 				"useReactCompiler": "off",
 				"useReactFunctionComponentDefinition": "off",
+				"useReactNamingConvention": "off",
+				// "useReactNativeValidPlatformColors": "off", // React Native
+				"useRegexIgnoreCase": "off",
 				"useRegexpExec": "off",
-				"useStringStartsEndsWith": "off",
 				// "useScopedStyles": "off", // Svelte: tidak memakai Svelte
-				"useTailwindSortedClasses": "off"
+				"useSetHas": "off",
+				"useSetMethods": "off",
+				"useSetSize": "off",
+				"useSimplifiedBooleanReturn": "off",
+				"useSingleTopLevelHeading": "off",
+				"useSpyOn": "off",
+				"useStrictBooleanExpressions": "off",
+				"useStringStartsEndsWith": "off",
+				// "useSvelteEventDispatcherTypes": "off", // Svelte
+				// "useSvelteKitResolve": "off", // Svelte
+				// "useSvelteKitRuneImports": "off", // Svelte
+				// "useSvelteReactiveClasses": "off", // Svelte
+				// "useSvelteShorthandDirective": "off", // Svelte
+				// "useSvelteStoreInitialValue": "off", // Svelte
+				"useSvgViewBox": "error",
+				"useTailwindSortedClasses": "off",
+				// "useTailwindStaticClassStrings": "off", // Tailwind CSS
+				// "useTailwindVariablesShorthand": "off", // Tailwind CSS
+				// "useTanstackQueryExhaustiveDependencies": "off", // TanStack
+				// "useTanstackQueryInfiniteQueryPropertyOrder": "off", // TanStack
+				// "useTanstackQueryMutationPropertyOrder": "off", // TanStack
+				// "useTanstackQueryQueryOptions": "off", // TanStack
+				// "useTanstackQueryStableQueryClient": "off", // TanStack
+				"useTopLevelDescribe": "off",
+				"useTopLevelHeading": "off",
+				"useTopLevelRequire": "off",
+				"useUnaryMinus": "off",
+				"useValidCharacterComparison": "off",
+				"useValidNamespaceImports": "off",
+				"useValidTestTitle": "off",
+				// "useVueBaseImport": "off", // Vue
+				// "useVueBlockOrder": "off", // Vue
+				// "useVueBooleanPropTypeFirst": "off", // Vue
+				// "useVueComponentIs": "off", // Vue
+				// "useVueComputedPropertyReturn": "off", // Vue
+				// "useVueConsistentBooleanPropStyle": "off", // Vue
+				// "useVueConsistentDefineEmitsDeclaration": "off", // Vue
 				// "useVueConsistentDefinePropsDeclaration": "off", // Vue: tidak ada kode Vue di project ini
+				// "useVueConsistentEventHyphenation": "off", // Vue
+				// "useVueConsistentPropNameCasing": "off", // Vue
+				// "useVueConsistentVForDelimiter": "off", // Vue
+				// "useVueConsistentVOnHandlerStyle": "off", // Vue
+				// "useVueConsistentVSlotStyle": "off", // Vue
+				// "useVueDefaultExport": "off", // Vue
+				// "useVueDefaultProp": "off", // Vue
+				// "useVueDefineOptions": "off", // Vue
+				// "useVueDefinePropsDestructuring": "off", // Vue
+				// "useVueEmitsValidatorReturn": "off", // Vue
+				// "useVueEmitValidator": "off", // Vue
+				// "useVueExpose": "off", // Vue
+				// "useVueMacroVariableName": "off", // Vue
+				// "useVueMatchingComponentFileName": "off", // Vue
 				// "useVueNextTickPromise": "off", // Vue: tidak ada kode Vue di project ini
+				// "useVueOneComponentPerFile": "off", // Vue
+				// "useVuePropTypeConstructor": "off", // Vue
+				// "useVueRegisteredComponentNameCasing": "off", // Vue
+				// "useVueRenderReturn": "off", // Vue
+				// "useVueSeparateStaticClass": "off", // Vue
+				// "useVueSingleEventPayload": "off", // Vue
+				// "useVueSlotNameCasing": "off", // Vue
+				// "useVueSlotsAsFunctions": "off", // Vue
+				// "useVueTemplateRef": "off", // Vue
+				// "useVueToggleInsideTransition": "off", // Vue
+				// "useVueTypedObjectProps": "off", // Vue
+				// "useVueTypedProps": "off", // Vue
+				// "useVueTypedRef": "off", // Vue
+				// "useVueValidAttributeName": "off", // Vue
+				// "useVueValidDefaultProp": "off", // Vue
+				// "useVueValidDefineEmits": "off", // Vue
+				// "useVueValidDefineOptions": "off", // Vue
+				// "useVueValidDefineProps": "off", // Vue
+				// "useVueValidNextTick": "off", // Vue
 				// "useVueValidVFor": "off", // Vue: tidak ada kode Vue di project ini
+				// "useVueValidVIs": "off", // Vue
+				// "useVueValidVMemo": "off", // Vue
+				// "useVueValidVModel": "off", // Vue
+				// "useVueValidVShow": "off", // Vue
+				// "useVueValidVSlot": "off", // Vue
+				// "useVueVModel": "off", // Vue
+				// "useVueVOnExact": "off", // Vue
+				"useWhileLoopCondition": "off"
 			},
 			"performance": {
-				"noAccumulatingSpread": "off",
+				"noAccumulatingSpread": "error",
 				"noAwaitInLoops": "off",
 				"noBarrelFile": "off",
 				"noDelete": "off",
-				"noDynamicNamespaceImportAccess": "off",
+				"noDynamicNamespaceImportAccess": "error",
 				"noImgElement": "off",
 				"noJsxPropsBind": "off",
 				"noNamespaceImport": "off",
 				"noReExportAll": "off",
 				"noSyncScripts": "off",
 				"noUnwantedPolyfillio": "off",
-				"useDomNodeTextContent": "off",
+				"useDomNodeTextContent": "error",
 				"useGoogleFontPreconnect": "off",
 				// "useSolidForComponent": "off", // Solid: tidak memakai SolidJS
 				"useTopLevelRegex": "off",
 				"useVueVapor": "off"
 			},
+			"preset": "none",
 			"security": {
-				"noBlankTarget": "off",
+				"noBlankTarget": "error",
 				"noDangerouslySetInnerHtml": "warn",
 				"noDangerouslySetInnerHtmlWithChildren": "off",
 				"noGlobalEval": "error",
-				"noScriptUrl": "off",
+				"noScriptUrl": "error",
 				"noSecrets": "off",
 				"useIframeSandbox": "off"
 			},
@@ -489,7 +871,7 @@
 				"noCommonJs": "off",
 				"noContinue": "off",
 				"noDefaultExport": "off",
-				"noDescendingSpecificity": "off",
+				"noDescendingSpecificity": "error",
 				// "noDoneCallback": "off", // test runner: belum ada test runner di project
 				"noEnum": "off",
 				"noExcessiveClassesPerFile": "off",
@@ -507,7 +889,7 @@
 				"noMultilineString": "off",
 				"noNamespace": "off",
 				"noNegationElse": "off",
-				"noNestedTernary": "off",
+				"noNestedTernary": "error",
 				"noNonNullAssertion": "warn",
 				"noParameterAssign": "off",
 				"noParameterProperties": "off",
@@ -540,7 +922,7 @@
 				"noValueAtRule": "off",
 				// "noVueOptionsApi": "off", // Vue: tidak ada kode Vue di project ini
 				"noYodaExpression": "off",
-				"useArrayLiterals": "off",
+				"useArrayLiterals": "error",
 				"useAsConstAssertion": "off",
 				"useAtIndex": "off",
 				"useBlockStatements": "error",
@@ -570,15 +952,15 @@
 				"useConst": "error",
 				"useDefaultParameterLast": "off",
 				"useDefaultSwitchClause": "off",
-				"useDeprecatedReason": "off",
+				"useDeprecatedReason": "error",
 				"useDestructuring": "off",
 				"useDomQuerySelector": "off",
 				"useEnumInitializers": "off",
-				"useErrorCause": "off",
+				"useErrorCause": "error",
 				"useExplicitLengthCheck": "off",
-				"useExponentiationOperator": "off",
+				"useExponentiationOperator": "error",
 				"useExportsLast": "off",
-				"useExportType": "off",
+				"useExportType": "error",
 				"useFilenamingConvention": {
 					"level": "error",
 					"options": {
@@ -595,7 +977,7 @@
 				"useImportsFirst": "off",
 				"useImportType": "warn",
 				"useInputName": "off",
-				"useLiteralEnumMembers": "off",
+				"useLiteralEnumMembers": "error",
 				"useNamedCaptureGroup": "off",
 				// "useLoneExecutableDefinition": "off", // GraphQL: tidak memakai GraphQL
 				"useNamingConvention": "off",
@@ -610,7 +992,7 @@
 				"useReduceTypeParameter": "off",
 				"useSelfClosingElements": "warn",
 				"useShorthandAssign": "warn",
-				"useShorthandFunctionType": "off",
+				"useShorthandFunctionType": "error",
 				"useSingleVarDeclarator": "off",
 				"useSpreadOverApply": "off",
 				"useSymbolDescription": "off",
@@ -621,7 +1003,7 @@
 				// "useTestHooksOnTop": "off", // test runner: belum ada test runner di project
 				"useThisInClassMethods": "off",
 				"useThrowNewError": "off",
-				"useThrowOnlyError": "off",
+				"useThrowOnlyError": "error",
 				"useTrimStartEnd": "off",
 				"useUnicodeRegex": "off",
 				"useUnifiedTypeSignatures": "off",
@@ -634,18 +1016,18 @@
 			},
 			"suspicious": {
 				"noAlert": "off",
-				"noApproximativeNumericConstant": "off",
+				"noApproximativeNumericConstant": "error",
 				"noArrayIndexKey": "warn",
-				"noAssignInExpressions": "off",
-				"noAsyncPromiseExecutor": "off",
-				"noBiomeFirstException": "off",
+				"noAssignInExpressions": "error",
+				"noAsyncPromiseExecutor": "error",
+				"noBiomeFirstException": "error",
 				"noBitwiseOperators": "off",
-				"noCatchAssign": "off",
-				"noClassAssign": "off",
-				"noCommentText": "off",
-				"noCompareNegZero": "off",
-				"noConfusingLabels": "off",
-				"noConfusingVoidType": "off",
+				"noCatchAssign": "error",
+				"noClassAssign": "error",
+				"noCommentText": "error",
+				"noCompareNegZero": "error",
+				"noConfusingLabels": "error",
+				"noConfusingVoidType": "error",
 				"noConsole": {
 					"level": "warn",
 					"options": {
@@ -658,74 +1040,74 @@
 					}
 				},
 				"noConstantBinaryExpressions": "off",
-				"noConstEnum": "off",
-				"noControlCharactersInRegex": "off",
+				"noConstEnum": "error",
+				"noControlCharactersInRegex": "error",
 				"noDebugger": "error",
-				"noDeprecatedImports": "off",
-				"noDeprecatedMediaType": "off",
-				"noDocumentCookie": "off",
+				"noDeprecatedImports": "error",
+				"noDeprecatedMediaType": "error",
+				"noDocumentCookie": "error",
 				"noDocumentImportInPage": "off",
 				"noDoubleEquals": "warn",
-				"noDuplicateAtImportRules": "off",
-				"noDuplicateCase": "off",
-				"noDuplicateClassMembers": "off",
-				"noDuplicateCustomProperties": "off",
+				"noDuplicateAtImportRules": "error",
+				"noDuplicateCase": "error",
+				"noDuplicateClassMembers": "error",
+				"noDuplicateCustomProperties": "error",
 				"noDuplicateDependencies": "off",
 				"noDuplicatedSpreadProps": "off",
-				"noDuplicateElseIf": "off",
-				"noDuplicateEnumValues": "off",
-				"noDuplicateFields": "off",
-				"noDuplicateFontNames": "off",
+				"noDuplicateElseIf": "error",
+				"noDuplicateEnumValues": "error",
+				"noDuplicateFields": "error",
+				"noDuplicateFontNames": "error",
 				// "noDuplicateGraphqlOperationName": "off", // GraphQL: tidak memakai GraphQL
-				"noDuplicateJsxProps": "off",
-				"noDuplicateObjectKeys": "off",
-				"noDuplicateParameters": "off",
-				"noDuplicateProperties": "off",
+				"noDuplicateJsxProps": "error",
+				"noDuplicateObjectKeys": "error",
+				"noDuplicateParameters": "error",
+				"noDuplicateProperties": "error",
 				// "noConditionalExpect": "off", // test runner: belum ada test runner di project
 				// "noDrizzleDeleteWithoutWhere": "off", // Drizzle ORM: tidak memakai Drizzle/ORM apapun
 				// "noDrizzleUpdateWithoutWhere": "off", // Drizzle ORM: tidak memakai Drizzle/ORM apapun
 				// "noDuplicateFieldDefinitionNames": "off", // GraphQL: tidak memakai GraphQL
 				"noDuplicateSelectors": "off",
-				"noDuplicateSelectorsKeyframeBlock": "off",
+				"noDuplicateSelectorsKeyframeBlock": "error",
 				// "noDuplicateTestHooks": "off", // test runner: belum ada test runner di project
-				"noEmptyBlock": "off",
+				"noEmptyBlock": "error",
 				"noEmptyBlockStatements": "off",
-				"noEmptyInterface": "off",
+				"noEmptyInterface": "error",
 				"noEmptyObjectKeys": "off",
 				"noEmptySource": "off",
 				"noEqualsToNull": "off",
 				"noEvolvingTypes": "off",
 				"noExplicitAny": "warn",
 				// "noExportsInTest": "off", // test runner: belum ada test runner di project
-				"noExtraNonNullAssertion": "off",
-				"noFallthroughSwitchClause": "off",
+				"noExtraNonNullAssertion": "error",
+				"noFallthroughSwitchClause": "error",
 				// "noFocusedTests": "off", // test runner: belum ada test runner di project
 				"noForIn": "off",
-				"noFunctionAssign": "off",
-				"noGlobalAssign": "off",
-				"noGlobalIsFinite": "off",
-				"noGlobalIsNan": "off",
+				"noFunctionAssign": "error",
+				"noGlobalAssign": "error",
+				"noGlobalIsFinite": "error",
+				"noGlobalIsNan": "error",
 				"noHeadImportInDocument": "off",
-				"noImplicitAnyLet": "off",
-				"noImportAssign": "off",
-				"noImportantInKeyframe": "off",
-				"noImportCycles": "off",
-				"noIrregularWhitespace": "off",
+				"noImplicitAnyLet": "error",
+				"noImportAssign": "error",
+				"noImportantInKeyframe": "error",
+				"noImportCycles": "error",
+				"noIrregularWhitespace": "error",
 				"noJsxLeakedDollar": "off",
-				"noLabelVar": "off",
-				"noLeakedRender": "off",
+				"noLabelVar": "error",
+				"noLeakedRender": "error",
 				"noLoopFunc": "off",
-				"noMisleadingCharacterClass": "off",
-				"noMisleadingInstantiator": "off",
+				"noMisleadingCharacterClass": "error",
+				"noMisleadingInstantiator": "error",
 				"noMisplacedAssertion": "off",
-				"noMisrefactoredShorthandAssign": "off",
+				"noMisrefactoredShorthandAssign": "error",
 				"noNestedPromises": "off",
-				"noNonNullAssertedOptionalChain": "off",
-				"noOctalEscape": "off",
+				"noNonNullAssertedOptionalChain": "error",
+				"noOctalEscape": "error",
 				"noParametersOnlyUsedInRecursion": "off",
-				"noProto": "off",
-				"noPrototypeBuiltins": "off",
-				"noQuickfixBiome": "off",
+				"noProto": "error",
+				"noPrototypeBuiltins": "error",
+				"noQuickfixBiome": "error",
 				"noReactForwardRef": "off",
 				"noReactSpecificProps": "off",
 				// "noPlaywrightElementHandle": "off", // Playwright: tidak ada setup E2E (Playwright)
@@ -742,47 +1124,47 @@
 				// "noReactNativeLiteralColors": "off", // React Native: tidak memakai React Native (web-only Next.js)
 				// "noReactNativeRawText": "off", // React Native: tidak memakai React Native (web-only Next.js)
 				"noReactStringRefs": "off",
-				"noRedeclare": "off",
-				"noRedundantUseStrict": "off",
+				"noRedeclare": "error",
+				"noRedundantUseStrict": "error",
 				"noReturnAssign": "off",
 				"noSelfCompare": "error",
-				"noShadow": "off",
-				"noShadowRestrictedNames": "off",
-				"noShorthandPropertyOverrides": "off",
+				"noShadow": "error",
+				"noShadowRestrictedNames": "error",
+				"noShorthandPropertyOverrides": "error",
 				// "noSkippedTests": "off", // test runner: belum ada test runner di project
-				"noSparseArray": "off",
-				"noSuspiciousSemicolonInJsx": "off",
-				"noTemplateCurlyInString": "off",
-				"noThenProperty": "off",
-				"noTsIgnore": "off",
+				"noSparseArray": "error",
+				"noSuspiciousSemicolonInJsx": "error",
+				"noTemplateCurlyInString": "error",
+				"noThenProperty": "error",
+				"noTsIgnore": "error",
 				"noUnassignedVariables": "off",
 				"noUndeclaredEnvVars": "off",
-				"noUnknownAtRules": "off",
+				"noUnknownAtRules": "error",
 				"noUnknownAttribute": "off",
 				"noUnnecessaryConditions": "off",
-				"noUnsafeDeclarationMerging": "off",
-				"noUnsafeNegation": "off",
+				"noUnsafeDeclarationMerging": "error",
+				"noUnsafeNegation": "error",
 				"noUntrustedLicenses": "off",
 				"noUnusedExpressions": "off",
-				"noUselessEscapeInString": "off",
-				"noUselessRegexBackrefs": "off",
+				"noUselessEscapeInString": "error",
+				"noUselessRegexBackrefs": "error",
 				"noVar": "error",
 				// "noVueArrowFuncInWatch": "off", // Vue: tidak ada kode Vue di project ini
-				"noWith": "off",
-				"useAdjacentOverloadSignatures": "off",
+				"noWith": "error",
+				"useAdjacentOverloadSignatures": "error",
 				"useArraySortCompare": "off",
 				"useAwait": "off",
 				"useBaseline": "off",
-				"useBiomeIgnoreFolder": "off",
-				"useDefaultSwitchClauseLast": "off",
+				"useBiomeIgnoreFolder": "error",
+				"useDefaultSwitchClauseLast": "error",
 				"useDeprecatedDate": "off",
 				"useErrorMessage": "off",
-				"useGetterReturn": "off",
-				"useGoogleFontDisplay": "off",
+				"useGetterReturn": "error",
+				"useGoogleFontDisplay": "error",
 				"useGuardForIn": "off",
-				"useIsArray": "off",
-				"useIterableCallbackReturn": "off",
-				"useNamespaceKeyword": "off",
+				"useIsArray": "error",
+				"useIterableCallbackReturn": "error",
+				"useNamespaceKeyword": "error",
 				"useNumberToFixedDigitsArgument": "off",
 				"useRequiredScripts": "off",
 				"useStaticResponseMethods": "off",

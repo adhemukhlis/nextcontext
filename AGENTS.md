@@ -9,7 +9,7 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun install --frozen-lockfile`: install
 - `bun run dev`: dev server
 - `bunx biome ci .`: lint and format check (`bun run fix` applies safe fixes)
-- `bun run check`: content lint, snippet typecheck and snippet lint (`check:content`, `check:snippets`)
+- `bun run check`: complete Biome rule list, content lint, snippet typecheck and snippet lint (`check:rules`, `check:content`, `check:snippets`)
 - `bun run check:links`: external links in `content/` resolve (network; weekly in CI)
 - `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
@@ -35,6 +35,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
 - Plain CSS in `src/styles/global.css`. Keep light/dark mode (`prefers-color-scheme`), print styles, and two fonts only, loaded with `next/font/google` in `src/app/layout.tsx`: DM Mono for text, weights 400 and 500 (it has no bold), and Cascadia Code for code blocks and inline code. `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
 - Biome enforces code style. When a new convention is agreed, find the Biome rule for it (nursery included) or write a small GritQL plugin in `biome/`, and check that a wrong sample fails.
+- Keep the Biome configs explicit: no presets or domains, and one line per rule in `biome.jsonc`. After a Biome update, `bun run check:rules` lists the rules to add; decide each one.
 - `biome.jsonc` covers the repository, `biome/snippets.jsonc` the snippets in `content/`: tabs, single quotes, no semicolons, `type` over `interface`, explicit return types, `@/` imports, and `function` declarations instead of arrows assigned to a name. Use an arrow only where it is needed: a callback, a variable that needs a function type, or a lexical `this`. Name files and folders in lower-kebab-case.
 
 ## Content rules (`content/<module>/<slug>.md`)
