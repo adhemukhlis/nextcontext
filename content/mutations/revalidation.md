@@ -5,13 +5,13 @@ order: 3
 updated: 2026-12-27
 ---
 
-After a write, invalidate the data by tag, not by path.
+Invalidate by tag after a write, not by path.
 
 ## Rules
 
 - In a Server Action, call `updateTag` so visitors see their own change.
-- In Route Handlers, such as webhooks, call `revalidateTag(tag, 'max')`; use `{ expire: 0 }` if old data must vanish now.
-- If the changed data is not cached, call `refresh()`.
+- In Route Handlers, call `revalidateTag(tag, 'max')`; use `{ expire: 0 }` if old data must vanish now.
+- For uncached data, call `refresh()`.
 - Use `revalidatePath` only if tags are unknown.
 - Invalidate after the write succeeds and before `redirect`, which throws.
 - Authenticate webhooks; validate their input.
@@ -34,12 +34,12 @@ import { revalidateTag } from 'next/cache'
 import * as v from 'valibot'
 import { isSignedByCms } from '@/lib/cms'
 
-const Event = v.object({ postId: v.string() })
+const Event = v.pipe(v.string(), v.parseJson(), v.object({ postId: v.string() }))
 
 export async function POST(request: Request) {
 	const body = await request.text()
 	if (!(await isSignedByCms(request.headers, body))) return new Response(null, { status: 401 })
-	const event = v.safeParse(Event, JSON.parse(body))
+	const event = v.safeParse(Event, body)
 	if (!event.success) return new Response(null, { status: 400 })
 	revalidateTag(`post-${event.output.postId}`, 'max')
 	return new Response(null, { status: 204 })
@@ -48,9 +48,8 @@ export async function POST(request: Request) {
 
 ## Gotchas
 
-- `revalidatePath('/posts/[id]')` does nothing without `'page'` or `'layout'`; `/posts/1` needs no type.
-- With a type, include route groups: `/(shop)/posts/[id]`.
-- `updateTag` and `refresh` throw in Route Handlers.
+- A pattern needs a type and its route groups: `revalidatePath('/(shop)/posts/[id]', 'page')`. `/posts/1` needs neither.
+- With `partialPrefetching`, that call breaks pages that read `params` outside `<Suspense>`: 500 on 16.5.3. Use tags.
 
 ## Sources
 
