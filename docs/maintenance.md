@@ -2,6 +2,18 @@
 
 Log of `maintain-loop` passes, newest first.
 
+## 2026-12-27, third pass
+
+- Next.js 16.5.3, Biome 2.6.12, Bun 1.5.0
+- Reviewed: endpoints/proxy, endpoints/route-handlers, errors/error-handling, mutations/after, mutations/forms, mutations/revalidation, navigation/navigation-hooks, navigation/redirects, security/authentication, security/data-access-layer
+- Updates, features, deprecated: nothing to do
+- Improve: `revalidation` warns about `revalidatePath` with `'page'`; its webhook snippet answers 400, not 500, to a body that is not JSON
+- Tested with `next start`, 16.5.3: `revalidatePath('/products/[slug]', 'page')` on the code of the `cached-listing` guide gives 500 on every product page, 3 of 3. It works with `params` under `<Suspense>` (5 of 5), or without `partialPrefetching`
+- Not explained: after `{ expire: 0 }` from a Route Handler, the first visit to a dynamic route in a scratch app got the data of the build. The code of the `docker-cdn` guide shows the new price at once. Timing, shared data, `cacheLife` and a second tag are not the cause. Do not add it to `content/`
+- Gaps tried: odd input to search, page paths, `Accept` and `/mcp`; 320 px, print, Lighthouse (100 in all four categories)
+- Left as is: `Accept` matches `text/markdown` without its `q` value; 17 overlap pairs, short rules that each page needs alone
+- Open: MCP and AI Catalog versions not checked in this pass; the two results above not tested on Vercel; `/evals` results predate the content changes
+
 ## 2026-12-27, second pass
 
 - Next.js 16.5.3, Biome 2.6.12, Bun 1.5.0, MCP 2026-07-28
