@@ -2,7 +2,7 @@
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
 order: 4
-updated: 2026-12-22
+updated: 2026-12-28
 ---
 
 Run this list against a real production build before every launch.
@@ -15,7 +15,7 @@ Run this list against a real production build before every launch.
 - Measure with **Lighthouse** in incognito against `next build && next start`, never `next dev`.
 - Report field data with `useReportWebVitals` from a small client component in the root layout.
 - Add `error.tsx`, `app/global-error.tsx` and `not-found.tsx`, plus metadata, sitemap, robots and security headers or a CSP.
-- Export `register` and `onRequestError` from `instrumentation.ts` to report server errors.
+- Export `onRequestError` from `instrumentation.ts` to report server errors, and `register` for startup checks.
 
 ## Do / Don't
 
