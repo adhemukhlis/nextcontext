@@ -12,6 +12,7 @@ Where several spellings work, use this one, and let Biome enforce it.
 - Declare functions with `function`, so they stand out from variables.
 - Use an arrow only where needed: a callback, a variable with a function type, or a lexical `this`.
 - Add `useMemo`, `useCallback` or `memo` only for precise control; the React Compiler does the rest.
+- Export by name. Use a default export only where Next.js needs one, in `src/app` and config files.
 - Format with tabs, single quotes and no semicolons.
 - Order imports: Node.js and packages, then `@/` and relative paths, then types, with a blank line between groups.
 - Write colors as `oklch(lightness chroma hue)`, with the lightness in percent. Use hex only where OKLCH fails, such as in `next/og`.

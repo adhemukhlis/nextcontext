@@ -46,6 +46,7 @@
 				"useSortedEnumMembers": "on",
 				"useSortedInterfaceMembers": "on",
 				"useSortedKeys": "on",
+				"useSortedPackageJson": "on",
 				"useSortedProperties": "on",
 				"useSortedTypeFields": "on"
 			}
@@ -579,6 +580,35 @@
 			}
 		}
 	},
+	"overrides": [
+		{
+			// useSortedPackageJson orders this file; with useSortedKeys also on, Biome never finishes.
+			"assist": {
+				"actions": {
+					"source": {
+						"useSortedKeys": "off"
+					}
+				}
+			},
+			"includes": [
+				"**/package.json"
+			]
+		},
+		{
+			// Next.js needs default exports in src/app only.
+			"includes": [
+				"src/**",
+				"!src/app/**"
+			],
+			"linter": {
+				"rules": {
+					"style": {
+						"noDefaultExport": "error"
+					}
+				}
+			}
+		}
+	],
 	"vcs": {
 		"clientKind": "git",
 		"enabled": true,
