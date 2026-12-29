@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 /** Files of `src/assets/` by the last segment of their URL, `/assets/<name>`. Content pages link them. */
 export const setupFiles = {
+	'biome-jsonc': 'biome.jsonc',
 	'bunfig-toml': 'bunfig.toml',
 	'env-example': 'env.example',
 	gitignore: 'gitignore',

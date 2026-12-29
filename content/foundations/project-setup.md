@@ -75,11 +75,13 @@ cp .env.example .env.local
 
 ```bash
 bun add -dE @biomejs/biome@latest
-mv biome.json biome.jsonc
-bunx biome migrate --write
+rm biome.json
 ```
 
-Add `"!public"` to `files.includes`, then add the rules from [Code Style](/foundations/code-style).
+Copy [biome.jsonc](/assets/biome-jsonc) to the root, then run `bunx biome migrate --write`. It enforces [Code Style](/foundations/code-style).
+
+> - It uses no preset: every active rule has its own line.
+> - Rewrite the hex colors in `globals.css` as `oklch()`; Biome cannot fix them.
 
 ### 9. Merge into `package.json`
 

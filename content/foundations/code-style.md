@@ -35,52 +35,10 @@ Where several spellings work, use this one, and let Biome enforce it.
 
 ## Snippet
 
-Merge into `linter.rules` in `biome.jsonc`:
+Copy [biome.jsonc](/assets/biome-jsonc) to the root. It turns on every rule above that Biome can check, one line per rule. Then run:
 
-```json
-{
-	"nursery": {
-		"useConsistentFunctionStyle": { "level": "error", "options": { "style": "declaration" } },
-		"noJsRestrictedProperties": { "level": "error", "options": { "entries": [
-			{ "object": "crypto", "property": "randomUUID" },
-			{ "property": "toLocaleDateString" }
-		] } },
-		"noFloatingPromises": "error",
-		"noMisusedPromises": "error",
-		"useAwaitThenable": "error",
-		"useExhaustiveSwitchCases": "error",
-		"noMissingThrow": "error",
-		"noInvalidFetchOptions": "error",
-		"useNullishCoalescing": "error",
-		"useLogicalProperties": "error",
-		"useConsistentLightnessNotation": "error"
-	},
-	"suspicious": { "noShadow": "error" },
-	"style": {
-		"noHexColors": "error",
-		"noNestedTernary": "error",
-		"useConsistentTypeDefinitions": { "level": "error", "options": { "style": "type" } },
-		"useFilenamingConvention": { "level": "error", "options": { "filenameCases": ["kebab-case"] } },
-		"noRestrictedImports": { "level": "error", "options": { "patterns": [{ "group": ["../**"] }] } },
-		"useNodejsImportProtocol": "error"
-	}
-}
-```
-
-Merge into the top level of `biome.jsonc`, then run `bunx biome check --write`:
-
-```json
-{
-	"formatter": { "indentStyle": "tab" },
-	"javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
-	"assist": { "actions": { "source": { "organizeImports": { "level": "on", "options": { "groups": [
-		{ "type": false, "source": [":NODE:", ":PACKAGE_WITH_PROTOCOL:", ":PACKAGE:"] },
-		":BLANK_LINE:",
-		{ "type": false, "source": [":ALIAS:", ":PATH:"] },
-		":BLANK_LINE:",
-		{ "type": true }
-	] } } } } }
-}
+```bash
+bunx biome check --write
 ```
 
 ## Gotchas
@@ -88,9 +46,9 @@ Merge into the top level of `biome.jsonc`, then run `bunx biome check --write`:
 - Snippets on this site keep imports in one block to stay short; Biome regroups them.
 - Sorting moves CSS Module imports, and CSS order follows import order. Do not let two modules depend on it.
 - A bare import such as `import './global.css'` stays in place, and Biome sorts the imports above and below it separately.
-- The scaffold installs an older Biome. Update it first, as in [Project Setup](/foundations/project-setup); newer releases lint SVG, so exclude `public`.
+- The scaffold installs an older Biome. Update it first, as in [Project Setup](/foundations/project-setup).
 - `nursery` rules may change between releases.
-- The scaffold's CSS breaks two rules: rewrite its hex colors by hand, and run `bunx biome lint --write --unsafe --only=nursery/useLogicalProperties`.
+- Biome cannot fix hex colors; rewrite those of the scaffold by hand.
 - The build adds a hex fallback for older browsers to colors in CSS, but not to `themeColor` or `manifest.ts`.
 - OKLCH lightness is not a contrast ratio; still check text for 4.5:1.
 - Biome checks file names, not folder names.
