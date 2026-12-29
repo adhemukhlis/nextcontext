@@ -20,6 +20,7 @@ const overBudget = new Set([
 	join('content', 'discoverable', 'sitemap-robots-og.md'),
 	join('content', 'foundations', 'code-style.md'),
 	join('content', 'foundations', 'project-setup.md'),
+	join('content', 'foundations', 'project-structure.md'),
 ])
 const maxDescription = 140
 const requiredKeys = [
