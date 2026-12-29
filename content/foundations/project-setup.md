@@ -1,23 +1,22 @@
 ---
 title: Project Setup
-description: Scaffold with Bun, TypeScript strict, Biome and src/, and the baseline next.config.ts
+description: Create a new Next.js app and configure it before you write the first feature
 order: 1
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
-One command, one config.
+Do this once, at the start. The other pages assume this setup.
 
 ## Rules
 
-- Scaffold with the command below. Name each yes and no: `--yes` fills gaps from saved preferences.
-- Keep the React Compiler; it replaces `useMemo`.
-- Complete `next.config.ts` as below; the scaffold omits options.
-- Run scripts as `bun --bun next …`; without `--bun`, `next` runs on Node.js.
-- Run Biome and `next typegen && tsc --noEmit` in CI; `next build` does not lint.
-- Lint as in [Code Style](/foundations/code-style).
-- Write `AGENTS.md` as in [Coding Agents](/quality/coding-agents).
-- Commit `bun.lock` and `.env.example`; ignore `.next`, `next-env.d.ts` and other `.env*`.
-- Set `lang` on `<html>`.
+- Scaffold with the command below.
+- Keep the React Compiler; add `useMemo`, `useCallback` or `memo` only for precise control.
+- Add the missing options to `next.config.ts`; keep what the scaffold wrote.
+- Run scripts as `bun --bun next …`, or `next` runs on Node.js.
+- Run Biome, as in [Code Style](/foundations/code-style), and `next typegen && tsc --noEmit` in CI; `next build` does not lint.
+- Replace the generated `AGENTS.md` as in [Coding Agents](/quality/coding-agents).
+- Commit `bun.lock` and `.env.example`; ignore other `.env*`.
+- Set `lang` on `<html>` to the content's language.
 
 ## Do / Don't
 
@@ -25,12 +24,12 @@ One command, one config.
 | --- | --- |
 | Configure in `next.config.ts` | Add a custom server, webpack or Babel config |
 | Fix type errors | Set `typescript.ignoreBuildErrors` |
-| Upgrade with `bunx next upgrade` | Skip security patches |
+| Upgrade with `bunx next upgrade` | Bump `next` alone by hand |
 
 ## Snippet
 
 ```bash
-bun create next-app@latest my-app --yes \
+bun create next-app@latest my-app \
   --app \
   --src-dir \
   --typescript \
@@ -38,11 +37,7 @@ bun create next-app@latest my-app --yes \
   --react-compiler \
   --cache-components \
   --biome \
-  --use-bun \
-  --no-agents-md \
-  --no-eslint \
-  --no-tailwind \
-  --no-agent-feedback
+  --use-bun
 ```
 
 ```ts
@@ -50,12 +45,14 @@ bun create next-app@latest my-app --yes \
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+	// Add
 	agentRules: false,
+	poweredByHeader: false,
+	typedRoutes: true,
+	// Already there; keep `turbopack` too.
 	cacheComponents: true,
 	partialPrefetching: true,
-	poweredByHeader: false,
 	reactCompiler: true,
-	typedRoutes: true,
 }
 
 export default nextConfig
@@ -63,9 +60,9 @@ export default nextConfig
 
 ## Gotchas
 
-- Next.js requires Node.js 20.9+; Bun is a verified adapter.
+- Next.js requires Node.js 20.9+; Bun is a verified adapter, so test the build on Bun.
 - With `typedRoutes`, cast a non-literal `href` with `as Route`.
-- `next typegen` loads `next.config.ts`, so variables it reads must exist in CI.
+- `next typegen` loads `next.config.ts`, so CI needs the variables it reads.
 
 ## Sources
 

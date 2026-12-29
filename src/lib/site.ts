@@ -11,7 +11,7 @@ const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
 const siteUrl = (process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
-	contentUpdated: '2026-12-28',
+	contentUpdated: '2026-12-29',
 	description: 'Unofficial, opinionated Next.js 16 for AI coding agents and developers: one modern way per decision, no legacy patterns, as lean Markdown and llms.txt.',
 	disclaimer: 'Unofficial. Not affiliated with Vercel or the Next.js team.',
 	name: 'nextcontext',
