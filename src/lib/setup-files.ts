@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+/** Files of `setup/` by the last segment of their URL, `/assets/<name>`. Project Setup links them. */
+export const setupFiles = {
+	'bunfig-toml': 'bunfig.toml',
+	gitignore: 'gitignore',
+	'next-config-ts': 'next.config.ts',
+	'package-json': 'package.json',
+	'tsconfig-json': 'tsconfig.json',
+} as const
+
+const basePath = '/assets/'
+
+export type SetupFile = keyof typeof setupFiles
+
+export function isSetupFile(name: string): name is SetupFile {
+	return Object.hasOwn(setupFiles, name)
+}
+
+/** Whether a site link points to a raw file instead of a page. */
+export function isSetupPath(path: string): boolean {
+	return path.startsWith(basePath) && isSetupFile(path.slice(basePath.length))
+}
+
+export function readSetupFile(name: SetupFile): string {
+	return readFileSync(join(process.cwd(), 'setup', setupFiles[name]), 'utf8')
+}

@@ -2,7 +2,7 @@
 title: Dependencies
 description: Which packages to allow, what Bun replaces, and how the rest are bundled
 order: 6
-updated: 2026-12-23
+updated: 2026-12-29
 ---
 
 Start from `next`, `react` and `react-dom`. Add a package only when the platform has no answer.
@@ -52,7 +52,7 @@ export default nextConfig
 ## Gotchas
 
 - A package in both lists fails the build.
-- Bun's built-ins exist only under `bun --bun next`; add `@types/bun` for types.
+- Bun's built-ins exist only when Next.js runs on Bun; add `@types/bun` for types.
 - `next/image` still uses the `sharp` that ships with Next.js.
 - On Linux, `Bun.Image` cannot read or write AVIF and HEIC; use WebP.
 - Set `timeZone` when formatting; the server's zone differs from the visitor's.

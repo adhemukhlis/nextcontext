@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { isSetupPath } from '../src/lib/setup-files'
 import { tasks } from '../src/lib/tasks'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
@@ -18,6 +19,7 @@ const maxChars = {
 const overBudget = new Set([
 	join('content', 'discoverable', 'sitemap-robots-og.md'),
 	join('content', 'foundations', 'code-style.md'),
+	join('content', 'foundations', 'project-setup.md'),
 	join('content', 'operate', 'deploying.md'),
 ])
 const maxDescription = 140
@@ -29,7 +31,8 @@ const requiredKeys = [
 ] as const
 /**
  * Section order. `Do / Don't` and `Decision` are alternatives for the second slot.
- * A page may open with `Outline`, the whole map of its topic. It can then leave out the sections in `outlineCovers`.
+ * A page may open with `Outline`, the whole map of its topic, or `Install & Setup`, its steps in order.
+ * It can then leave out the sections in `openerCovers`.
  */
 const sectionOrder = [
 	[
@@ -49,7 +52,11 @@ const sectionOrder = [
 		'Sources',
 	],
 ] as const
-const outlineCovers = new Set([
+const openers: readonly string[] = [
+	'Outline',
+	'Install & Setup',
+]
+const openerCovers = new Set([
 	"Do / Don't",
 	'Decision',
 	'Snippet',
@@ -81,6 +88,7 @@ const fenceLanguages = new Set([
 	'txt',
 	'md',
 	'yaml',
+	'toml',
 ])
 
 /** Packages a snippet may import (README Constraints). Local `@/` and `./` imports are placeholders. */
@@ -300,21 +308,21 @@ function checkFile(path: string): void {
 		if (/!\[/.test(prose)) {
 			report(file, lineNo, 'images are not supported')
 		}
-		if (/^>/.test(line)) {
-			report(file, lineNo, 'blockquotes are not supported')
+		if (/^>/.test(line) && !/^> (?!```)[^\s>#|]/.test(line)) {
+			report(file, lineNo, 'a note is `> ` and text or a list item, without tables, headings, code fences or nesting')
 		}
 		if (/^\s+([-*+]|\d+\.) /.test(line)) {
 			report(file, lineNo, 'nested lists are not supported')
 		}
 		for (const [, link] of prose.matchAll(/\]\((\/[^)]*)\)/g)) {
-			if (!existsSync(join(contentDir, `${link}.md`))) {
+			if (!isSetupPath(link) && !existsSync(join(contentDir, `${link}.md`))) {
 				report(file, lineNo, `\`${link}\` is not a page; link pages as /<module>/<slug>`)
 			}
 			if (section === 'Applies') {
 				appliesLinks.push(link)
 			}
 		}
-		if (section === 'Outline' || section === 'Rules' || section === 'Decision' || section === 'Steps') {
+		if (openers.includes(section) || section === 'Rules' || section === 'Decision' || section === 'Steps') {
 			for (const [pattern, why] of banned) {
 				if (pattern.test(line)) {
 					report(file, lineNo, `${why} in ## ${section}`)
@@ -352,14 +360,12 @@ function expectedOrder(kind: string, sections: readonly string[]): readonly (rea
 	if (kind === 'guide') {
 		return guideSectionOrder
 	}
-	if (sections[0] !== 'Outline') {
+	if (!openers.includes(sections[0])) {
 		return sectionOrder
 	}
-	const rest = sectionOrder.filter((slot) => slot.some((name) => !outlineCovers.has(name) || sections.includes(name)))
+	const rest = sectionOrder.filter((slot) => slot.some((name) => !openerCovers.has(name) || sections.includes(name)))
 	return [
-		[
-			'Outline',
-		],
+		openers,
 		...rest,
 	]
 }

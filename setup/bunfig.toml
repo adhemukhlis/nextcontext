@@ -1,0 +1,12 @@
+telemetry = false
+
+[install]
+peer = true
+linker = "isolated"
+globalStore = false
+saveTextLockfile = true
+concurrentScripts = 4
+
+[run]
+bun = true
+noOrphans = true

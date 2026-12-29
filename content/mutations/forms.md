@@ -2,16 +2,16 @@
 title: Forms
 description: Build and validate forms with Server Actions and next/form
 order: 2
-updated: 2026-12-26
+updated: 2026-12-28
 ---
 
-Validate on the server; keep user input.
+Validate on the server; keep the input.
 
 ## Rules
 
 - Validate with Valibot in the action; `required` is a hint.
-- Return errors and submitted values, never passwords. Pass values to `defaultValue`; React clears the form after an action.
-- Send a record's ID in a hidden input, or `bind` it in a Server Component, not in the Client Component.
+- Return errors and submitted values, never passwords, for `defaultValue`; React clears forms after an action.
+- Send a record's ID in a hidden input, or `bind` it in a Server Component, not a Client Component.
 - Disable the button with `pending`.
 - Link errors with `aria-describedby`, in an `aria-live` node.
 
@@ -19,8 +19,8 @@ Validate on the server; keep user input.
 
 | Need | Use |
 | --- | --- |
-| Change data | `<form action={serverAction}>` |
-| Errors or a result | `useActionState` in a Client Component |
+| Change data | `<form action={action}>` |
+| Errors, results | `useActionState` in a Client Component |
 | Shared button | `useFormStatus` in a form child |
 | Search in the URL | `<Form action="/search">` from `next/form` |
 
@@ -41,7 +41,7 @@ export async function signup(_prev: State, data: FormData): Promise<State> {
 	const result = v.safeParse(Signup, { email })
 	if (!result.success) return { email, error: result.issues[0].message }
 	await createUser(result.output)
-	redirect('/welcome')
+	redirect('/')
 }
 ```
 
@@ -65,9 +65,11 @@ export function SignupForm() {
 
 ## Gotchas
 
-- Clients can change these IDs; check ownership.
+- Clients can change IDs; check ownership.
+- A body over 1 MB fails; raise `experimental.serverActions.bodySizeLimit` in `next.config.ts`.
 
 ## Sources
 
 - [Forms](https://nextjs.org/docs/app/guides/forms)
-- [Form component](https://nextjs.org/docs/app/api-reference/components/form)
+- [Server Actions](https://nextjs.org/docs/app/guides/server-actions)
+- [Form](https://nextjs.org/docs/app/api-reference/components/form)

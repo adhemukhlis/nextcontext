@@ -1,12 +1,13 @@
 import { PageLink } from '@/components/page-link'
+import { isSetupPath } from '@/lib/setup-files'
 
 import type { ReactNode } from 'react'
 
 /**
  * Minimal Markdown renderer for trusted, in-repo content.
  * Supports: ##/### headings, paragraphs, flat - and 1. lists, GFM tables,
- * fenced code, inline `code`, **bold** and [links](url). Output is React
- * elements, so nothing is injected as raw HTML.
+ * > notes with paragraphs and lists, fenced code, inline `code`, **bold** and
+ * [links](url). Output is React elements, so nothing is injected as raw HTML.
  */
 
 type Block =
@@ -18,6 +19,10 @@ type Block =
 	| {
 			type: 'paragraph'
 			text: string
+	  }
+	| {
+			type: 'note'
+			blocks: Block[]
 	  }
 	| {
 			type: 'list'
@@ -40,7 +45,7 @@ function isTableRow(line: string): boolean {
 }
 
 function isBlockStart(line: string): boolean {
-	return /^(#{2,3} |```|\s*[-*] |\s*\d+\. |\|)/.test(line)
+	return /^(#{2,3} |```|\s*[-*] |\s*\d+\. |\||> )/.test(line)
 }
 
 function splitRow(line: string): string[] {
@@ -89,6 +94,15 @@ export function parseBlocks(source: string): Block[] {
 				head,
 				rows: body,
 				type: 'table',
+			})
+		} else if (line.startsWith('> ')) {
+			const note: string[] = []
+			for (; i < lines.length && lines[i].startsWith('> '); i++) {
+				note.push(lines[i].slice(2))
+			}
+			blocks.push({
+				blocks: parseBlocks(note.join('\n')),
+				type: 'note',
 			})
 		} else if (/^\s*([-*]|\d+\.) /.test(line)) {
 			const ordered = /^\s*\d+\. /.test(line)
@@ -143,11 +157,11 @@ export function renderInline(text: string): ReactNode[] {
 			const [, label = '', href = ''] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token) ?? []
 			const external = /^https?:\/\//.test(href)
 			nodes.push(
-				external ? (
+				external || isSetupPath(href) ? (
 					<a
 						href={href}
 						key={index}
-						rel="noopener noreferrer">
+						rel={external ? 'noopener noreferrer' : undefined}>
 						{renderInline(label)}
 					</a>
 				) : (
@@ -181,6 +195,8 @@ function renderBlock(block: Block, key: number): ReactNode {
 		}
 		case 'paragraph':
 			return <p key={key}>{renderInline(block.text)}</p>
+		case 'note':
+			return <blockquote key={key}>{block.blocks.map(renderBlock)}</blockquote>
 		case 'list': {
 			const Tag = block.ordered ? 'ol' : 'ul'
 			return (

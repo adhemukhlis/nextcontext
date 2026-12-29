@@ -12,6 +12,8 @@ import { type ChildProcess, spawn } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
+import { setupFiles } from '../src/lib/setup-files'
+
 type Catalog = {
 	modules: {
 		slug: string
@@ -155,6 +157,12 @@ async function main(): Promise<void> {
 					],
 				)
 			}
+		}
+		for (const file of Object.keys(setupFiles)) {
+			files.push([
+				`/assets/${file}`,
+				`assets/${file}`,
+			])
 		}
 		// All at once is too many connections: the server resets some of them.
 		for (let index = 0; index < files.length; index += concurrency) {

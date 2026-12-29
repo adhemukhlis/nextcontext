@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 
 import { getDocs, getSiblings, llmsFull, llmsIndex, relativeMarkdown } from '@/lib/content'
+import { setupFiles } from '@/lib/setup-files'
 import { absoluteUrl } from '@/lib/site'
 import { skillArchive, skillIndex } from '@/lib/skill'
 
@@ -31,13 +32,13 @@ test('previous and next follow the order of the pages', () => {
 	expect(getSiblings(second).previous).toBe(first)
 })
 
-test('the skill archive holds every page and matches its digest', async () => {
+test('the skill archive holds every page and setup file, and matches its digest', async () => {
 	const archive = skillArchive()
 	const digest = createHash('sha256').update(archive).digest('hex')
 	expect(skillIndex()).toContain(`"sha256:${digest}"`)
 
 	const files = await new Bun.Archive(archive).files()
-	expect(files.size).toBe(docs.length + 1)
+	expect(files.size).toBe(docs.length + Object.keys(setupFiles).length + 1)
 	for (const doc of docs) {
 		expect(await files.get(`references${doc.markdownPath}`)?.text()).toBe(relativeMarkdown(doc))
 	}

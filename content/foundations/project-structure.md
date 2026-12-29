@@ -2,7 +2,7 @@
 title: Project Structure
 description: Keep app/ for routes, colocate route-only code, share the rest from components/ and lib/, and name files in kebab-case
 order: 2
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 Use this structure; Next.js prescribes none. All special file names: [File Conventions](/routing/file-conventions).
@@ -22,16 +22,16 @@ src/
         page.tsx          /products
         [productId]/page.tsx
         actions.ts        Server Actions of this route
-        _components/      UI of this route
+        _components/      route UI
         _lib/
     api/health/route.ts   endpoint
   components/             shared UI
   lib/                    data access, auth, env.ts; server-only
   proxy.ts                runs before routes
-  instrumentation.ts      server start and errors
+  instrumentation.ts      startup, errors
 .env.example              committed; .env* is not
 next.config.ts
-package.json, bun.lock, tsconfig.json, biome.json
+package.json, bun.lock, tsconfig.json, biome.jsonc, bunfig.toml
 ```
 
 ## Rules

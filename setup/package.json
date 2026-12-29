@@ -1,0 +1,17 @@
+{
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "cp -R public .next/standalone/ && cp -R .next/static .next/standalone/.next/ && bun .next/standalone/server.js",
+		"lint": "biome check .",
+		"format": "biome format --write .",
+		"fix": "biome check --write .",
+		"typecheck": "next typegen && tsc --noEmit"
+	},
+	"browserslist": [
+		"> 0.5% in ID",
+		"not dead",
+		"not op_mini all",
+		"baseline widely available"
+	]
+}
