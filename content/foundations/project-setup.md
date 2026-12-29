@@ -58,9 +58,20 @@ Run `bun add -d @types/bun` first, then add the options in [tsconfig.json](/asse
 
 ### 6. Set up Git
 
-Commit `bun.lock`. Create `.env.example` with every variable and a placeholder, and replace `.gitignore` with [this one](/assets/gitignore).
+Commit `bun.lock`, and replace `.gitignore` with [this one](/assets/gitignore).
 
-### 7. Set up Biome
+### 7. Set up environment variables
+
+Copy [.env.example](/assets/env-example) to the root, then create the file for the real values:
+
+```bash
+cp .env.example .env.local
+```
+
+> - Commit `.env.example`, never `.env.local`.
+> - Add each new variable to both files, with a placeholder in `.env.example`, and validate it as in [Environment Variables](/foundations/environment-variables).
+
+### 8. Set up Biome
 
 ```bash
 bun add -dE @biomejs/biome@latest
@@ -70,14 +81,14 @@ bunx biome migrate --write
 
 Add `"!public"` to `files.includes`, then add the rules from [Code Style](/foundations/code-style).
 
-### 8. Merge into `package.json`
+### 9. Merge into `package.json`
 
 Add the scripts and `browserslist` in [package.json](/assets/package-json).
 
 > - `start` runs the standalone server, because `next start` does not support `output: 'standalone'`. The build leaves out `public` and `.next/static`, so `start` copies them first.
 > - In `browserslist`, replace `ID` with the country code of your users.
 
-### 9. Check
+### 10. Check
 
 ```bash
 bun run fix && bun run lint && bun run typecheck && bun run build

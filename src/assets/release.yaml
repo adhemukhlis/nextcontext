@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       NEXT_DEPLOYMENT_ID: ${{ github.sha }}
+      NEXT_TELEMETRY_DISABLED: 1
+      # Add the variables that the build reads; keep secrets in GitHub secrets.
     steps:
       - uses: actions/checkout@v7
         with:
