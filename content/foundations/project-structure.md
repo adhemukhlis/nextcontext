@@ -1,11 +1,11 @@
 ---
 title: Project Structure
-description: Keep app/ for routes, colocate route-only code, share the rest from components/ and lib/, and name files in kebab-case
+description: Where each file goes, with routes grouped by access in app/, route code beside its page, and shared code in components/ and lib/
 order: 2
 updated: 2026-12-29
 ---
 
-Use this structure; Next.js prescribes none. All special file names: [File Conventions](/routing/file-conventions).
+Next.js fixes the names of its special files and folders and leaves the rest to you. Use this structure for the rest. [File Conventions](/routing/file-conventions) lists the special files.
 
 ## Outline
 
@@ -13,17 +13,31 @@ Use this structure; Next.js prescribes none. All special file names: [File Conve
 public/                   static files
 src/
   app/                    routes only
+    global-error.tsx
     layout.tsx            root layout, <html>
-    page.tsx              /
-    favicon.ico, robots.ts
-    (shop)/               shares a layout, not in the URL
+    page.tsx              path:/
+    icon.tsx
+    robots.ts
+    manifest.ts
+    (public)/             no sign-in needed
       layout.tsx
-      products/
-        page.tsx          /products
-        [productId]/page.tsx
+      sign-in/
+        loading.tsx
+        page.tsx          path:/sign-in
         actions.ts        Server Actions of this route
         _components/      route UI
         _lib/
+    (protected)/          sign-in needed
+      layout.tsx          sidebar, top bar
+      home/
+        loading.tsx
+        page.tsx          path:/home
+      user/
+        loading.tsx
+        page.tsx          path:/user
+        [userId]/
+          page.tsx        path:/user/<userId>
+          not-found.tsx
     api/health/route.ts   endpoint
   components/             shared UI
   lib/                    data access, auth, env.ts; server-only
@@ -31,13 +45,17 @@ src/
   instrumentation.ts      startup, errors
 .env.example              committed; .env* is not
 next.config.ts
-package.json, bun.lock, tsconfig.json, biome.jsonc, bunfig.toml
+package.json
+tsconfig.json
+biome.jsonc
+bunfig.toml
 ```
 
 ## Rules
 
 - Keep application code in `src/`, and `public/`, `.env*` and config files in the root.
-- Put code that one route uses beside its `page.tsx`. Move it to `src/components/` or `src/lib/` when a second route needs it.
+- Group routes by access, `(public)` and `(protected)`. This is our convention, not a Next.js one; a group shares a layout and stays out of the URL.
+- Put code that one route uses beside its `page.tsx`: `actions.ts`, `_components/` and `_lib/`. Move it to `src/components/` or `src/lib/` when a second route needs it.
 - Start a folder with `_` to keep it out of the URLs.
 - Name folders and files in lower-kebab-case: `product-card.tsx` exports `ProductCard`.
 - Use camelCase only where the name becomes code: `[productId]`, `@slotName`.
