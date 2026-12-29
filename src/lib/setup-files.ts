@@ -4,6 +4,7 @@ import { join } from 'node:path'
 /** Files of `src/assets/` by the last segment of their URL, `/assets/<name>`. Content pages link them. */
 export const setupFiles = {
 	'bunfig-toml': 'bunfig.toml',
+	'env-example': 'env.example',
 	gitignore: 'gitignore',
 	'next-config-ts': 'next.config.ts',
 	'package-json': 'package.json',
