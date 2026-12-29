@@ -1,69 +1,44 @@
 ---
 title: Deploying
-description: Choose where to run the app, tag every release with a deployment ID, and set base paths at build time
+description: Release a checked build to your own server, Docker or Vercel, with an ID on every release
 order: 2
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
-One `next start` process runs every feature. Everything else is about speed and scale.
+Check, build once, then ship that build to one target.
+
+## Install & Setup
+
+### 1. Add the release workflow
+
+Copy [release.yaml](/assets/release-yaml) to `.github/workflows/`. It runs `lint`, `typecheck` and `build`, and sets `NEXT_DEPLOYMENT_ID` to the commit hash.
+
+> Make its `release` job a required status check on `main`: the build ignores type errors.
+
+### 2. Ship to one target
+
+**Server or VM**: copy `.next/standalone` from the workflow, then run `bun server.js` in it, with `PORT` and the secrets set.
+
+**Docker**: build the image as in [Self-Hosting with Docker](/operate/self-hosting-docker), with the ID at build.
+
+**Vercel**: connect the repository; Vercel runs its own build. Copy [vercel.json](/assets/vercel-json) to the root and replace `sin1` (Singapore) with the region of your database. The default is `iad1` (Washington, D.C.).
 
 ## Rules
 
-- Prefer a long-running server or container; move to an adapter only for its platform.
-- Run the server in the same region as the database, because one page can wait for several queries.
-- Set `NEXT_DEPLOYMENT_ID` to the commit hash at build, the same on all instances.
-- Roll out so that old and new instances overlap as briefly as possible.
-- Confirm the host streams responses and lets `after()` finish on shutdown.
 - Run the Playwright suite against the deployed build before you send traffic.
-
-## Decision
-
-| Target or option | When |
-| --- | --- |
-| Docker or a VM | The default; every feature works |
-| Verified adapter (Bun, Vercel) | You want that platform; it passes the Next.js test suite |
-| Other integrations | Only after testing caching, streaming and Proxy there |
-| `basePath` | The app lives under a sub-path, such as `/docs` |
-| `assetPrefix` | `_next/static` is served from another domain |
-
-## Snippet
-
-```yaml
-# .github/workflows/deploy.yaml
-on:
-  push:
-    branches: [main]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    env:
-      NEXT_DEPLOYMENT_ID: ${{ github.sha }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: oven-sh/setup-bun@v2
-      - run: bun install --frozen-lockfile
-      - run: bun run build
-      # then ship this one build to every instance
-```
-
-On Vercel, set the region in `vercel.json`, here Singapore:
-
-```json
-{
-	"$schema": "https://openapi.vercel.sh/vercel.json",
-	"regions": ["sin1"]
-}
-```
+- Run in the same region as the database.
+- Use the same ID on all instances of a release, and keep the overlap of old and new short.
+- Confirm the host streams responses and lets `after()` finish on shutdown.
+- Prefer a server or Docker. On a platform without a verified adapter, test caching, streaming and Proxy first.
+- Avoid `output: 'export'` and the Edge runtime; both drop features.
 
 ## Gotchas
 
-- New Vercel projects run in Washington, D.C. (`iad1`) until you set `regions`.
-- An ID does not route requests: a client that reaches another release reloads the page and loses its state.
+- An ID does not route requests: a client that reaches another release reloads and loses its state.
 - The ID may hold only letters, digits, `-` and `_`.
 - A new ID also empties `'use cache'` entries keyed by build.
 - `basePath` is fixed at build. `<Link>` adds it; `next/image` sources and `fetch` calls do not.
 - `assetPrefix` does not cover `public/`.
-- Avoid `output: 'export'` and the Edge runtime; both drop features.
 
 ## Sources
 
