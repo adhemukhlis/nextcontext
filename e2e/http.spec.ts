@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 
 import { legacyModules, legacyPages } from '@/lib/legacy-urls'
+import { setupFiles } from '@/lib/setup-files'
 
 const markdown = {
 	accept: 'text/markdown',
@@ -44,6 +46,23 @@ test.describe('Markdown', () => {
 		expect(await found.text()).toMatch(/^# Search results/)
 		expect((await request.get('/.well-known/search')).status()).toBe(400)
 	})
+})
+
+test('setup files answer with their raw text, also when Markdown is accepted', async ({ request }) => {
+	for (const [name, file] of Object.entries(setupFiles)) {
+		for (const headers of [
+			{},
+			markdown,
+		]) {
+			const response = await request.get(`/assets/${name}`, {
+				headers,
+			})
+			expect(response.status(), name).toBe(200)
+			expect(response.headers()['content-type'], name).toContain('text/plain')
+			expect(await response.text(), name).toBe(readFileSync(`setup/${file}`, 'utf8'))
+		}
+	}
+	expect(await (await request.get('/foundations/project-setup.md')).text()).toMatch(/\]\(https?:[^)]+\/assets\/package-json\)/)
 })
 
 test.describe('status codes', () => {

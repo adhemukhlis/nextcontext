@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
 
 import { getDocs, relativeMarkdown, taskLines } from '@/lib/content'
+import { type SetupFile, readSetupFile, setupFiles } from '@/lib/setup-files'
 import { absoluteUrl, site } from '@/lib/site'
 
 /** Agent Skills discovery index: https://github.com/cloudflare/agent-skills-discovery-rfc */
@@ -83,17 +84,22 @@ function tar(files: Record<string, string>): Buffer {
 	])
 }
 
-/** The skill as a .tar.gz: SKILL.md at the root and every page under references/. */
+/** The skill as a .tar.gz: SKILL.md at the root, and every page and setup file under references/. */
 export function skillArchive(): Buffer<ArrayBuffer> {
 	const references = getDocs().map((doc) => [
 		`references${doc.markdownPath}`,
 		relativeMarkdown(doc),
+	])
+	const files = (Object.keys(setupFiles) as SetupFile[]).map((name) => [
+		`references/assets/${name}`,
+		readSetupFile(name),
 	])
 	return Buffer.from(
 		gzipSync(
 			tar({
 				'SKILL.md': skillMarkdown(),
 				...Object.fromEntries(references),
+				...Object.fromEntries(files),
 			}),
 		),
 	)

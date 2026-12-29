@@ -2,7 +2,7 @@
 title: Code Style
 description: How every file is formatted and writes functions, types, names, imports, IDs, dates and colors, and the Biome setup that enforces it
 order: 3
-updated: 2026-12-27
+updated: 2026-12-29
 ---
 
 Where several spellings work, use this one, and let Biome enforce it.
@@ -11,6 +11,7 @@ Where several spellings work, use this one, and let Biome enforce it.
 
 - Declare functions with `function`, so they stand out from variables.
 - Use an arrow only where needed: a callback, a variable with a function type, or a lexical `this`.
+- Add `useMemo`, `useCallback` or `memo` only for precise control; the React Compiler does the rest.
 - Format with tabs, single quotes and no semicolons.
 - Order imports: Node.js and packages, then `@/` and relative paths, then types, with a blank line between groups.
 - Write colors as `oklch(lightness chroma hue)`, with the lightness in percent. Use hex only where OKLCH fails, such as in `next/og`.
@@ -34,7 +35,7 @@ Where several spellings work, use this one, and let Biome enforce it.
 
 ## Snippet
 
-Merge into `linter.rules` in `biome.json`:
+Merge into `linter.rules` in `biome.jsonc`:
 
 ```json
 {
@@ -66,7 +67,7 @@ Merge into `linter.rules` in `biome.json`:
 }
 ```
 
-Merge into the top level of `biome.json`, then run `bunx biome check --write`:
+Merge into the top level of `biome.jsonc`, then run `bunx biome check --write`:
 
 ```json
 {
@@ -87,7 +88,7 @@ Merge into the top level of `biome.json`, then run `bunx biome check --write`:
 - Snippets on this site keep imports in one block to stay short; Biome regroups them.
 - Sorting moves CSS Module imports, and CSS order follows import order. Do not let two modules depend on it.
 - A bare import such as `import './global.css'` stays in place, and Biome sorts the imports above and below it separately.
-- The scaffold installs an older Biome. First run `bun add -dE @biomejs/biome@latest && bunx biome migrate --write` and add `"!public"` to `files.includes`; newer releases lint SVG.
+- The scaffold installs an older Biome. Update it first, as in [Project Setup](/foundations/project-setup); newer releases lint SVG, so exclude `public`.
 - `nursery` rules may change between releases.
 - The scaffold's CSS breaks two rules: rewrite its hex colors by hand, and run `bunx biome lint --write --unsafe --only=nursery/useLogicalProperties`.
 - The build adds a hex fallback for older browsers to colors in CSS, but not to `themeColor` or `manifest.ts`.
@@ -104,3 +105,4 @@ Merge into the top level of `biome.json`, then run `bunx biome check --write`:
 - [Biome import order](https://biomejs.dev/assist/actions/organize-imports/)
 - [Biome file names](https://biomejs.dev/linter/rules/use-filenaming-convention/)
 - [Bun.randomUUIDv7](https://bun.com/docs/runtime/utils)
+- [React Compiler](https://react.dev/learn/react-compiler/introduction)

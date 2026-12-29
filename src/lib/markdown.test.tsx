@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 import { renderToStaticMarkup } from 'react-dom/server'
 
 import { getDocs } from '@/lib/content'
-import { parseBlocks, renderInline, slugify } from '@/lib/markdown'
+import { Markdown, parseBlocks, renderInline, slugify } from '@/lib/markdown'
 
 function html(text: string): string {
 	return renderToStaticMarkup(renderInline(text))
@@ -48,6 +48,16 @@ describe('parseBlocks', () => {
 			'list',
 		])
 	})
+})
+
+test('renders a note as a blockquote, apart from the paragraph before it', () => {
+	expect(
+		renderToStaticMarkup(
+			Markdown({
+				source: 'Run it.\n> Keep `a`\n> off.\n> - one',
+			}),
+		),
+	).toBe('<p>Run it.</p><blockquote><p>Keep <code>a</code> off.</p><ul><li>one</li></ul></blockquote>')
 })
 
 describe('renderInline', () => {

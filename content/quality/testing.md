@@ -2,7 +2,7 @@
 title: Testing
 description: Cover plain logic with bun test and everything that renders with Playwright against a production build
 order: 1
-updated: 2026-12-22
+updated: 2026-12-29
 ---
 
 Two tools are enough: `bun test` for functions, Playwright for pages.
@@ -62,7 +62,7 @@ mock.module('server-only', () => ({}))
 
 - Without the stub, `bun test` cannot resolve `server-only`; Next.js provides it only in builds.
 - `page.locator('h1')` can match a hidden previous page; add `.filter({ visible: true })`.
-- `next build` type-checks test files too: install `@types/bun` and add `"types": ["bun"]` to `tsconfig.json`.
+- `tsc` type-checks test files too: install `@types/bun` and add `"types": ["bun"]` to `tsconfig.json`.
 - A streamed page answers 200 even if it fails later; assert on content.
 
 ## Sources

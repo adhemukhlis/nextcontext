@@ -7,26 +7,23 @@ updated: 2026-12-29
 
 Do this once, at the start. The other pages assume this setup.
 
-## Rules
+## Install & Setup
 
-- Scaffold with the command below.
-- Keep the React Compiler; add `useMemo`, `useCallback` or `memo` only for precise control.
-- Add the missing options to `next.config.ts`; keep what the scaffold wrote.
-- Run scripts as `bun --bun next …`, or `next` runs on Node.js.
-- Run Biome, as in [Code Style](/foundations/code-style), and `next typegen && tsc --noEmit` in CI; `next build` does not lint.
-- Replace the generated `AGENTS.md` as in [Coding Agents](/quality/coding-agents).
-- Commit `bun.lock` and `.env.example`; ignore other `.env*`.
-- Set `lang` on `<html>` to the content's language.
+### 1. Check Bun
 
-## Do / Don't
+```bash
+bun --version
+```
 
-| Do | Don't |
-| --- | --- |
-| Configure in `next.config.ts` | Add a custom server, webpack or Babel config |
-| Fix type errors | Set `typescript.ignoreBuildErrors` |
-| Upgrade with `bunx next upgrade` | Bump `next` alone by hand |
+If it prints a version, go to step 2. Install Bun only if the command is not found, then open a new terminal:
 
-## Snippet
+```bash
+curl -fsSL https://bun.com/install | bash
+```
+
+For Windows or Homebrew, use the command in [Bun installation](https://bun.com/docs/installation).
+
+### 2. Create the project
 
 ```bash
 bun create next-app@latest my-app \
@@ -38,29 +35,64 @@ bun create next-app@latest my-app \
   --cache-components \
   --biome \
   --use-bun
+cd my-app
 ```
 
-```ts
-// next.config.ts
-import type { NextConfig } from 'next'
+### 3. Create `bunfig.toml`
 
-const nextConfig: NextConfig = {
-	// Add
-	agentRules: false,
-	poweredByHeader: false,
-	typedRoutes: true,
-	// Already there; keep `turbopack` too.
-	cacheComponents: true,
-	partialPrefetching: true,
-	reactCompiler: true,
-}
+Copy [bunfig.toml](/assets/bunfig-toml) to the root, then run `bun install`.
 
-export default nextConfig
+> - Keep `bun = true`: it runs every script on Bun instead of Node.js.
+> - Keep `globalStore = false`: Turbopack cannot resolve packages outside the project.
+
+### 4. Merge into `next.config.ts`
+
+Add the options in [next.config.ts](/assets/next-config-ts), and keep the ones the file already has.
+
+> - `reactStrictMode: false`: it avoids the double render in development.
+> - `ignoreBuildErrors: true`: `typecheck` runs on its own.
+
+### 5. Merge into `tsconfig.json`
+
+Run `bun add -d @types/bun` first, then add the options in [tsconfig.json](/assets/tsconfig-json).
+
+### 6. Set up Git
+
+Commit `bun.lock`. Create `.env.example` with every variable and a placeholder, and replace `.gitignore` with [this one](/assets/gitignore).
+
+### 7. Set up Biome
+
+```bash
+bun add -dE @biomejs/biome@latest
+mv biome.json biome.jsonc
+bunx biome migrate --write
 ```
+
+Add `"!public"` to `files.includes`, then add the rules from [Code Style](/foundations/code-style).
+
+### 8. Merge into `package.json`
+
+Add the scripts and `browserslist` in [package.json](/assets/package-json).
+
+> - `start` runs the standalone server, because `next start` does not support `output: 'standalone'`. The build leaves out `public` and `.next/static`, so `start` copies them first.
+> - In `browserslist`, replace `ID` with the country code of your users.
+
+### 9. Check
+
+```bash
+bun run fix && bun run lint && bun run typecheck && bun run build
+```
+
+## Rules
+
+- Replace the generated `AGENTS.md` as in [Coding Agents](/quality/coding-agents).
+- Set `lang` on `<html>` to the content's language.
+- Run `lint` and `typecheck` in CI before `build`; the build does neither.
+- Upgrade with `bunx next upgrade`; do not bump `next` alone.
+- Configure Next.js in `next.config.ts` only; do not add a custom server or another bundler.
 
 ## Gotchas
 
-- Next.js requires Node.js 20.9+; Bun is a verified adapter, so test the build on Bun.
 - With `typedRoutes`, cast a non-literal `href` with `as Route`.
 - `next typegen` loads `next.config.ts`, so CI needs the variables it reads.
 
@@ -70,5 +102,5 @@ export default nextConfig
 - [create-next-app](https://nextjs.org/docs/app/api-reference/cli/create-next-app)
 - [reactCompiler](https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler)
 - [TypeScript](https://nextjs.org/docs/app/api-reference/config/typescript)
-- [next CLI](https://nextjs.org/docs/app/api-reference/cli/next)
-- [Deploying](https://nextjs.org/docs/app/getting-started/deploying)
+- [Supported browsers](https://nextjs.org/docs/architecture/supported-browsers)
+- [bunfig.toml](https://bun.com/docs/runtime/bunfig)

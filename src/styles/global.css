@@ -121,6 +121,13 @@ li + li {
 	margin-block-start: 0.25rem;
 }
 
+blockquote {
+	padding-inline-start: 1rem;
+	margin-inline: 0;
+	color: var(--muted);
+	border-inline-start: 3px solid var(--border);
+}
+
 .skip {
 	position: absolute;
 	inset-inline-start: -999px;

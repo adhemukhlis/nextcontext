@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
+import { isSetupPath } from '@/lib/setup-files'
 import { type Module, absoluteUrl, guidesSlug, modules, site } from '@/lib/site'
 import { tasks } from '@/lib/tasks'
 
@@ -56,7 +57,7 @@ function parseFrontmatter(
 }
 
 function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>, link: (path: string) => string, pointer = ''): string {
-	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${link(path)}.md)`)
+	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${link(path)}${isSetupPath(path) ? '' : '.md'})`)
 	return `# ${doc.title}\n\n> ${doc.description}\n\n${pointer}Canonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated} (rev ${doc.rev})\n\n${body}\n`
 }
 

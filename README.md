@@ -186,6 +186,8 @@ Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. The Route Ha
 
 ```
 content/<module>/<slug>.md     Markdown + frontmatter, read once at build; `guides/` holds the guides
+setup/                         config files that Project Setup links, served raw at /assets/<file>
+src/lib/setup-files.ts         their URLs
 src/lib/site.ts                site name, URL, module definitions
 src/lib/legacy-urls.ts         old pillar URLs and their new paths
 src/lib/tasks.ts               tasks and the pages to read for each
@@ -203,7 +205,7 @@ scripts/export-static.ts       static snapshot
 How a request is served:
 
 1. `redirects()` sends the old pillar URLs (HTML, `.md` and `llms.txt`) to their module URLs with a 308.
-2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handlers under `/md`.
+2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests, and the raw config files at `/assets/<file>`, to the internal Route Handlers under `/md`.
 3. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
 4. `afterFiles` rewrites send any unknown module or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
 5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) and a `Link` header on HTML pages, to their Markdown version and to `llms.txt`, come from `headers()` in `next.config.ts`. There is no `proxy.ts`.
@@ -226,6 +228,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
    One or two sentences on what this page decides.
 
    ## Outline      (optional: the complete list, when the topic is a set of files, names or options)
+   ## Install & Setup      (optional instead of Outline: one ### per step, when the topic is a procedure)
    ## Rules
    ## Do / Don't   (or ## Decision)
    ## Snippet
@@ -233,7 +236,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
    ## Sources
    ```
 
-2. Keep the whole file under about 2,300 characters (about 600 tokens). Use only the Markdown subset the renderer supports: `##`/`###` headings, paragraphs, flat lists, tables, fenced code, inline code, `**bold**` and links.
+2. Keep the whole file under about 2,300 characters (about 600 tokens). Use only the Markdown subset the renderer supports: `##`/`###` headings, paragraphs, flat lists, tables, fenced code, inline code, `**bold**`, links and `> ` notes.
 3. Add the page to at least one task in `src/lib/tasks.ts`; `bun run check:content` fails otherwise.
 4. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
 

@@ -2,6 +2,7 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { legacyModules, legacyPages } from './src/lib/legacy-urls'
+import { setupFiles } from './src/lib/setup-files'
 import { modules, site } from './src/lib/site'
 
 import type { NextConfig } from 'next'
@@ -106,6 +107,7 @@ const nextConfig: NextConfig = {
 	outputFileTracingIncludes: {
 		'/**': [
 			'./content/**/*.md',
+			'./setup/*',
 		],
 	},
 	pageExtensions: [
@@ -239,6 +241,11 @@ const nextConfig: NextConfig = {
 				})),
 			],
 			beforeFiles: [
+				// Raw config files, before the Markdown rules: they answer the same to every `Accept`.
+				{
+					destination: '/md/files/:file',
+					source: `/assets/:file(${oneOf(Object.keys(setupFiles))})`,
+				},
 				// ARD clients look for the AI Catalog under this name too: https://agenticresourcediscovery.org/spec/
 				{
 					destination: '/.well-known/ai-catalog.json',

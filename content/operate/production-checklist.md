@@ -2,7 +2,7 @@
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
 order: 4
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 Run this list against a real production build before every launch.
@@ -22,7 +22,7 @@ Run this list against a real production build before every launch.
 | Do | Don't |
 | --- | --- |
 | Fix the cause of an unexpected `ƒ` | Ship it because the page works |
-| Fix type errors | Set `typescript.ignoreBuildErrors` |
+| Run `typecheck` before every build | Expect `next build` to do it |
 | Verify auth inside each action | Rely on layout or Proxy checks |
 
 ## Snippet
