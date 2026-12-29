@@ -107,7 +107,7 @@ const nextConfig: NextConfig = {
 	outputFileTracingIncludes: {
 		'/**': [
 			'./content/**/*.md',
-			'./setup/*',
+			'./src/assets/*',
 		],
 	},
 	pageExtensions: [

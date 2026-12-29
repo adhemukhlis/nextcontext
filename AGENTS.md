@@ -56,7 +56,7 @@ Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for upda
 - List every page in at least one task in `src/lib/tasks.ts`, with at most four pages per task. Word a task as what the reader wants to do.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints. Pages in its `overBudget` list are exempt for now; do not add one without asking.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
-- Keep long config files out of a page: put the file in `setup/`, give it a URL in `src/lib/setup-files.ts`, and link `/assets/<name>`. It is served raw and packed in the skill.
+- Keep long config files out of a page: put the file in `src/assets/`, give it a URL in `src/lib/setup-files.ts`, and link `/assets/<name>`. It is served raw and packed in the skill.
 - Use one term per concept, from `docs/glossary.md`. `check:content` rejects the words it lists to avoid.
 - Snippets must type-check and lint: `bun run check:snippets` compiles every `ts`/`tsx` fence and runs Biome on it. Import placeholders from `@/lib/...` instead of using undeclared helpers.
 - Follow the Constraints in README.md. Snippets are TypeScript and import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns` and, in testing pages, `@playwright/test` and `bun:test`. No other package, no Pages Router, no webpack or Babel config, no experimental API.

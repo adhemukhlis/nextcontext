@@ -59,7 +59,7 @@ test('setup files answer with their raw text, also when Markdown is accepted', a
 			})
 			expect(response.status(), name).toBe(200)
 			expect(response.headers()['content-type'], name).toContain('text/plain')
-			expect(await response.text(), name).toBe(readFileSync(`setup/${file}`, 'utf8'))
+			expect(await response.text(), name).toBe(readFileSync(`src/assets/${file}`, 'utf8'))
 		}
 	}
 	expect(await (await request.get('/foundations/project-setup.md')).text()).toMatch(/\]\(https?:[^)]+\/assets\/package-json\)/)
