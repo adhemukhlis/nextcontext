@@ -83,7 +83,7 @@
 			"!**/public",
 			"!**/content",
 			"!.claude/skills",
-			// Served raw, as Project Setup shows them. tsc still checks next.config.ts.
+			// Served raw at /assets/<name>. tsc still checks next.config.ts.
 			"!src/assets",
 			// Starter apps for the evals: agents get them as they are.
 			"!evals/base",

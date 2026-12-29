@@ -186,7 +186,7 @@ Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. The Route Ha
 
 ```
 content/<module>/<slug>.md     Markdown + frontmatter, read once at build; `guides/` holds the guides
-src/assets/                    config files that Project Setup links, served raw at /assets/<file>
+src/assets/                    config files that pages link, served raw at /assets/<file>
 src/lib/setup-files.ts         their URLs
 src/lib/site.ts                site name, URL, module definitions
 src/lib/legacy-urls.ts         old pillar URLs and their new paths

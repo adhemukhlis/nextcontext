@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-/** Files of `src/assets/` by the last segment of their URL, `/assets/<name>`. Project Setup links them. */
+/** Files of `src/assets/` by the last segment of their URL, `/assets/<name>`. Content pages link them. */
 export const setupFiles = {
 	'bunfig-toml': 'bunfig.toml',
 	gitignore: 'gitignore',
 	'next-config-ts': 'next.config.ts',
 	'package-json': 'package.json',
+	'release-yaml': 'release.yaml',
 	'tsconfig-json': 'tsconfig.json',
+	'vercel-json': 'vercel.json',
 } as const
 
 const basePath = '/assets/'
