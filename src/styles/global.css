@@ -1,25 +1,9 @@
-:root {
-	--bg: oklch(98.5% 0 0);
-	--fg: oklch(17.8% 0 0);
-	--muted: oklch(47.5% 0 0);
-	--border: oklch(91.3% 0 0);
-	--surface: oklch(100% 0 0);
-	--code-bg: oklch(95.5% 0 0);
-	--accent: oklch(47% 0.19 262);
-	--measure: 46rem;
-	color-scheme: light dark;
-}
+@import './tokens.css';
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--bg: oklch(17.8% 0 0);
-		--fg: oklch(94.6% 0 0);
-		--muted: oklch(70.6% 0 0);
-		--border: oklch(29.3% 0 0);
-		--surface: oklch(21.3% 0 0);
-		--code-bg: oklch(23.9% 0 0);
-		--accent: oklch(75% 0.12 262);
-	}
+:root {
+	--measure: 46rem;
+	--page: 61.5rem;
+	--gutter: 1.25rem;
 }
 
 *,
@@ -37,18 +21,33 @@ body {
 	margin: 0;
 	font-family: var(--font-dm-mono);
 	font-size: 0.9375rem;
+	/* DM Mono has no bold and no italic here: show the real weight, never a fake one. */
+	font-synthesis: none;
 	line-height: 1.6;
 	color: var(--fg);
 	background: var(--bg);
 }
 
+/* macOS draws light text on a dark page heavier than dark text on a light one. */
+@media (prefers-color-scheme: dark) {
+	body {
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+	}
+}
+
 a {
-	color: var(--accent);
-	text-underline-offset: 0.15em;
+	color: var(--fg);
+	text-decoration-thickness: var(--stroke);
+	text-underline-offset: 0.2em;
+}
+
+a:hover {
+	text-decoration-thickness: var(--stroke-key);
 }
 
 a:focus-visible {
-	outline: 2px solid var(--accent);
+	outline: var(--stroke-key) solid var(--fg);
 	outline-offset: 2px;
 }
 
@@ -56,6 +55,14 @@ h1,
 h2,
 h3 {
 	line-height: 1.25;
+	/* Remove the space above the capitals and below the baseline, so that a gap measures what the CSS says. */
+	text-box: trim-both cap alphabetic;
+	text-wrap: balance;
+}
+
+p,
+li {
+	text-wrap: pretty;
 }
 
 h1,
@@ -67,19 +74,19 @@ strong {
 }
 
 h1 {
-	margin-block: 0.5rem;
+	margin-block: 1.5rem 1.25rem;
 	margin-inline: 0;
 	font-size: clamp(1.75rem, 4vw, 2.5rem);
 }
 
 h2 {
-	margin-block: 2rem 0.75rem;
+	margin-block: 2.5rem 1.25rem;
 	margin-inline: 0;
 	font-size: 1.35rem;
 }
 
 h3 {
-	margin-block: 1.5rem 0.5rem;
+	margin-block: 2rem 1rem;
 	margin-inline: 0;
 	font-size: 1.1rem;
 }
@@ -94,7 +101,7 @@ code {
 	padding-block: 0.1em;
 	padding-inline: 0.3em;
 	background: var(--code-bg);
-	border-radius: 4px;
+	border-radius: var(--radius-small);
 }
 
 pre {
@@ -104,7 +111,7 @@ pre {
 	tab-size: 2;
 	background: var(--code-bg);
 	border: 1px solid var(--border);
-	border-radius: 8px;
+	border-radius: var(--radius);
 }
 
 pre code {
@@ -125,7 +132,7 @@ blockquote {
 	padding-inline-start: 1rem;
 	margin-inline: 0;
 	color: var(--muted);
-	border-inline-start: 3px solid var(--border);
+	border-inline-start: 1px solid var(--line);
 }
 
 .skip {
@@ -139,16 +146,16 @@ blockquote {
 	z-index: 1;
 	padding-block: 0.5rem;
 	padding-inline: 0.75rem;
-	background: var(--surface);
+	background: var(--bg);
 }
 
+/* The gutter is outside the box, so that lines end where the content ends. */
 .site-header,
 .site-footer,
 main {
-	inline-size: 100%;
-	max-inline-size: 64rem;
-	padding-block: 0;
-	padding-inline: 1.25rem;
+	inline-size: calc(100% - 2 * var(--gutter));
+	max-inline-size: var(--page);
+	padding: 0;
 	margin-block: 0;
 	margin-inline: auto;
 }
@@ -233,14 +240,14 @@ main {
 	font: inherit;
 	font-size: 0.9rem;
 	color: var(--fg);
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: 6px;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
 }
 
 .search input:focus-visible {
-	outline: 2px solid var(--accent);
-	outline-offset: 1px;
+	outline: var(--stroke-key) solid var(--fg);
+	outline-offset: 2px;
 }
 
 main {
@@ -260,7 +267,6 @@ main {
 }
 
 .hero {
-	max-inline-size: var(--measure);
 	margin-block-end: 2rem;
 }
 
@@ -285,13 +291,40 @@ main {
 .card {
 	padding-block: 1rem;
 	padding-inline: 1.25rem;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: 10px;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
 }
 
 .card h2 {
-	margin-block-start: 0;
+	margin-block-start: 0.5rem;
+}
+
+/* Figures are drawn on the pixel grid: show them at their natural size. */
+.figure {
+	display: block;
+	flex: none;
+	margin-inline: auto;
+	user-select: none;
+}
+
+.with-figure {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem 2rem;
+	align-items: center;
+	justify-content: space-between;
+}
+
+.with-figure > div {
+	flex: 1 1 20rem;
+	min-inline-size: 0;
+}
+
+/* On a phone the figure would push the list of pages off the first screen, where links are prefetched. */
+@media (width < 40rem) {
+	.doc .figure {
+		display: none;
+	}
 }
 
 .card p {
@@ -300,7 +333,9 @@ main {
 	color: var(--muted);
 }
 
-.doc {
+/* Text keeps a readable width. What has a line or a figure ends at the edge of the page, as the header and the footer do. */
+.doc > :not(.with-figure, .doc-list, .pager),
+.doc-list li > * {
 	max-inline-size: var(--measure);
 }
 
@@ -333,6 +368,8 @@ main {
 
 .table-wrap {
 	overflow-x: auto;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
 }
 
 .table-wrap + .table-wrap {
@@ -351,11 +388,10 @@ td {
 	padding-inline: 0.75rem;
 	vertical-align: top;
 	text-align: start;
-	border: 1px solid var(--border);
 }
 
-th {
-	background: var(--surface);
+tbody tr {
+	border-block-start: 1px solid var(--border);
 }
 
 .pager {
@@ -372,10 +408,13 @@ th {
 		--bg: oklch(100% 0 0);
 		--fg: oklch(0% 0 0);
 		--muted: oklch(32.1% 0 0);
+		--line: oklch(62% 0 0);
+		--border: oklch(88% 0 0);
 		--code-bg: oklch(100% 0 0);
 	}
 
 	.site-header nav,
+	.figure,
 	.repo,
 	.search,
 	.skip,

@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 
+import { Figure } from '@/components/figure'
 import { JsonLd } from '@/components/json-ld'
 import { Loading } from '@/components/loading'
 import { PageLink } from '@/components/page-link'
@@ -76,12 +77,20 @@ async function ModuleIndex({ params }: Pick<PageProps<'/[module]'>, 'params'>): 
 				className="crumbs">
 				<Link href="/">{site.name}</Link> / <span>{module.title}</span>
 			</nav>
-			<h1>{module.title}</h1>
-			<p className="lead">{module.summary}</p>
-			<p className="meta">
-				Context pack for agents: <a href={`/${module.slug}/llms.txt`}>/{module.slug}/llms.txt</a> (~
-				{docs.reduce((sum, doc) => sum + doc.tokens, 0)} tokens)
-			</p>
+			<div className="with-figure">
+				<div>
+					<h1>{module.title}</h1>
+					<p className="lead">{module.summary}</p>
+					<p className="meta">
+						Context pack for agents: <a href={`/${module.slug}/llms.txt`}>/{module.slug}/llms.txt</a> (~
+						{docs.reduce((sum, doc) => sum + doc.tokens, 0)} tokens)
+					</p>
+				</div>
+				<Figure
+					name={module.slug}
+					size={160}
+				/>
+			</div>
 			<h2>Pages</h2>
 			<ul className="doc-list">
 				{docs.map((doc) => (

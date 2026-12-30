@@ -4,7 +4,7 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
 	return {
-		background_color: '#fafafa',
+		background_color: '#ffffff',
 		description: site.description,
 		display: 'browser',
 		lang: 'en',

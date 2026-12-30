@@ -20,7 +20,7 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 		<div
 			style={{
 				background: '#111111',
-				color: '#fafafa',
+				color: '#ffffff',
 				display: 'flex',
 				flexDirection: 'column',
 				height: '100%',
@@ -30,8 +30,8 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 			}}>
 			<div
 				style={{
+					color: '#a4a4a4',
 					fontSize: 30,
-					opacity: 0.6,
 				}}>
 				{eyebrow}
 			</div>
@@ -46,18 +46,18 @@ export function ogImage({ eyebrow, title, subtitle }: OgCard): ImageResponse {
 			</div>
 			<div
 				style={{
+					color: '#a4a4a4',
 					fontSize: 34,
 					lineHeight: 1.3,
 					marginTop: 32,
-					opacity: 0.85,
 				}}>
 				{subtitle}
 			</div>
 			<div
 				style={{
+					color: '#a4a4a4',
 					fontSize: 24,
 					marginTop: 56,
-					opacity: 0.6,
 				}}>{`Next.js ${site.nextVersion} · Cache Components · llms.txt · Markdown per page`}</div>
 		</div>,
 		{
