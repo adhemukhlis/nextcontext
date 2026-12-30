@@ -125,8 +125,8 @@ async function main(): Promise<void> {
 				'manifest.webmanifest',
 			],
 			[
-				'/icon',
-				'icon',
+				'/icon.svg',
+				'icon.svg',
 			],
 			[
 				'/opengraph-image',

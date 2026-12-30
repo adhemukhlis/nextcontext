@@ -80,7 +80,7 @@ export const viewport: Viewport = {
 	colorScheme: 'light dark',
 	themeColor: [
 		{
-			color: 'oklch(98.5% 0 0)',
+			color: 'oklch(100% 0 0)',
 			media: '(prefers-color-scheme: light)',
 		},
 		{

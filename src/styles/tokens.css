@@ -1,0 +1,34 @@
+/* Source of truth for the design system. `bun .design/build.ts` checks the contrast and embeds this file in every figure. */
+:root {
+	--bg: oklch(100% 0 0);
+	--fg: oklch(17.8% 0 0);
+	--muted: oklch(45% 0 0);
+	--line: oklch(62% 0 0);
+	--border: oklch(88% 0 0);
+	--code-bg: oklch(97% 0 0);
+	--stroke: 1px;
+	--stroke-key: 2px;
+	--radius-small: 4px;
+	--radius: 8px;
+	--radius-large: 16px;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: oklch(17.8% 0 0);
+		--fg: oklch(100% 0 0);
+		--muted: oklch(72% 0 0);
+		--line: oklch(52% 0 0);
+		--border: oklch(32% 0 0);
+		--code-bg: oklch(22% 0 0);
+	}
+}
+
+/* For readers who ask for more contrast: outlines as dark as text. The key line still stands out by its width. */
+@media (prefers-contrast: more) {
+	:root {
+		--line: var(--fg);
+		--border: var(--muted);
+	}
+}

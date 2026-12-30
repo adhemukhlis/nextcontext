@@ -197,6 +197,9 @@ src/lib/search.ts              search index and ranking (BM25), in memory
 src/lib/mcp.ts                 MCP server and its Server Card
 src/lib/catalogs.ts            AI Catalog, API catalog and OpenAPI description
 src/lib/markdown.tsx           ~160-line renderer for the trusted Markdown subset
+.design/                       design system and the script that draws the figures
+src/styles/                    design tokens and global CSS
+public/figures/                figures of the site, drawn by .design/build.ts
 src/app/                       pages, Route Handlers, metadata routes
 next.config.ts                 redirects, rewrites, 404 routing, security headers
 scripts/export-static.ts       static snapshot
@@ -240,7 +243,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
 3. Add the page to at least one task in `src/lib/tasks.ts`; `bun run check:content` fails otherwise.
 4. Run `bun run build`. The new page, its `.md` URL, the `llms.txt` entries, the sitemap and the 404 rules all pick it up automatically.
 
-To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, and create its folder under `content/`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
+To add a module, add it to `modules` in `src/lib/site.ts`, at its place in the learning path, create its folder under `content/`, and draw its figure in `.design/build.ts`. To move or rename a page, add its old path to `src/lib/legacy-urls.ts`; the build fails if a redirect points to a missing page.
 
 ## Evaluate it
 
